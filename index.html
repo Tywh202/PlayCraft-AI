@@ -1,9 +1,201 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102423"><title>课游工坊 | PlayCraft AI</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="portal.css"><script type="module" src="portal.js"></script></head>
-<body><header><div class="mast"><a class="brand" href="./"><b aria-hidden="true">P</b> PlayCraft AI</a><button id="language" class="switch" type="button">English</button></div></header>
-<main><h1 data-en="PlayCraft AI">课游工坊</h1><div class="games">
-<article><a class="cover sky" href="rpg/noesis/" aria-labelledby="matrix"><img src="rpg/noesis/assets/cmd-lumina.png" alt=""></a><div class="info"><h2 id="matrix" data-en="Noesis Matrix">智域矩阵</h2><p data-en="Pick a topic on the star map, read the field manual and take your squad into battle.">在星图上选知识点，查阅手册，组队挑战守卫。</p><div class="actions"><a class="primary" href="course/?game=noesis" data-en="Use my course">用我的课件</a><a href="rpg/noesis/" data-en="Play Chinese history">试玩中国历史</a></div></div></article>
-<article><a class="cover" href="rpg/" aria-labelledby="lantern"><img src="rpg/world/region-art/title.webp" alt=""></a><div class="info"><h2 id="lantern" data-en="Lantern Road">灯路远征</h2><p data-en="Learn from people along the road. Open your notebook in battle and answer to strike.">沿路向村民学知识，遇敌时可以翻手记，答对就能出招。</p><div class="actions"><a class="primary" href="course/?game=lantern" data-en="Use my course">用我的课件</a><a href="rpg/" data-en="Play the expedition">试玩远征</a></div></div></article>
-<article><a class="cover" href="studio/?warmup=1" aria-labelledby="court"><img src="matching/court-preview.webp" alt=""></a><div class="info"><h2 id="court" data-en="Basketball Match">投篮配对</h2><p data-en="Read the question on the ball and shoot at the hoop with your answer.">看球上的题目，把球投进写有正确答案的篮筐。</p><div class="actions"><a class="primary" href="course/?game=court" data-en="Use my course">用我的课件</a><a href="studio/?warmup=1" data-en="Play a warm-up">上场热身</a></div></div></article>
-</div><nav class="docs"><a href="https://github.com/Tywh202/PlayCraft-AI/blob/main/README.md" data-en="Project guide">双语项目说明</a><a href="https://github.com/Tywh202/PlayCraft-AI/blob/main/docs/AI-COLLABORATION.md" data-en="AI collaboration log">AI 协作日志</a></nav></main>
-<footer><div><strong>2026 AI Vibe Coding 大赛</strong><br>主办单位｜香港中文大学（深圳）人文社科学院跨文化交流学科部</div><div lang="en"><strong>2026 AI Vibe Coding Competition</strong><br>Presented by the Division of Intercultural Communication<br>School of Humanities and Social Science<br>The Chinese University of Hong Kong, Shenzhen</div></footer></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b1916" />
+    <meta
+      name="description"
+      content="课游工坊 PlayCraft AI 用课程讲义生成笔记和题目，供星图策略、像素远征和投篮配对三款游戏使用。"
+    />
+    <title>课游工坊 | PlayCraft AI</title>
+    <link rel="icon" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="portal.css" />
+    <script type="module" src="portal.js"></script>
+  </head>
+  <body>
+    <header class="site-mast">
+      <div class="mast-inner">
+        <a class="brand" href="./">
+          <span class="brand-seal" aria-hidden="true">P</span>
+          <span class="brand-word">
+            <span>PlayCraft AI</span>
+            <span class="brand-tag" data-en="2026 Showcase">2026 公开试玩</span>
+          </span>
+        </a>
+        <div class="mast-nav">
+          <nav class="mast-links" aria-label="Documentation">
+            <a href="https://github.com/Tywh202/PlayCraft-AI/blob/main/README.md" data-en="Project guide">项目说明</a>
+            <a href="https://github.com/Tywh202/PlayCraft-AI/blob/main/docs/AI-COLLABORATION.md" data-en="AI collaboration log">AI 协作日志</a>
+          </nav>
+          <button id="language" class="switch" type="button">English</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="portal-main">
+      <section class="hero-grid" aria-labelledby="hero-heading">
+        <div class="hero-copy" data-reveal="1">
+          <div class="hero-eyebrow" data-en="00 / Course to Playable World">00 / 课件即刻成游</div>
+          <h1 id="hero-heading" class="hero-title">
+            <span class="hero-line" data-en="Turn any lecture">把任何一份课件</span>
+            <span class="hero-line"><span data-en="into a ">变成</span><em data-en="playable world">可玩的练习世界</em></span>
+          </h1>
+          <p class="hero-lede" data-en="Upload PDFs, slides, or study notes to generate grounded manuals and questions across three distinct game engines, ready directly in your browser.">
+            上传 PDF、PPTX、DOCX 或课堂笔记，实时提炼有出处的知识与考题，编译为三款风格迥异的互动游戏，打开浏览器即可直接试玩。
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn-obsidian" href="course/?game=noesis" data-en="Try with my course →">用我的课件生成 →</a>
+            <a class="btn-outline" href="#showcase" data-en="Explore built-in games ↓">试玩内置课程 ↓</a>
+          </div>
+        </div>
+
+        <aside class="judge-ledger" aria-label="Reviewer quick brief" data-reveal="2">
+          <div class="ledger-head">
+            <span class="ledger-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-en="Live Browser Runtime">浏览器免配置直连</span>
+            </span>
+            <span class="ledger-edition" data-en="3 ENGINES">三引擎合集</span>
+          </div>
+          <ol class="ledger-list">
+            <li>
+              <span class="ledger-idx">01</span>
+              <div>
+                <strong data-en="Zero-Setup Reviewer Access">评委零门槛试玩</strong>
+                <span data-en="Open a built-in course or upload your own. The project covers DeepSeek Flash generation. You can also choose your own provider.">直接试玩内置课程，也可以上传自己的课件。项目提供 DeepSeek Flash 出题服务，也支持自选模型。</span>
+              </div>
+            </li>
+            <li>
+              <span class="ledger-idx">02</span>
+              <div>
+                <strong data-en="Source-Backed Questions">逐题保留原文出处</strong>
+                <span data-en="Choose 1–4 searchable PDF, PPTX, DOCX, TXT or Markdown files, up to 24 MiB each.">可选 1 至 4 份含文字的 PDF、PPTX、DOCX、TXT 或 Markdown，每份最大 24 MiB。</span>
+              </div>
+            </li>
+            <li>
+              <span class="ledger-idx">03</span>
+              <div>
+                <strong data-en="Preview, Study & Review">覆盖预习、学习与复习</strong>
+                <span data-en="Choose a topic on the star map, study notes on the road, or take a quick round of basketball practice.">在星图上选知识点，沿远征地图收集笔记，或用投篮练习几道课后题。</span>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </section>
+
+      <section id="showcase" class="showcase-section" aria-labelledby="showcase-heading">
+        <div class="section-bar" data-reveal="1">
+          <div>
+            <div class="eyebrow" data-en="PLAYABLE ARCHIVE / 01 TO 03">实机体验入口 / 01 至 03</div>
+            <h2 id="showcase-heading" data-en="Choose a world to enter">选择一款游戏进入</h2>
+          </div>
+          <p data-en="Every title supports both your own uploaded course files and a complete built-in curriculum.">每款作品均支持导入个人课件，也提供开箱即玩的完整内置课程。</p>
+        </div>
+
+        <div class="games-bento">
+          <!-- 01 Flagship: Noesis Matrix -->
+          <article class="game-card game-flagship" data-reveal="1">
+            <a class="flagship-stage" href="rpg/noesis/" aria-labelledby="matrix">
+              <span class="stage-badge" data-en="01 / 3D Orbital Strategy RPG">01 / 3D 星图策略战棋</span>
+              <span class="flagship-orbit" aria-hidden="true"></span>
+              <img src="rpg/noesis/assets/cmd-lumina.png" alt="" />
+            </a>
+            <div class="flagship-body">
+              <div>
+                <div class="card-index" data-en="FLAGSHIP / PREVIEW / STUDY / SPRINT">旗舰作品 / 预习 / 精学 / 冲刺</div>
+                <h3 id="matrix" data-en="Noesis Matrix">智域矩阵</h3>
+                <p data-en="Pick a topic on the 3D star map, read the four-stage field manual, recruit squad allies, and challenge sector bosses. Built-in campaign explores Chinese history through artifacts and archives.">
+                  在 3D 星图上选择知识据点，研读四段式手册，招募学士编队并挑战星域守卫。内置课程《从文物读中国历史》带你从器物铭文与档案切入推演。
+                </p>
+                <div class="spec-pills">
+                  <span data-en="3 Tactical Factions">三大学派</span>
+                  <span data-en="4-Stage Manuals">四段式秘籍</span>
+                  <span data-en="Spine2D Combat">骨骼动画对决</span>
+                </div>
+              </div>
+              <div class="card-actions">
+                <a class="btn-solid" href="course/?game=noesis" data-en="Use my course">用我的课件</a>
+                <a class="btn-ghost-dark" href="rpg/noesis/" data-en="Play Chinese history">试玩中国历史</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 Asymmetric Wide: Lantern Road -->
+          <article class="game-card game-lantern" data-reveal="2">
+            <a class="card-media" href="rpg/" aria-labelledby="lantern">
+              <span class="stage-badge" data-en="02 / 8-Chapter Pixel Expedition">02 / 八章像素冒险 RPG</span>
+              <img src="rpg/world/region-art/title.webp" alt="" />
+            </a>
+            <div class="card-body">
+              <div class="card-index" data-en="NARRATIVE RPG // EXPLORE &amp; NOTEBOOK">叙事探索 // 沿途记手记</div>
+              <h3 id="lantern" data-en="Lantern Road">灯路远征</h3>
+              <p data-en="Walk the road with WASD, talk to keepers along eight chapters to gather course notes, and open your fieldbook mid-battle to answer and strike.">
+                用 WASD 穿梭八大章节城镇，与守灯人交谈收集课程手记，遇敌时随时翻开笔记核对依据，答对即可出招破局。
+              </p>
+              <div class="spec-pills">
+                <span data-en="8 Chapters">八章剧情</span>
+                <span data-en="In-Battle Notes">战中查笔记</span>
+                <span data-en="Echo Tower">回声试炼塔</span>
+              </div>
+              <div class="card-actions">
+                <a class="btn-primary" href="course/?game=lantern" data-en="Use my course">用我的课件</a>
+                <a class="btn-outline" href="rpg/" data-en="Play the expedition">试玩远征</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 Asymmetric Compact Tonal: Basketball Match -->
+          <article class="game-card game-court" data-reveal="3">
+            <a class="card-media" href="studio/?warmup=1" aria-labelledby="court">
+              <span class="stage-badge" data-en="03 / First-Person Basketball">03 / 第一人称投篮</span>
+              <img src="matching/court-preview.webp" alt="" />
+            </a>
+            <div class="card-body">
+              <div class="card-index" data-en="ARCADE PRACTICE // DEBRIEF REPORT">快节奏热身 // 赛后复盘</div>
+              <h3 id="court" data-en="Basketball Match">投篮配对</h3>
+              <p data-en="Read the course prompt printed on the ball, aim for the matching backboard, and review every concept with AI study advice after the buzzer.">
+                读清球面上的题目，瞄准写着正确答案的篮板起跳投篮，终场后立即生成逐题复盘与针对性复习建议。
+              </p>
+              <div class="spec-pills">
+                <span data-en="3D Physics">真实抛物线</span>
+                <span data-en="Debrief Report">逐项报告</span>
+              </div>
+              <div class="card-actions">
+                <a class="btn-primary" href="course/?game=court" data-en="Use my course">用我的课件</a>
+                <a class="btn-outline" href="studio/?warmup=1" data-en="Play a warm-up">上场热身</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>2026 AI Vibe Coding 大赛</strong><br />
+          主办单位｜香港中文大学（深圳）人文社科学院跨文化交流学科部
+        </div>
+        <div lang="en">
+          <strong>2026 AI Vibe Coding Competition</strong><br />
+          Presented by the Division of Intercultural Communication<br />
+          School of Humanities and Social Science<br />
+          The Chinese University of Hong Kong, Shenzhen
+        </div>
+        <nav class="footer-docs" aria-label="Repository links">
+          <a href="https://github.com/Tywh202/PlayCraft-AI/blob/main/README.md" data-en="Bilingual project guide">双语项目说明</a>
+          <a href="https://github.com/Tywh202/PlayCraft-AI/blob/main/docs/AI-COLLABORATION.md" data-en="AI collaboration log">AI 协作日志</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

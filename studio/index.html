@@ -8,6 +8,14 @@
     <meta name="description" content="把课件变成有来源的配对练习，再根据自己的学习记录复习。" />
     <title>PlayCraft AI 学习配对工作室</title>
     <link rel="icon" href="/PlayCraft-AI/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
     <link rel="stylesheet" href="/PlayCraft-AI/styles.css" />
     <link rel="stylesheet" href="/PlayCraft-AI/study/study.css" />
     <link rel="stylesheet" href="/PlayCraft-AI/matching/arena.css" />
@@ -295,14 +303,17 @@
           <div class="court-settings-actions"><button id="restart-button" type="button" data-court-copy="restart"></button><a id="court-exit" href="#create" data-court-copy="exit"></a></div>
         </dialog>
       </section>
-      <section id="page-report" class="page" aria-labelledby="report-title" hidden>
-        <div class="page-heading compact">
-          <div>
+      <section id="page-report" class="page report-page" aria-labelledby="report-title" hidden>
+        <header class="report-masthead">
+          <div class="report-masthead-copy">
+            <span class="report-eyebrow">本轮学习复盘</span>
             <h1 id="report-title" tabindex="-1">本轮<span>学习报告</span></h1>
             <p id="report-subtitle" class="lede"></p>
           </div>
-          <button id="export-report" class="button secondary" type="button">下载报告 ↓</button>
-        </div>
+          <div class="report-masthead-tools">
+            <button id="export-report" class="button report-export-btn" type="button">下载报告 ↓</button>
+          </div>
+        </header>
         <div id="report-content"></div>
         <div class="report-actions">
           <button id="practice-button" type="button" class="button primary">再练薄弱知识点 →</button
