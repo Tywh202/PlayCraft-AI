@@ -3,18 +3,22 @@ const endpoints = [
   'https://playcraft-ai-course-service.truedough16.chatgpt.site/v1/lessons',
   'https://playcraft-course-6jwj4g5xxv5f54pr-8764.app.github.dev/v1/lessons',
 ];
-let available;
-async function reachableEndpoints(){
-  if(available)return available;
-  const probes=endpoints.map(async endpoint=>{
-    const r=await fetch(new URL('/health',endpoint),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(8000)});
-    const status=await r.json();
-    return r.ok && status.ready && status.model==='deepseek-flash' ? endpoint : null;
+const GATEWAY_TIMEOUT = 100_000;
+const GENERATION_TIMEOUT = 210_000;
+const MODEL = 'deepseek-flash';
+
+async function reachableEndpoints(signal) {
+  const probes = endpoints.map(async endpoint => {
+    const response = await fetch(new URL('/health', endpoint), {
+      credentials: 'omit', cache: 'no-store',
+      signal: AbortSignal.any([signal, AbortSignal.timeout(8_000)]),
+    });
+    if (!response.ok) return null;
+    const health = await response.json();
+    return health.ready && health.model === MODEL ? endpoint : null;
   });
-  available=Promise.allSettled(probes).then(results=>results.flatMap(r=>r.status==='fulfilled'&&r.value ? [r.value] : []));
-  const reachable=await available;
-  if(!reachable.length)available=null;
-  return reachable;
+  const results = await Promise.allSettled(probes);
+  return results.flatMap(result => result.status === 'fulfilled' && result.value ? [result.value] : []);
 }
 function message(language,zh,en){return language==='en'?en:zh}
 function issue(code,text){const e=new Error(text);e.code=code;return e}
@@ -37,23 +41,62 @@ function collectGroups(documents) {
  if(group.length)groups.push(group);
  return groups;
 }
-async function generate(group,language,count){
- const body=JSON.stringify({language,count,sections:group});
- const endpointList=await reachableEndpoints();
- let last;
- for(const endpoint of endpointList){
-  try{
-   const resp=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',body,signal:AbortSignal.timeout(150000)});
-   const answer=await resp.json();
-   if(resp.ok && Array.isArray(answer.lessons) && answer.lessons.length)return answer.lessons;
-   if(answer.code==='SOURCE')throw issue('SOURCE',message(language,'这段材料没有提供足够可核对的知识点，请选择正文页或增加一段讲解。','This passage has too little evidence. Add an explanatory excerpt or choose content pages.'));
-   if(answer.code==='BUSY')throw issue('BUSY',message(language,'课程生成服务正在处理其他任务，请稍后重试。','The course service is busy. Try again shortly.'));
-   throw issue('SERVICE',message(language,'课程模型暂时无法完成本次请求，请稍后再试。','The course model could not finish this request. Please try again.'));
-  }catch(e){if(e.code==='SOURCE')throw e;last=e}
- }
- available=null;
- throw last?.code?last:issue('NETWORK',message(language,'暂时无法连接课程生成服务，请检查网络后重试。','Could not reach the course service. Check your connection and try again.'));
+function generatedFrom(group, packet) {
+  if (packet?.model !== MODEL || packet.provider !== 'DeepSeek' || !Array.isArray(packet.lessons) || !packet.lessons.length) return false;
+  return packet.lessons.every(lesson =>
+    typeof lesson.term === 'string' && lesson.term.trim() &&
+    typeof lesson.definition === 'string' && lesson.definition.trim() &&
+    typeof lesson.example === 'string' && lesson.example.trim() &&
+    typeof lesson.quote === 'string' && lesson.quote.trim() &&
+    group.some(section => section.ref.trim().slice(0,220) === lesson.source_ref && section.text.includes(lesson.quote)) &&
+    Array.isArray(lesson.questions) && lesson.questions.length === 2 &&
+    lesson.questions.every(q => typeof q?.prompt === 'string' && q.prompt.trim() &&
+      Array.isArray(q.options) && q.options.length === 4 && q.options.every(o => typeof o === 'string' && o.trim()) &&
+      Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4 &&
+      typeof q.hint === 'string' && q.hint.trim() && typeof q.explanation === 'string' && q.explanation.trim())
+  );
 }
+
+function timedOut(language) {
+  return issue('NETWORK', message(language,
+    '课程生成超时。请重试，或选择自定义模型继续。',
+    'Course generation timed out. Try again or choose a custom model.'));
+}
+
+async function generate(group, language, servers, signal, switching) {
+  const body = JSON.stringify({language, count:5, sections:group});
+  let last;
+  for (const endpoint of servers) {
+    signal.throwIfAborted();
+    if (endpoint !== endpoints[0]) switching();
+    const attempt = AbortSignal.timeout(GATEWAY_TIMEOUT);
+    try {
+      const response = await fetch(endpoint, {
+        method:'POST', headers:{'Content-Type':'application/json'}, credentials:'omit',
+        body, signal:AbortSignal.any([signal, attempt]),
+      });
+      const packet = await response.json();
+      if (response.ok && generatedFrom(group,packet)) return packet.lessons;
+      if (response.status === 422 && packet?.code === 'SOURCE') {
+        throw issue('SOURCE',message(language,'这段材料没有提供足够可核对的知识点，请选择正文页或增加一段讲解。','This passage has too little evidence. Add an explanatory excerpt or choose content pages.'));
+      }
+      if (response.status === 429 || packet?.code === 'BUSY') {
+        last = issue('BUSY',message(language,'课程生成服务正在处理其他任务，请稍后重试。','The course service is busy. Try again shortly.'));
+      } else if (response.status === 504) {
+        last = timedOut(language);
+      } else {
+        last = issue('SERVICE',message(language,'课程模型暂时无法返回可核对的题目。请重试或选择自定义模型。','The course model could not return verifiable questions. Try again or choose a custom model.'));
+      }
+    } catch (error) {
+      signal.throwIfAborted();
+      if (error?.code === 'SOURCE') throw error;
+      last = attempt.aborted ? timedOut(language) : issue('NETWORK',message(language,
+        '暂时无法连接课程生成服务，请检查网络后重试。','Could not reach the course service. Check your connection and try again.'));
+    }
+  }
+  throw last || issue('NETWORK',message(language,'暂时无法连接课程生成服务，请检查网络后重试。','Could not reach the course service. Check your connection and try again.'));
+}
+
 export async function authorCourse({files,language='zh',game,author,authorModel,onProgress=()=>{}}){
  if(!['zh','en'].includes(language))language='zh';
  const selected=Array.from(files||[]);
@@ -71,12 +114,46 @@ export async function authorCourse({files,language='zh',game,author,authorModel,
  }
  const groups=collectGroups(docs);
  if(!groups.length)throw issue('SOURCE',message(language,'没有找到课程正文，请再选一份讲义。','No course passage was found. Select a handout with readable text.'));
- const result=new Array(groups.length);let next=0,done=0;
- const progress=()=>onProgress({stage:'generating',current:done,total:groups.length,message:(author?authorModel:'DeepSeek Flash')+message(language,' 正在撰写笔记和应用题',' is writing notes and application questions')+' ('+done+'/'+groups.length+')'});
- progress();
- await Promise.all(Array.from({length:Math.min(2,groups.length)},async()=>{
-  while(next<groups.length){const i=next++;try{result[i]=author ? await author({sections:groups[i],language,count:5,game}) : await generate(groups[i],language,5)}catch(e){if(e.code!=='SOURCE'||groups.length===1)throw e;result[i]=[]}done++;progress()}
- }));
+ const result = new Array(groups.length);
+ let next = 0, done = 0;
+ const progress = (label) => onProgress({
+   stage:'generating', current:done, total:groups.length,
+   message:(label || (author ? authorModel : 'DeepSeek Flash') + message(language,' 正在撰写笔记和应用题',' is writing notes and application questions')) + ' (' + done + '/' + groups.length + ')',
+ });
+ const controller = new AbortController();
+ // The complete project-hosted run shares this budget across probes, retries and all document groups.
+ const deadline = author ? null : setTimeout(() => controller.abort(timedOut(language)), GENERATION_TIMEOUT);
+ try {
+   progress();
+   const servers = author ? [] : await reachableEndpoints(controller.signal);
+   controller.signal.throwIfAborted();
+   async function work() {
+     while (next < groups.length) {
+       controller.signal.throwIfAborted();
+       const index = next++;
+       const switching = () => progress(message(language,
+         '第 '+(index+1)+' 组材料正改用备用课程服务',
+         'Switching section '+(index+1)+' to the backup course service'));
+       try {
+         result[index] = author ? await author({sections:groups[index], language, count:5, game})
+           : await generate(groups[index], language, servers, controller.signal, switching);
+       } catch (error) {
+         if (error.code !== 'SOURCE' || groups.length === 1) throw error;
+         result[index] = [];
+       }
+       controller.signal.throwIfAborted();
+       done++;
+       progress();
+     }
+   }
+   await Promise.all(Array.from({length:Math.min(2,groups.length)},work));
+ } catch(error) {
+   // Cancel any other paid request still running after a terminal error.
+   controller.abort(error);
+   throw error;
+ } finally {
+   if (deadline !== null) clearTimeout(deadline);
+ }
  const unique=new Map();
  for(const lesson of result.flat()){const label=lesson.term.trim().normalize('NFKC').toLowerCase();if(!unique.has(label))unique.set(label,lesson)}
  if(!unique.size)throw issue('SOURCE',message(language,'没有生成带原文出处的知识点，请补充正文材料。','No source-verified topics were produced. Add more explanatory text.'));
