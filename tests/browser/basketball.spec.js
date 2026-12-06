@@ -147,6 +147,17 @@ test('the fourth ball keeps four dedicated hoops through a wrong basket, reload 
   expect(report.valid_attempts).toBe(5);
   expect(report.matched_pairs).toBe(4);
   expect(report.mistakes).toBe(1);
+  await expect(page.locator('.ring-value')).toHaveText('75%');
+  expect(await page.locator('.ring-value').evaluate(el => el.closest('[aria-hidden=true]') === null)).toBe(true);
+  const review = page.getByRole('button', {name: '待复习 (1)'});
+  await review.press('Enter');
+  await expect(review).toHaveAttribute('aria-pressed', 'true');
+  const visible = page.locator('.report-knowledge:visible');
+  await expect(visible).toHaveCount(1);
+  await expect(visible.locator('.rk-term')).toHaveText('北宋汴京');
+  await expect(visible.locator('.status-chip')).toHaveText('重试后配对');
+  await page.getByRole('button', {name: '独立答对 (3)'}).click();
+  await expect(visible).toHaveCount(3);
 });
 
 

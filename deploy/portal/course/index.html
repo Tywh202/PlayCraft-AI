@@ -10,6 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     />
     <link rel="stylesheet" href="../portal.css" />
@@ -61,7 +63,7 @@
               <span class="ledger-idx">03</span>
               <div>
                 <strong data-en="Play immediately">一键生成并进入</strong>
-                <span data-en="All notes, citations, and saves remain private inside your current browser.">生成的课程笔记、题目与存档均保存在当前浏览器，随时可继续游玩。</span>
+                <span data-en="Return in the same browser to continue your saved game with its notes and questions.">用同一浏览器再次进入游戏，可以继续使用已保存的笔记和题目。</span>
               </div>
             </li>
           </ol>
@@ -98,12 +100,12 @@
           </div>
 
           <div class="field">
-            <strong data-en="Course files">课程资料</strong>
+            <strong id="files-label" data-en="Course files">课程资料</strong>
             <div class="drop-surface" id="file-drop-surface">
-              <input id="files" type="file" multiple required accept=".txt,.md,.markdown,.pdf,.pptx,.docx" />
+              <input id="files" type="file" multiple required accept=".txt,.md,.markdown,.pdf,.pptx,.docx" aria-labelledby="files-label" aria-describedby="files-guidance" />
               <div id="file-chips" class="file-chips" hidden></div>
             </div>
-            <small data-en="Choose 1–4 TXT, Markdown, DOCX, PPTX or searchable PDF files, up to 24 MiB each.">
+            <small id="files-guidance" data-en="Choose 1–4 TXT, Markdown, DOCX, PPTX or searchable PDF files, up to 24 MiB each.">
               可选 1 至 4 份 TXT、Markdown、DOCX、PPTX 或含正文的 PDF，每份最大 24 MiB。
             </small>
           </div>

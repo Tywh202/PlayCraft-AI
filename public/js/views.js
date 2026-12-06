@@ -77,14 +77,13 @@ export function renderReport(r, title, feedback = '') {
   const circumference = 2 * Math.PI * radius;
   const dashOffset = (circumference * (1 - firstRatio)).toFixed(2);
   const weakSet = new Set(r.weak_knowledge_ids);
-  const masteredCount = r.concepts.length - weakSet.size;
-
-  const tier =
-    firstRatio >= 0.85 && r.completion_rate >= 0.99
-      ? [msg('表现优异', 'Mastery tier'), 'tier-mastery']
-      : firstRatio >= 0.6
-        ? [msg('稳步掌握', 'Solid progress'), 'tier-solid']
-        : [msg('重点复练', 'Focus review'), 'tier-focus'];
+  const reviewCount = r.concepts.filter((k) => weakSet.has(k.knowledge_id)).length;
+  const masteredCount = r.concepts.length - reviewCount;
+  const tier = r.attempted_concepts === 0
+    ? [msg('尚未作答', 'No answers yet'), 'tier-solid']
+    : r.matched_pairs === r.total_pairs
+      ? [msg('本轮全部完成', 'Round complete'), 'tier-mastery']
+      : [msg('提前结束', 'Finished early'), 'tier-solid'];
 
   const firstOpenIndex = (() => {
     const weakIdx = r.concepts.findIndex((k) => weakSet.has(k.knowledge_id));
@@ -111,8 +110,8 @@ export function renderReport(r, title, feedback = '') {
       name: ui('提示使用次数'),
       val: String(hints),
       note: msg(
-        `涉及 ${hintedConcepts} 个概念，已掌握 ${masteredCount} 项`,
-        `${plural(hintedConcepts, 'concept', 'concepts')} hinted, ${masteredCount} mastered`,
+        `涉及 ${hintedConcepts} 个概念`,
+        `Hints used on ${plural(hintedConcepts, 'concept', 'concepts')}`,
       ),
       ratio: r.concepts.length ? clampRatio(hintedConcepts / r.concepts.length) : 0,
       tone: 'brass',
@@ -156,7 +155,6 @@ export function renderReport(r, title, feedback = '') {
             <span>${msg(`错误 ${k.mistakes} 次`, plural(k.mistakes, 'mistake', 'mistakes'))}</span>
             <span>${msg(`提示 ${k.hints} 次`, plural(k.hints, 'hint', 'hints'))}</span>
           </div>
-          <p class="visually-hidden">${msg(`尝试 ${k.attempts} 次，错误 ${k.mistakes} 次，提示 ${k.hints} 次。`, `${plural(k.attempts, 'attempt', 'attempts')}, ${plural(k.mistakes, 'mistake', 'mistakes')}, ${plural(k.hints, 'hint', 'hints')}.`)}</p>
           ${sourceMarkup(k.source_ref)}
         </div>
       </details>`;
@@ -172,8 +170,8 @@ export function renderReport(r, title, feedback = '') {
           <span class="tier-badge ${tier[1]}">${h(tier[0])}</span>
           <small>${h(msg(`已尝试 ${r.attempted_concepts} 个概念`, `${plural(r.attempted_concepts, 'concept', 'concepts')} attempted`))}</small>
         </div>
-        <div class="ring-visual" aria-hidden="true">
-          <svg viewBox="0 0 120 120" class="accuracy-svg">
+        <div class="ring-visual">
+          <svg viewBox="0 0 120 120" class="accuracy-svg" aria-hidden="true">
             <circle class="ring-track" cx="60" cy="60" r="${radius}" />
             <circle
               class="ring-arc"
@@ -215,12 +213,13 @@ export function renderReport(r, title, feedback = '') {
             <span class="tag">${h(msg(`待复习 ${r.weak_knowledge_ids.length} 项`, `${r.weak_knowledge_ids.length} to review`))}</span>
           </div>
           <div class="ledger-filters" role="group" aria-label="${msg('筛选知识点', 'Filter concepts')}">
-            <button type="button" class="filter-pill is-active" data-filter="all">${msg('全部', 'All')} (${r.concepts.length})</button>
-            <button type="button" class="filter-pill" data-filter="review">${msg('待复习', 'To review')} (${weakSet.size})</button>
-            <button type="button" class="filter-pill" data-filter="mastered">${msg('已掌握', 'Mastered')} (${masteredCount})</button>
+            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">${msg('全部', 'All')} (${r.concepts.length})</button>
+            <button type="button" class="filter-pill" data-filter="review" aria-pressed="false">${msg('待复习', 'To review')} (${reviewCount})</button>
+            <button type="button" class="filter-pill" data-filter="mastered" aria-pressed="false">${msg('独立答对', 'Unaided')} (${masteredCount})</button>
           </div>
         </div>
         <div class="report-ledger-list">${conceptRows}</div>
+        <p class="muted" role="status" data-filter-empty ${r.concepts.length ? 'hidden' : ''}>${msg('当前筛选下有 0 个知识点。', 'No concepts in this view.')}</p>
       </section>
 
       <aside class="panel feedback-advice">
@@ -232,24 +231,28 @@ export function renderReport(r, title, feedback = '') {
     </div>
   `;
 
-  // Bind client-side concept filters without mutating DOM node count
   const root = $('report-content');
   const filterButtons = [...root.querySelectorAll('.filter-pill')];
   const items = [...root.querySelectorAll('.report-knowledge')];
+  const empty = root.querySelector('[data-filter-empty]');
   for (const btn of filterButtons) {
     btn.addEventListener('click', () => {
       const mode = btn.dataset.filter;
-      for (const b of filterButtons) b.classList.toggle('is-active', b === btn);
+      for (const b of filterButtons) {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      }
       for (const item of items) {
         item.hidden = mode !== 'all' && item.dataset.state !== mode;
       }
+      empty.hidden = items.some((item) => !item.hidden);
     });
   }
 
   $('practice-button').textContent = r.weak_knowledge_ids.length
     ? msg(
-        `再练 ${r.weak_knowledge_ids.length} 个薄弱点 →`,
-        `Practice ${r.weak_knowledge_ids.length} missed concepts →`,
+        `练习 ${r.weak_knowledge_ids.length} 个待复习知识点 →`,
+        `Practice ${plural(r.weak_knowledge_ids.length, 'concept', 'concepts')} for review →`,
       )
     : ui('本轮复习清单为空');
 }
