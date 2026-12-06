@@ -117,6 +117,7 @@ const english = new Map(
     '可提前结束，剩余知识点会列入复习清单。':
       'Finish at any time. Remaining concepts go on your review list.',
     本轮: 'Your ',
+    本轮学习复盘: 'Session debrief',
     '下载报告 ↓': 'Download report ↓',
     '再练薄弱知识点 →': 'Practice missed concepts →',
     重玩这组卡片: 'Replay these cards',
