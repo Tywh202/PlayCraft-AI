@@ -1,1 +1,1 @@
-"""EduGame Agent's backend and shared Python contracts."""
+"""PlayCraft AI's backend and shared Python contracts."""

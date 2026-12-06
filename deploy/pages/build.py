@@ -60,6 +60,15 @@ def frontend(site):
         name=f.relative_to(ROOT/'public').as_posix()
         target=site/('studio/index.html' if name=='index.html' else name)
         target.parent.mkdir(parents=True,exist_ok=True)
+        if f.suffix=='.md':
+            def external_doc(match):
+                relative, anchor=match.group(1),match.group(2) or ''
+                doc=(f.parent/relative).resolve()
+                if doc.is_relative_to(ROOT/'docs') and doc.is_file():
+                    return '](https://github.com/Tywh202/PlayCraft-AI/blob/main/'+doc.relative_to(ROOT).as_posix()+anchor+')'
+                return match.group(0)
+            target.write_text(re.sub(r'\]\(([^():#\s]+)(#[^()]*)?\)',external_doc,f.read_text('utf8')),'utf8')
+            continue
         if f.suffix not in {'.js','.css','.html'} or '.min.' in f.name:
             shutil.copyfile(f,target);continue
         text=f.read_text('utf8')

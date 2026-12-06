@@ -1242,8 +1242,9 @@ def clear_rift(
 
 
 def _recruitment_questions(state: dict[str, Any], ally: dict[str, Any]) -> list[dict[str, Any]]:
-    if state.get("course_source") != "uploaded":
+    if state.get("builtin_course_edition") == "chinese-history-1":
         return ally["trial_questions"]
+    # Uploaded courses and saves from older built-in editions keep their own questions.
     questions = [q for chapter in state["chapters"] for node in chapter["nodes"] for q in node["questions"]]
     offset = list(ALLIES).index(ally["id"]) * 2
     return [questions[(offset + i) % len(questions)] for i in range(min(2, len(questions)))]

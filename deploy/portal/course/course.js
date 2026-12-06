@@ -87,3 +87,4 @@ form.onsubmit = async event => {
     inFlight = false;
   }
 };
+$('generate').disabled = false;

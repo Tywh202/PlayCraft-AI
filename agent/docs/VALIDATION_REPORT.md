@@ -18,20 +18,9 @@
 
 离线测试所用语义判定是可控替身。提示词注入测试证明的是数据分隔与工具权限边界，不能据此声称真实模型已通过全面对抗评估。
 
-## 可检查的真实证据
+## 复核方式
 
-真实记录已从本地 runs 复制到 `evidence/live/`，只包含本项目固定测试资料；保留所有失败与复测记录。总索引为 [index.json](../evidence/live/index.json)。记录中的 `mode=live` 表示实际调用 API，`material_provenance=fixture` 和 `statistics_provenance=synthetic_D_fixture` 表示输入资料与答题统计仍为测试样例。
-
-| 场景 | 验收结果 | 证据 |
-|---|---|---|
-| 计算机首轮与薄弱点再练习 | 两轮均无须内容修复；新一轮保留薄弱点并改写描述 | [运行记录](../evidence/live/live_20261118T035532Z_computing_01ee82/manifest.json) |
-| 英文生物材料 | 生成 6 对并基于统计提供英文反馈 | [运行记录](../evidence/live/live_20261118T035558Z_biology_d0a4ed/manifest.json) |
-| 中文地理材料最新版本 | 生成 6 对，包含海拔与等高线的区分 | [运行记录](../evidence/live/live_20261118T035803Z_geography_9bb3c1/manifest.json) |
-| 人为注入重复定义 | 检查发现重复，真实模型一次修复成功，有效配对保持原样 | [修复结果](../evidence/live/live_20261118T035629Z_repair_181f71/generation.json) |
-
-这些记录可看到实际 `tool_call_id`、工具名称、参数字段摘要、结果状态、问题类型、调用耗时与下一动作。完整的结构化中间输入输出只在这些固定材料验收中保存，普通命令行事件日志不保存来源全文。
-
-最终完整真实测试运行用时约 68 秒；这是三个端到端案例加一个修复案例的测试总时长，不是单次用户生成延迟，不宜直接作为性能指标。
+独立开发阶段使用了计算机、生物和地理三类自编材料。当前发行版保留[真实模型验收用例](../tests/test_live.py)、[传输异常测试](../tests/test_transport.py)和[离线结果](../evidence/offline/)。整合后的公开出题入口有[匿名服务检查](../../deploy/course-service/verify.mjs)。
 
 ## 失败记录与修正
 

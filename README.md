@@ -12,7 +12,7 @@ The Chinese University of Hong Kong, Shenzhen
 
 ## 评委试玩
 
-在首页任选一款游戏，点 **用我的课件**，选择文件和题目语言，再点 **生成并进入游戏**。支持含正文的 PDF、PPTX、DOCX、TXT 和 Markdown。可选一至四个文件，每份上限 24 MiB。若资料只有扫描图片，请先导出带文字层的版本。手边没有课件时，可以从首页直接进入内置课程。
+在首页任选一款游戏，点 **用我的课件**，选择文件和题目语言，再点 **生成并进入游戏**。支持含正文的 PDF、PPTX、DOCX、TXT 和 Markdown。可选一至四个文件，每份上限 24 MiB。若资料只有扫描图片，请先导出带文字层的版本。长课件会抽样，专练某一章时可以单独上传那一章。手边没有课件时，可以从首页直接进入内置课程。
 
 | 游戏 | 进游戏后可以做什么 |
 | --- | --- |
@@ -33,7 +33,7 @@ The Chinese University of Hong Kong, Shenzhen
 
 ## English
 
-PlayCraft AI turns course materials into games for students preparing for class or revising, and for teachers running a short class exercise. Open the site, choose **English**, pick a game, and select **Use my course**. Choose one to four files, set the language for the notes and questions, and select **Generate and play**. Searchable PDF, DOCX, PPTX, TXT and Markdown files are supported, up to 24 MiB per file. Each card also offers a built-in game. [Open the games](https://tywh202.github.io/PlayCraft-AI/)
+PlayCraft AI turns course materials into games for students preparing for class or revising, and for teachers running a short class exercise. Open the site, choose **English**, pick a game, and select **Use my course**. Choose one to four files, set the language for the notes and questions, and select **Generate and play**. Searchable PDF, DOCX, PPTX, TXT and Markdown files are supported, up to 24 MiB per file. Long documents are sampled. Upload one chapter to practise that chapter in detail. Each card also offers a built-in game. [Open the games](https://tywh202.github.io/PlayCraft-AI/)
 
 - **Noesis Matrix** builds a star map with a manual and challenges at each stop. Choose a faction, study a topic, recruit allies and fight bosses. The built-in course explores Chinese history through objects and primary evidence.
 - **Lantern Road** is an eight-chapter expedition. Use WASD to walk, F to talk and E to open the inventory. Collect course notes and consult them during combat.
@@ -68,3 +68,4 @@ python run.py
 | `deploy/` | 公开入口、浏览器运行组件和课程服务 / portal, browser runtime and course service |
 | `docs/`、`schemas/`、`tests/` | 协作日志、接口协议、合同样例和回归测试 / development records, data contracts and regression checks |
 
+[发布、模型服务与验收 / Hosting and release checks](deploy/README.md)

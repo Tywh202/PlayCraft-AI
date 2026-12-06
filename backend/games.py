@@ -27,8 +27,9 @@ def _prepare_game(conn, game, plan_id):
                      for p in game.pairs if len(p.study_term or p.left) <= 160]
     by_id = {item.knowledge_id: item for item in knowledge}
     warmup = {}
-    if language and plan_id == f"court-warmup-v1-{language}":
-        data = Path(__file__).with_name("fixtures") / f"court-legacy-{language}.json"
+    if language and plan_id in (f"court-warmup-v1-{language}", f"court-history-v2-{language}"):
+        edition = "court-legacy" if plan_id.startswith("court-warmup-v1-") else "court"
+        data = Path(__file__).with_name("fixtures") / f"{edition}-{language}.json"
         warmup = {(s["ball"], s["hoop"]): s["distractors"]
                   for s in json.loads(data.read_text(encoding="utf-8"))["shots"]}
 

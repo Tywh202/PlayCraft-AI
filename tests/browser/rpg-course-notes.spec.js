@@ -74,7 +74,9 @@ test('learn from the keeper and a landmark, then consult the same notes without 
   await page.goto('/rpg/?session=' + initial.session_id);
   await walk('ship');
   const conversation = page.locator('#story-dialog');
-  await expect(conversation.locator('.sc-dialogue')).toContainText('先把质量换成千克', {timeout:20000});
+  await expect(conversation.locator('.sc-dialogue')).toContainText('赤翎', {timeout:20000});
+  await conversation.getByRole('button', {name:/下一句/}).click();
+  await expect(conversation.locator('.sc-dialogue')).toContainText('先把质量换成千克');
   await expect(conversation.locator('.katex')).toBeVisible();
   await conversation.getByRole('button', {name:'翻开课程笔记'}).click();
   const book = page.getByRole('dialog', {name:'课程笔记', exact:true});

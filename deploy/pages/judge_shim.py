@@ -1,4 +1,5 @@
 import os, sqlite3, json
+from contextlib import closing
 from pathlib import Path
 from urllib.parse import urlsplit
 os.environ['EDUGAME_MODE']='offline'
@@ -15,7 +16,7 @@ from backend.main import app
 
 def merge_builtin_catalog():
     """Add a new release's sample courses to an existing browser save."""
-    with sqlite3.connect('/judge/edugame.sqlite3') as db:
+    with closing(sqlite3.connect('/judge/edugame.sqlite3')) as db, db:
         db.execute("ATTACH DATABASE '/app/sample.sqlite3' AS sample")
         missing = db.execute(
             'SELECT 1 FROM sample.games AS s WHERE NOT EXISTS'

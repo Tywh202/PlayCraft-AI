@@ -1,4 +1,21 @@
-const authorURL='https://playcraft-ai-course-service.truedough16.chatgpt.site/v1/lessons';
+// Try our managed service first; the GitHub-hosted backup covers networks where that domain is unreachable.
+const endpoints = [
+  'https://playcraft-ai-course-service.truedough16.chatgpt.site/v1/lessons',
+  'https://playcraft-course-6jwj4g5xxv5f54pr-8764.app.github.dev/v1/lessons',
+];
+let available;
+async function reachableEndpoints(){
+  if(available)return available;
+  const probes=endpoints.map(async endpoint=>{
+    const r=await fetch(new URL('/health',endpoint),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(8000)});
+    const status=await r.json();
+    return r.ok && status.ready && status.model==='deepseek-flash' ? endpoint : null;
+  });
+  available=Promise.allSettled(probes).then(results=>results.flatMap(r=>r.status==='fulfilled'&&r.value ? [r.value] : []));
+  const reachable=await available;
+  if(!reachable.length)available=null;
+  return reachable;
+}
 function message(language,zh,en){return language==='en'?en:zh}
 function issue(code,text){const e=new Error(text);e.code=code;return e}
 function uniform(items,max){
@@ -22,7 +39,7 @@ function collectGroups(documents) {
 }
 async function generate(group,language,count){
  const body=JSON.stringify({language,count,sections:group});
- const endpointList=[authorURL];
+ const endpointList=await reachableEndpoints();
  let last;
  for(const endpoint of endpointList){
   try{
@@ -32,8 +49,9 @@ async function generate(group,language,count){
    if(answer.code==='SOURCE')throw issue('SOURCE',message(language,'这段材料没有提供足够可核对的知识点，请选择正文页或增加一段讲解。','This passage has too little evidence. Add an explanatory excerpt or choose content pages.'));
    if(answer.code==='BUSY')throw issue('BUSY',message(language,'课程生成服务正在处理其他任务，请稍后重试。','The course service is busy. Try again shortly.'));
    throw issue('SERVICE',message(language,'课程模型暂时无法完成本次请求，请稍后再试。','The course model could not finish this request. Please try again.'));
-  }catch(e){if(e.code==='SOURCE'||e.code==='BUSY')throw e;last=e}
+  }catch(e){if(e.code==='SOURCE')throw e;last=e}
  }
+ available=null;
  throw last?.code?last:issue('NETWORK',message(language,'暂时无法连接课程生成服务，请检查网络后重试。','Could not reach the course service. Check your connection and try again.'));
 }
 export async function authorCourse({files,language='zh',game,author,authorModel,onProgress=()=>{}}){

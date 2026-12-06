@@ -55,7 +55,15 @@ def test_warmup_is_localized_reusable_and_keeps_its_source(tmp_path, monkeypatch
         assert len(english["left_cards"]) == len(chinese["left_cards"]) == 4
         for game in (english, chinese):
             assert all(3 <= len(options) <= 4 for options in game["court_options"].values())
-        assert "energy" in english["title"].lower() or "machine learning" in english["title"].lower()
+        assert english["title"] == "Chinese history shootaround"
+        assert chinese["title"] == "中国历史投篮热身"
+        assert any("Qin" in card["text"] for card in english["left_cards"])
+        assert any("清明上河图" in card["text"] for card in chinese["left_cards"])
+        with connection(app) as conn:
+            for language, game in (("en", english), ("zh", chinese)):
+                row = conn.execute("SELECT id,material_id FROM plans WHERE game_id=?", (game["game_id"],)).fetchone()
+                assert row["id"] == f"court-history-v2-{language}"
+                assert row["material_id"] == f"court-history-handout-v2-{language}"
         session = new_session(client, english)
         assert hint(client, session, "warm-hint", english["left_cards"][0]["id"]).status_code == 200
         assert client.post(f"{session}/finish").status_code == 200

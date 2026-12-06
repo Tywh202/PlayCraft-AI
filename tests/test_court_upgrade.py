@@ -31,7 +31,7 @@ def test_existing_three_of_four_save_can_miss_and_finish_after_upgrade(tmp_path,
                          (json.dumps(game), json.dumps(original), warmup["game_id"]))
             balls = {pair: card for card, pair in key["left"].items()}
             boards = {pair: card for card, pair in key["right"].items()}
-            last = next(p for p in game["pairs"] if p["study_term"].lower() in ("平均速度", "average velocity"))
+            last = next(p for p in game["pairs"] if p["study_term"].lower() in ("北宋汴京", "bianjing in the northern song"))
             for p in game["pairs"]:
                 if p == last:
                     continue
@@ -57,7 +57,8 @@ def test_existing_three_of_four_save_can_miss_and_finish_after_upgrade(tmp_path,
         options = new["court_options"][left]
         texts = {card["id"]: card["text"] for card in new["right_cards"]}
         assert len(options) == len(set(options)) == 4
-        assert all("m/s" in texts[option] for option in options)
+        cities = {"开封", "洛阳", "南京", "杭州"} if language == "zh" else {"Kaifeng", "Luoyang", "Nanjing", "Hangzhou"}
+        assert {texts[option] for option in options} == cities
         wrong = next(option for option in options if option != correct)
         submit = lambda event, right: client.post(session + "/attempts",
                                                   json={"event_id": event, "left_id": left, "right_id": right})
