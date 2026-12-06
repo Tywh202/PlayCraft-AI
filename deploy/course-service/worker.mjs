@@ -32,8 +32,12 @@ const instruction=[
  'For each lesson source_index is the numeric index shown in supplied passages. Choose a short verbatim contiguous quote from EXACTLY that passage in its original language. The server will verify it. Output shape {"lessons":[{"term":"...","definition":"...","example":"...","source_index":0,"quote":"exact text","questions":[{"prompt":"...","options":["...","...","...","..."],"answer":0,"hint":"...","explanation":"..."},{"prompt":"...","options":["...","...","...","..."],"answer":2,"hint":"...","explanation":"..."}]}]}. Provide as many requested distinct concepts as the source supports, with two complete applications each. When the text has no usable concepts return {"lessons":[]}.'
 ].join('\n');
 async function draft(env, sections, lang, target, retry){
- const upstream=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'error',headers:{'Authorization':'Bearer '+env.DEEPSEEK_API_KEY,'Content-Type':'application/json'},signal:AbortSignal.timeout(120000),body:JSON.stringify({model:MODEL,thinking:{type:'disabled'},response_format:{type:'json_object'},temperature:0.25,max_tokens:6900,messages:[{role:'system',content:instruction},{role:'user',content:JSON.stringify({language:lang==='zh'?'Simplified Chinese':'English',target_lessons:target,review:retry?'Ensure the quoted substring matches and all four answer options are distinct.':'',passages:sections.map((s,index)=>({index,text:s.text}))})}]})});
- if(!upstream.ok){if(upstream.status===429)fail('BUSY');if([401,402,403].includes(upstream.status))fail('SERVICE');fail('UPSTREAM')}
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),115000);
+ let upstream;
+ try{upstream=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'error',headers:{'Authorization':'Bearer '+env.DEEPSEEK_API_KEY,'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({model:MODEL,thinking:{type:'disabled'},response_format:{type:'json_object'},temperature:0.25,max_tokens:6900,messages:[{role:'system',content:instruction},{role:'user',content:JSON.stringify({language:lang==='zh'?'Simplified Chinese':'English',target_lessons:target,review:retry?'Ensure the quoted substring matches and all four answer options are distinct.':'',passages:sections.map((s,index)=>({index,text:s.text}))})}]})});
+ }catch(e){console.warn('course_model_fetch_error',e?.name==='AbortError'?'timeout':'transport');fail('UPSTREAM')}finally{clearTimeout(timer)}
+ if(!upstream.ok){console.warn('course_model_status',upstream.status);if(upstream.status===429)fail('BUSY');if([401,402,403].includes(upstream.status))fail('SERVICE');fail('UPSTREAM')}
  const data=await upstream.json(); const raw=data.choices?.[0]?.message?.content;if(!raw)fail('FORMAT');
  let obj;try{obj=JSON.parse(raw)}catch{fail('FORMAT')}
  const unique=new Map();for(const value of Array.isArray(obj.lessons)?obj.lessons:[]){const lesson=validateLesson(value,sections,lang);if(lesson)unique.set(compact(lesson.term),lesson)}
@@ -64,6 +68,6 @@ export default { async fetch(req,env){
      try{lessons=await draft(env,sections,body.language,target,Boolean(attempt))}catch(e){if(e.message!=='FORMAT'||attempt)throw e}
    }
    return lessons.length?json({model:MODEL,provider:'DeepSeek',lessons},200,origin):json({code:'SOURCE'},422,origin);
- }catch(e){const code=['BUSY','SERVICE','UPSTREAM','FORMAT'].includes(e.message)?e.message:'UPSTREAM';return json({code},code==='BUSY'?429:502,origin)}
+ }catch(e){console.warn('course_generation_error',['BUSY','SERVICE','UPSTREAM','FORMAT'].includes(e.message)?e.message:(e instanceof TypeError?'runtime_type_error':'runtime_error'));const code=['BUSY','SERVICE','UPSTREAM','FORMAT'].includes(e.message)?e.message:'UPSTREAM';return json({code},code==='BUSY'?429:502,origin)}
  finally{active--;rate.active--}
 }};
