@@ -1,0 +1,25 @@
+name: Check public course service
+on:
+  workflow_dispatch:
+    inputs:
+      language:
+        description: Teaching language
+        type: choice
+        options: [en, zh]
+        default: en
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Request lessons using a synthetic paragraph
+        env:
+          LANG_REQUEST: ${{ inputs.language }}
+        run: node deploy/verify-service.mjs https://playcraft-ai-course-service.truedough16.chatgpt.site "$LANG_REQUEST"
+
