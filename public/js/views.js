@@ -59,56 +59,193 @@ export function renderPlan(saved, options, selected) {
   $('plan-warnings').textContent = displayText((plan.warnings || []).map(ui).join(' '));
   $('confirm-plan').checked = false;
 }
+function clampRatio(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return 0;
+  return Math.max(0, Math.min(1, n));
+}
 export function renderReport(r, title, feedback = '') {
   $('report-subtitle').innerHTML =
-    `${studyMarkup(title || ui('配对练习'))} / ${msg(`已配对 ${r.matched_pairs} 组`, `${r.matched_pairs} matched`)}`;
+    `<span class="report-course-pill">${studyMarkup(title || ui('配对练习'))}</span><span class="report-match-pill">${msg(`已完成 ${r.matched_pairs} / ${r.total_pairs} 组配对`, `${r.matched_pairs} / ${r.total_pairs} matched`)}</span>`;
+
   const hints = Object.values(r.hints_by_concept).reduce((a, b) => a + b, 0);
-  const metrics = [
-    [
-      ui('首次配对正确率'),
-      percent(r.first_attempt_accuracy),
-      msg(`已尝试 ${r.attempted_concepts} 个概念`, `${r.attempted_concepts} concepts attempted`),
-    ],
-    [
-      ui('总尝试正确率'),
-      percent(r.overall_attempt_accuracy),
-      msg(`共 ${r.valid_attempts} 次有效尝试`, `${r.valid_attempts} valid attempts`),
-    ],
-    [
-      ui('本轮完成率'),
-      percent(r.completion_rate),
-      msg(
-        `完成 ${r.matched_pairs} / ${r.total_pairs} 对`,
-        `${r.matched_pairs} / ${r.total_pairs} pairs`,
+  const hintedConcepts = r.concepts.filter((k) => k.hints).length;
+  const firstRatio = clampRatio(r.first_attempt_accuracy);
+  const overallRatio = clampRatio(r.overall_attempt_accuracy);
+  const completionRatio = clampRatio(r.completion_rate);
+  const radius = 50;
+  const circumference = 2 * Math.PI * radius;
+  const dashOffset = (circumference * (1 - firstRatio)).toFixed(2);
+  const weakSet = new Set(r.weak_knowledge_ids);
+  const masteredCount = r.concepts.length - weakSet.size;
+
+  const tier =
+    firstRatio >= 0.85 && r.completion_rate >= 0.99
+      ? [msg('表现优异', 'Mastery tier'), 'tier-mastery']
+      : firstRatio >= 0.6
+        ? [msg('稳步掌握', 'Solid progress'), 'tier-solid']
+        : [msg('重点复练', 'Focus review'), 'tier-focus'];
+
+  const firstOpenIndex = (() => {
+    const weakIdx = r.concepts.findIndex((k) => weakSet.has(k.knowledge_id));
+    return weakIdx >= 0 ? weakIdx : 0;
+  })();
+
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const telemetryRows = [
+    {
+      name: ui('总尝试正确率'),
+      val: percent(r.overall_attempt_accuracy),
+      note: msg(`共 ${r.valid_attempts} 次有效尝试`, `${plural(r.valid_attempts, 'valid attempt', 'valid attempts')}`),
+      ratio: overallRatio,
+      tone: 'emerald',
+    },
+    {
+      name: ui('本轮完成率'),
+      val: percent(r.completion_rate),
+      note: msg(`完成 ${r.matched_pairs} / ${r.total_pairs} 对`, `${r.matched_pairs} / ${r.total_pairs} pairs`),
+      ratio: completionRatio,
+      tone: 'teal',
+    },
+    {
+      name: ui('提示使用次数'),
+      val: String(hints),
+      note: msg(
+        `涉及 ${hintedConcepts} 个概念，已掌握 ${masteredCount} 项`,
+        `${plural(hintedConcepts, 'concept', 'concepts')} hinted, ${masteredCount} mastered`,
       ),
-    ],
-    [
-      ui('提示使用次数'),
-      hints,
-      msg(
-        `涉及 ${r.concepts.filter((k) => k.hints).length} 个概念`,
-        `${r.concepts.filter((k) => k.hints).length} concepts`,
-      ),
-    ],
+      ratio: r.concepts.length ? clampRatio(hintedConcepts / r.concepts.length) : 0,
+      tone: 'brass',
+    },
   ];
-  $('report-content').innerHTML =
-    `<div class="report-metrics">${metrics.map(([name, val, note], i) => `<section class="panel metric ${i === 0 ? 'primary-metric' : ''}"><h2>${h(name)}</h2><strong>${h(val)}</strong><small>${h(note)}</small></section>`).join('')}</div><div class="report-grid"><section class="panel"><div class="panel-heading"><h2>${ui('逐项复盘')}</h2><span class="tag">${msg(`待复习 ${r.weak_knowledge_ids.length} 项`, `${r.weak_knowledge_ids.length} to review`)}</span></div>${r.concepts
-      .map((k) => {
-        const label =
-          k.attempts === 0
-            ? ui('尚未尝试')
-            : !k.matched
-              ? ui('进行中')
-              : k.mistakes
-                ? ui('重试后配对')
-                : k.hints
-                  ? ui('使用过提示')
-                  : ui('首次正确');
-        return `<details class="report-knowledge"><summary><strong>${studyMarkup(k.term)}</strong><span class="status-chip ${r.weak_knowledge_ids.includes(k.knowledge_id) ? '' : 'strong'}">${label}</span></summary><p>${studyMarkup(k.explanation)}</p><p class="muted">${msg(`尝试 ${k.attempts} 次，错误 ${k.mistakes} 次，提示 ${k.hints} 次。`, `${k.attempts} attempts, ${k.mistakes} mistakes, ${k.hints} hints.`)}</p>${sourceMarkup(k.source_ref)}</details>`;
-      })
-      .join(
-        '',
-      )}</section><section class="panel feedback-advice"><h2>${ui('复习建议')}</h2><p id="report-advice" aria-live="polite">${h(feedback || ui('正在整理这一轮的复习建议…'))}</p><button id="retry-feedback" class="text-button" type="button" hidden>${ui('重新获取建议')}</button></section></div>`;
+
+  const conceptRows = r.concepts
+    .map((k, idx) => {
+      const isWeak = weakSet.has(k.knowledge_id);
+      const state =
+        k.attempts === 0
+          ? 'untried'
+          : !k.matched
+            ? 'review'
+            : k.mistakes || k.hints
+              ? 'review'
+              : 'mastered';
+      const label =
+        k.attempts === 0
+          ? ui('尚未尝试')
+          : !k.matched
+            ? ui('进行中')
+            : k.mistakes
+              ? ui('重试后配对')
+              : k.hints
+                ? ui('使用过提示')
+                : ui('首次正确');
+      const num = String(idx + 1).padStart(2, '0');
+      const openAttr = idx === firstOpenIndex ? ' open' : '';
+      return `<details class="report-knowledge" data-state="${isWeak ? 'review' : 'mastered'}" data-tone="${state}"${openAttr}>
+        <summary>
+          <span class="rk-index" aria-hidden="true">${num}</span>
+          <strong class="rk-term">${studyMarkup(k.term)}</strong>
+          <span class="status-chip ${isWeak ? '' : 'strong'}">${h(label)}</span>
+          <span class="rk-chevron" aria-hidden="true">›</span>
+        </summary>
+        <div class="rk-body">
+          <p class="rk-explanation">${studyMarkup(k.explanation)}</p>
+          <div class="rk-stats" aria-label="${msg('作答统计', 'Attempt summary')}">
+            <span>${msg(`尝试 ${k.attempts} 次`, plural(k.attempts, 'attempt', 'attempts'))}</span>
+            <span>${msg(`错误 ${k.mistakes} 次`, plural(k.mistakes, 'mistake', 'mistakes'))}</span>
+            <span>${msg(`提示 ${k.hints} 次`, plural(k.hints, 'hint', 'hints'))}</span>
+          </div>
+          <p class="visually-hidden">${msg(`尝试 ${k.attempts} 次，错误 ${k.mistakes} 次，提示 ${k.hints} 次。`, `${plural(k.attempts, 'attempt', 'attempts')}, ${plural(k.mistakes, 'mistake', 'mistakes')}, ${plural(k.hints, 'hint', 'hints')}.`)}</p>
+          ${sourceMarkup(k.source_ref)}
+        </div>
+      </details>`;
+    })
+    .join('');
+
+  $('report-content').innerHTML = `
+    <div class="report-dossier-top">
+      <section class="panel metric primary-metric report-hero-ring">
+        <div class="ring-meta">
+          <span class="metric-eyebrow">${msg('首次命中精度', 'FIRST-TRY PRECISION')}</span>
+          <h2>${h(ui('首次配对正确率'))}</h2>
+          <span class="tier-badge ${tier[1]}">${h(tier[0])}</span>
+          <small>${h(msg(`已尝试 ${r.attempted_concepts} 个概念`, `${plural(r.attempted_concepts, 'concept', 'concepts')} attempted`))}</small>
+        </div>
+        <div class="ring-visual" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="accuracy-svg">
+            <circle class="ring-track" cx="60" cy="60" r="${radius}" />
+            <circle
+              class="ring-arc"
+              cx="60"
+              cy="60"
+              r="${radius}"
+              stroke-dasharray="${circumference.toFixed(2)}"
+              stroke-dashoffset="${dashOffset}"
+            />
+          </svg>
+          <strong class="ring-value">${h(percent(r.first_attempt_accuracy))}</strong>
+        </div>
+      </section>
+
+      <div class="report-telemetry-stack">
+        ${telemetryRows
+          .map(
+            (m) => `
+          <section class="panel metric telemetry-card" data-tone="${m.tone}">
+            <div class="telemetry-head">
+              <h2>${h(m.name)}</h2>
+              <strong>${h(m.val)}</strong>
+            </div>
+            <div class="telemetry-bar" aria-hidden="true">
+              <span style="width:${Math.round(m.ratio * 100)}%"></span>
+            </div>
+            <small>${h(m.note)}</small>
+          </section>`,
+          )
+          .join('')}
+      </div>
+    </div>
+
+    <div class="report-grid">
+      <section class="panel report-ledger-panel">
+        <div class="panel-heading ledger-toolbar">
+          <div class="ledger-title-group">
+            <h2>${h(ui('逐项复盘'))}</h2>
+            <span class="tag">${h(msg(`待复习 ${r.weak_knowledge_ids.length} 项`, `${r.weak_knowledge_ids.length} to review`))}</span>
+          </div>
+          <div class="ledger-filters" role="group" aria-label="${msg('筛选知识点', 'Filter concepts')}">
+            <button type="button" class="filter-pill is-active" data-filter="all">${msg('全部', 'All')} (${r.concepts.length})</button>
+            <button type="button" class="filter-pill" data-filter="review">${msg('待复习', 'To review')} (${weakSet.size})</button>
+            <button type="button" class="filter-pill" data-filter="mastered">${msg('已掌握', 'Mastered')} (${masteredCount})</button>
+          </div>
+        </div>
+        <div class="report-ledger-list">${conceptRows}</div>
+      </section>
+
+      <aside class="panel feedback-advice">
+        <span class="advice-eyebrow">${msg('智能复盘指引', 'STUDY BRIEF')}</span>
+        <h2>${h(ui('复习建议'))}</h2>
+        <p id="report-advice" aria-live="polite">${h(feedback || ui('正在整理这一轮的复习建议…'))}</p>
+        <button id="retry-feedback" class="text-button" type="button" hidden>${h(ui('重新获取建议'))}</button>
+      </aside>
+    </div>
+  `;
+
+  // Bind client-side concept filters without mutating DOM node count
+  const root = $('report-content');
+  const filterButtons = [...root.querySelectorAll('.filter-pill')];
+  const items = [...root.querySelectorAll('.report-knowledge')];
+  for (const btn of filterButtons) {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.filter;
+      for (const b of filterButtons) b.classList.toggle('is-active', b === btn);
+      for (const item of items) {
+        item.hidden = mode !== 'all' && item.dataset.state !== mode;
+      }
+    });
+  }
+
   $('practice-button').textContent = r.weak_knowledge_ids.length
     ? msg(
         `再练 ${r.weak_knowledge_ids.length} 个薄弱点 →`,

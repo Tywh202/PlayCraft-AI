@@ -1,20 +1,191 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用我的课件 | PlayCraft AI</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../portal.css"><script src="../runtime/bridge.js" defer></script><script type="module" src="../portal.js"></script><script type="module" src="course.js"></script></head>
-<body><header><div class="mast"><a class="brand" href="../"><b aria-hidden="true">P</b> PlayCraft AI</a><button type="button" class="switch" id="language">English</button></div></header>
-<main class="course-main"><h1 data-en="Play with my course">用我的课件</h1><form class="course-card">
-<label class="field"><strong data-en="Game">选择游戏</strong><select id="game"><option value="noesis" data-en="Noesis Matrix">智域矩阵</option><option value="lantern" data-en="Lantern Road">灯路远征</option><option value="court" data-en="Basketball Match">投篮配对</option></select></label>
-<label class="field" id="faction-label"><strong data-en="Faction">学派</strong><select id="faction"><option value="lumina" data-en="Lumina Vanguard">启明先驱</option><option value="axiom" data-en="Axiom Array">格物阵列</option><option value="arbiter" data-en="Aegis Arbiter">裁决穹顶</option></select></label>
-<label class="field" id="hero-label" hidden><strong data-en="Hero">职业</strong><select id="hero"><option value="arcanist" data-en="Arcanist">星纹术士</option><option value="ranger" data-en="Ranger">岚弓游侠</option><option value="vanguard" data-en="Vanguard">誓盾先锋</option></select></label>
-<label class="field"><strong data-en="Course files">课程资料</strong><input id="files" type="file" multiple required accept=".txt,.md,.markdown,.pdf,.pptx,.docx"><small data-en="Choose 1–4 TXT, Markdown, DOCX, PPTX or searchable PDF files, up to 24 MiB each.">可选 1 至 4 份 TXT、Markdown、DOCX、PPTX 或含正文的 PDF，每份最大 24 MiB。</small></label>
-<label class="field"><strong data-en="Language for notes and questions">笔记和题目的语言</strong><select id="output"><option value="zh">中文</option><option value="en">English</option></select></label>
-<details id="model-settings"><summary data-en="Custom model (optional)">自定义模型（可选）</summary>
-<div class="model-fields"><label><input type="checkbox" id="custom"> <span data-en="Use my own model service">使用我自己的模型服务</span></label>
-<div id="custom-fields" class="model-fields" hidden>
-<label class="field"><strong data-en="API protocol">协议类型</strong><select id="protocol"><option value="openai">OpenAI Chat Completions / DeepSeek</option><option value="anthropic">Anthropic Messages</option><option value="gemini">Gemini generateContent</option></select></label>
-<label class="field"><strong>Base URL</strong><input type="url" id="base-url" value="https://api.deepseek.com" placeholder="https://api.deepseek.com" autocomplete="off" spellcheck="false" disabled required></label>
-<label class="field"><strong data-en="Model ID">模型名</strong><input id="model-id" value="deepseek-flash" autocomplete="off" spellcheck="false" disabled required></label>
-<label class="field"><strong>API Key</strong><input type="password" id="custom-key" autocomplete="off" spellcheck="false" disabled required></label>
-</div></div></details>
-<p id="custom-privacy" class="privacy" hidden data-en="Your browser sends the key and course passages directly to the Base URL you entered. Check the address before generating. The key is kept for this page visit.">浏览器会把你填写的密钥和课件片段直接发给上方的 Base URL。请在生成前核对地址。密钥仅在本次页面打开期间使用。</p>
-<p id="project-privacy" class="privacy" data-en="Your browser extracts passages. When you generate a game, those passages and source labels such as filenames and page numbers go to DeepSeek through our course service. Your game save stays in this browser.">浏览器先提取正文。点击生成后，正文片段、文件名和页码等出处会经项目服务发给 DeepSeek 编写笔记和题目。游戏进度保存在当前浏览器。</p>
-<button class="primary" id="generate" disabled data-en="Generate and play">生成并进入游戏</button><p role="status" aria-live="polite" id="status" class="status" hidden></p></form></main></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b1916" />
+    <title>用我的课件 | PlayCraft AI</title>
+    <link rel="icon" href="../favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="../portal.css" />
+    <script src="../runtime/bridge.js" defer></script>
+    <script type="module" src="../portal.js"></script>
+    <script type="module" src="course.js"></script>
+  </head>
+  <body>
+    <header class="site-mast">
+      <div class="mast-inner">
+        <a class="brand" href="../">
+          <span class="brand-seal" aria-hidden="true">P</span>
+          <span class="brand-word">
+            <span>PlayCraft AI</span>
+            <span class="brand-tag" data-en="Course Compiler">课件编译台</span>
+          </span>
+        </a>
+        <div class="mast-nav">
+          <button type="button" class="switch" id="language">English</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="course-main">
+      <div class="course-shell">
+        <aside class="course-aside" data-reveal="1">
+          <a class="back-link" href="../" data-en="← Back to all games">← 返回全部游戏</a>
+          <div class="hero-eyebrow" data-en="COURSE COMPILER">课件直通引擎</div>
+          <h1 data-en="Play with my course">用我的课件</h1>
+          <p class="course-lede" data-en="Bring your own lecture slides, PDFs, or Markdown notes. Your browser extracts passages locally and builds a source-backed game in minutes.">
+            导入你的讲义、幻灯片或复习笔记。浏览器先在本地提取文本片段，再生成带原文出处的专属互动游戏。
+          </p>
+          <ol class="course-steps">
+            <li>
+              <span class="ledger-idx">01</span>
+              <div>
+                <strong data-en="Select engine &amp; style">选定目标游戏</strong>
+                <span data-en="Pick Noesis Matrix, Lantern Road, or Basketball Match and choose your starting faction or class.">在星图战棋、像素远征与投篮配对之间自由切换，并设定开局学派或职业。</span>
+              </div>
+            </li>
+            <li>
+              <span class="ledger-idx">02</span>
+              <div>
+                <strong data-en="Drop 1–4 course files">拖入 1 至 4 份课件</strong>
+                <span data-en="Searchable PDF, PPTX, DOCX, TXT, or Markdown up to 24 MiB each.">支持含文字层的 PDF、PPTX、DOCX、TXT 与 Markdown，单份上限 24 MiB。</span>
+              </div>
+            </li>
+            <li>
+              <span class="ledger-idx">03</span>
+              <div>
+                <strong data-en="Play immediately">一键生成并进入</strong>
+                <span data-en="All notes, citations, and saves remain private inside your current browser.">生成的课程笔记、题目与存档均保存在当前浏览器，随时可继续游玩。</span>
+              </div>
+            </li>
+          </ol>
+        </aside>
+
+        <form class="course-card" data-reveal="2">
+          <div class="form-row-2">
+            <label class="field">
+              <strong data-en="Game">选择游戏</strong>
+              <select id="game">
+                <option value="noesis" data-en="Noesis Matrix">智域矩阵</option>
+                <option value="lantern" data-en="Lantern Road">灯路远征</option>
+                <option value="court" data-en="Basketball Match">投篮配对</option>
+              </select>
+            </label>
+
+            <label class="field" id="faction-label">
+              <strong data-en="Faction">学派</strong>
+              <select id="faction">
+                <option value="lumina" data-en="Lumina Vanguard">启明先驱</option>
+                <option value="axiom" data-en="Axiom Array">格物阵列</option>
+                <option value="arbiter" data-en="Aegis Arbiter">裁决穹顶</option>
+              </select>
+            </label>
+
+            <label class="field" id="hero-label" hidden>
+              <strong data-en="Hero">职业</strong>
+              <select id="hero">
+                <option value="arcanist" data-en="Arcanist">星纹术士</option>
+                <option value="ranger" data-en="Ranger">岚弓游侠</option>
+                <option value="vanguard" data-en="Vanguard">誓盾先锋</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field">
+            <strong data-en="Course files">课程资料</strong>
+            <div class="drop-surface" id="file-drop-surface">
+              <input id="files" type="file" multiple required accept=".txt,.md,.markdown,.pdf,.pptx,.docx" />
+              <div id="file-chips" class="file-chips" hidden></div>
+            </div>
+            <small data-en="Choose 1–4 TXT, Markdown, DOCX, PPTX or searchable PDF files, up to 24 MiB each.">
+              可选 1 至 4 份 TXT、Markdown、DOCX、PPTX 或含正文的 PDF，每份最大 24 MiB。
+            </small>
+          </div>
+
+          <label class="field">
+            <strong data-en="Language for notes and questions">笔记和题目的语言</strong>
+            <select id="output">
+              <option value="zh">中文</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+
+          <details id="model-settings">
+            <summary data-en="Custom model (optional)">自定义模型（可选）</summary>
+            <div class="model-fields">
+              <label class="checkbox-row">
+                <input type="checkbox" id="custom" />
+                <span data-en="Use my own model service">使用我自己的模型服务</span>
+              </label>
+              <div id="custom-fields" class="model-fields" hidden>
+                <label class="field">
+                  <strong data-en="API protocol">协议类型</strong>
+                  <select id="protocol">
+                    <option value="openai">OpenAI Chat Completions / DeepSeek</option>
+                    <option value="anthropic">Anthropic Messages</option>
+                    <option value="gemini">Gemini generateContent</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <strong>Base URL</strong>
+                  <input
+                    type="url"
+                    id="base-url"
+                    value="https://api.deepseek.com"
+                    placeholder="https://api.deepseek.com"
+                    autocomplete="off"
+                    spellcheck="false"
+                    disabled
+                    required
+                  />
+                </label>
+                <div class="form-row-2">
+                  <label class="field">
+                    <strong data-en="Model ID">模型名</strong>
+                    <input
+                      id="model-id"
+                      value="deepseek-flash"
+                      autocomplete="off"
+                      spellcheck="false"
+                      disabled
+                      required
+                    />
+                  </label>
+                  <label class="field">
+                    <strong>API Key</strong>
+                    <input
+                      type="password"
+                      id="custom-key"
+                      autocomplete="off"
+                      spellcheck="false"
+                      disabled
+                      required
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <p id="custom-privacy" class="privacy" hidden data-en="Your browser sends the key and course passages directly to the Base URL you entered. Check the address before generating. The key is kept for this page visit.">
+            浏览器会把你填写的密钥和课件片段直接发给上方的 Base URL。请在生成前核对地址。密钥仅在本次页面打开期间使用。
+          </p>
+          <p id="project-privacy" class="privacy" data-en="Your browser extracts passages. When you generate a game, those passages and source labels such as filenames and page numbers go to DeepSeek through our course service. Your game save stays in this browser.">
+            浏览器先提取正文。点击生成后，正文片段、文件名和页码等出处会经项目服务发给 DeepSeek 编写笔记和题目。游戏进度保存在当前浏览器。
+          </p>
+
+          <div class="course-submit-row">
+            <button class="btn-obsidian primary" id="generate" disabled data-en="Generate and play →">生成并进入游戏 →</button>
+          </div>
+          <p role="status" aria-live="polite" id="status" class="status" hidden></p>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>
