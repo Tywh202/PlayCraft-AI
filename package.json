@@ -10,7 +10,7 @@
   "scripts": {
     "start": "python run.py",
     "dev": "python run.py",
-    "test": "node --test tests/*.test.js",
+    "test": "node --test tests/*.test.js deploy/course-service/*.test.mjs",
     "test:e2e": "playwright test",
     "check": "node scripts/check.js",
     "build:court": "node scripts/build-court.mjs"
