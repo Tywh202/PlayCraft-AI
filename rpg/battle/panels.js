@@ -82,7 +82,7 @@ export function showContact(hudElement, view, side) {
     row.querySelector('.bf-track').style.setProperty('--parts',String(Math.max(1,max)));
     const number = row.querySelector('.bf-number');
     number.firstChild.nodeValue = String(value);
-    number.querySelector('small').textContent = '/PlayCraft-AI/studio/'+max;
+    number.querySelector('small').textContent = '/'+max;
   }
 }
 

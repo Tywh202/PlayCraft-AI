@@ -123,7 +123,7 @@ export function mountBattle(container, { sessionId, controller: suppliedControll
       if (planOpen) find('.bf-enemy-plan')?.setAttribute('open', '');
       const camp = find('.bf-camp-notes');
       if (camp && view.battle.prompt) {
-        const promptKey = view.session_id + '/PlayCraft-AI/studio/' + view.battle.prompt.prompt_id;
+        const promptKey = view.session_id + '/' + view.battle.prompt.prompt_id;
         camp.open = readLocal(campNoteKey) === promptKey;
         camp.addEventListener('toggle', () => {
           if (camp.isConnected) saveLocal(campNoteKey, camp.open ? promptKey : '');

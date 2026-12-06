@@ -126,8 +126,8 @@ function paint() {
   const words = last ? (result
     ? endingCopy(result, v)
     : short
-      ? msg('这一仗赢了。铁冠在这儿，大伙儿等着。你说，接下来往哪儿走？', 'We won. The crown’s here and everyone’s waiting. Where do we go from here?')
-      : msg('把脚抬一下，铁冠滚到你靴子底下了。人都到齐了。你打算拿它怎么办？', 'Lift your boot. The crown rolled right under it. Everyone’s here. What shall we do with it?'))
+      ? msg('打赢了。铁冠就丢在脚边，大伙儿都看着你呢。拿个主意吧，下一步往哪儿走？', 'We won. The crown’s sitting right by your boot and everyone’s looking at you. Your call. Where do we go from here?')
+      : msg('把脚挪开点儿，铁冠滚到你靴底下了。人都到齐了，这玩意儿你打算怎么收拾？', 'Move your boot, the crown rolled right under it. Everyone’s here. What do you want done with it?'))
     : t(spoken.text);
   const echo = !note && reading && beat === 0 && arrivalEcho(v);
   if (echo) text.append(make('p', 'sc-memory', t(echo)));
@@ -170,7 +170,7 @@ function paint() {
     const found = witnessCount(v);
     for (const end of endings) {
       const alliance = end.id === 'wake_towns';
-      const label = endingTitle(end, v) + (alliance ? '　' + msg('联军烽台', 'Allied beacons') + ' ' + found + '/PlayCraft-AI/studio/' + needed : '');
+      const label = endingTitle(end, v) + (alliance ? '　' + msg('联军烽台', 'Allied beacons') + ' ' + found + '/' + needed : '');
       choices.append(btn(label, () => commit(end.id), 'choice', busy || (alliance && found < needed)));
     }
   } else {
