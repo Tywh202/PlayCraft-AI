@@ -1,0 +1,17 @@
+name: Play three uploaded courses
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install chromium --with-deps
+      - run: node tests/release/anonymous-course.mjs
+

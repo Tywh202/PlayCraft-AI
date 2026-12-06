@@ -1,0 +1,562 @@
+{
+  "title": [
+    "敦煌洞里留下什么",
+    "What survived at Dunhuang"
+  ],
+  "subtitle": [
+    "走进莫高窟，从壁画、彩塑和写卷里找线索。",
+    "Read cave murals, painted sculptures and manuscripts at Mogao."
+  ],
+  "sources": [
+    {
+      "label": [
+        "联合国教科文组织《莫高窟》",
+        "UNESCO, Mogao Caves"
+      ],
+      "url": "https://whc.unesco.org/en/list/440/"
+    },
+    {
+      "label": [
+        "国际敦煌项目《第17窟中保存了什么》",
+        "International Dunhuang Programme, What was stored in Cave 17?"
+      ],
+      "url": "https://idp.bl.uk/discover/learning/dunhuang/dunhuang-articles/cave-17-the-library-cave/what-was-stored-in-cave-17/"
+    }
+  ],
+  "nodes": [
+    {
+      "topic": [
+        "绿洲旁的莫高窟",
+        "Caves by the oasis"
+      ],
+      "intuition": [
+        "地理位置给出交通背景，研究具体往来还可以查看窟内遗物。",
+        "Location explains access. Objects in the caves provide further evidence about the people who visited."
+      ],
+      "core": [
+        "莫高窟位于敦煌绿洲附近。商贸和宗教往来经过这里，石窟记录了这条路上的佛教艺术。",
+        "Mogao lies near the Dunhuang oasis. Trade and religious travel passed through the area, and the caves preserve Buddhist art from that setting."
+      ],
+      "example": [
+        "在地图上同时标出绿洲、古道和石窟，三者的位置有助于解释人员往来。",
+        "Map the oasis, routes and caves together to understand how people reached the site."
+      ],
+      "pitfall": [
+        "把今天的景区入口当成古道的起点，会把路线画错。",
+        "Mapping a historical route from the modern visitor entrance can misplace the trail."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "为什么把石窟和绿洲放进同一张交通示意图？",
+            "Why put the caves and oasis on the same travel map?"
+          ],
+          "options": [
+            [
+              "说明宗教场所与交通补给地点的关系",
+              "To show how a religious site related to a travel and supply point"
+            ],
+            [
+              "确定所有壁画的作画日期",
+              "To date every mural"
+            ],
+            [
+              "计算每队商旅的货物重量",
+              "To weigh each caravan’s cargo"
+            ],
+            [
+              "证明各窟同期开凿",
+              "To establish that all caves were cut together"
+            ]
+          ],
+          "hint": [
+            "地理位置给出交通背景，研究具体往来还可以查看窟内遗物。",
+            "Location explains access. Objects in the caves provide further evidence about the people who visited."
+          ],
+          "explanation": [
+            "莫高窟位于敦煌绿洲附近。商贸和宗教往来经过这里，石窟记录了这条路上的佛教艺术。",
+            "Mogao lies near the Dunhuang oasis. Trade and religious travel passed through the area, and the caves preserve Buddhist art from that setting."
+          ]
+        },
+        {
+          "prompt": [
+            "想了解一队人怎样到达洞窟，可以先查什么？",
+            "What helps explain how a party of travellers could reach the caves?"
+          ],
+          "options": [
+            [
+              "洞窟、绿洲与古道的相对位置",
+              "The relative positions of the caves, oasis and routes"
+            ],
+            [
+              "现代门票价格",
+              "Current admission fees"
+            ],
+            [
+              "壁画清洁次数",
+              "The number of times a mural has been cleaned"
+            ],
+            [
+              "馆藏目录装订顺序",
+              "The binding order of a catalogue"
+            ]
+          ],
+          "hint": [
+            "在地图上同时标出绿洲、古道和石窟，三者的位置有助于解释人员往来。",
+            "Map the oasis, routes and caves together to understand how people reached the site."
+          ],
+          "explanation": [
+            "莫高窟位于敦煌绿洲附近。商贸和宗教往来经过这里，石窟记录了这条路上的佛教艺术。",
+            "Mogao lies near the Dunhuang oasis. Trade and religious travel passed through the area, and the caves preserve Buddhist art from that setting."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "墙上的画",
+        "Reading a mural"
+      ],
+      "intuition": [
+        "先看图像原来位于哪里，再解释它与周围图像的关系。",
+        "Locate the image before interpreting its relationship to neighbouring scenes."
+      ],
+      "core": [
+        "壁画绘在洞窟墙面。它与同一面墙或对面墙上的图像可以组成一组。",
+        "Murals were painted on cave walls. Images on adjoining or opposite walls can form an ensemble."
+      ],
+      "example": [
+        "给壁画拍照时保留方向、洞窟号和位置，下次才能把一张照片放回原来的画面关系中。",
+        "Record wall direction and cave number when photographing a mural so it can be placed back in context."
+      ],
+      "pitfall": [
+        "照片裁下边缘后，原来贴在哪面墙上就更难看出来。",
+        "Once an image is cropped, clues to its original wall can disappear."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "两张壁画局部照片被混在一起。什么记录最能帮你恢复原顺序？",
+            "Which record best helps place mixed-up mural details back into context?"
+          ],
+          "options": [
+            [
+              "洞窟编号、墙面和原位置",
+              "The cave number, wall and original position"
+            ],
+            [
+              "相机型号和电池电量",
+              "Camera model and battery level"
+            ],
+            [
+              "打印店的文件名",
+              "The print shop’s filenames"
+            ],
+            [
+              "社交媒体上的排序",
+              "Social media ranking"
+            ]
+          ],
+          "hint": [
+            "先看图像原来位于哪里，再解释它与周围图像的关系。",
+            "Locate the image before interpreting its relationship to neighbouring scenes."
+          ],
+          "explanation": [
+            "壁画绘在洞窟墙面。它与同一面墙或对面墙上的图像可以组成一组。",
+            "Murals were painted on cave walls. Images on adjoining or opposite walls can form an ensemble."
+          ]
+        },
+        {
+          "prompt": [
+            "给同一壁画建立图像档案时，应先保留什么？",
+            "Which information should a mural archive retain?"
+          ],
+          "options": [
+            [
+              "每张局部照片在原墙上的位置",
+              "The place of each detail on the wall"
+            ],
+            [
+              "上传社交平台的日期",
+              "The social media upload date"
+            ],
+            [
+              "图像压缩率",
+              "The image compression ratio"
+            ],
+            [
+              "印刷成册后的页码",
+              "The page number in the printed booklet"
+            ]
+          ],
+          "hint": [
+            "给壁画拍照时保留方向、洞窟号和位置，下次才能把一张照片放回原来的画面关系中。",
+            "Record wall direction and cave number when photographing a mural so it can be placed back in context."
+          ],
+          "explanation": [
+            "壁画绘在洞窟墙面。它与同一面墙或对面墙上的图像可以组成一组。",
+            "Murals were painted on cave walls. Images on adjoining or opposite walls can form an ensemble."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "洞窟中的彩塑",
+        "Painted sculpture"
+      ],
+      "intuition": [
+        "同一洞窟内先分别记录绘画与塑像的材料和位置。",
+        "Record the materials and positions of painted images and statues separately."
+      ],
+      "core": [
+        "莫高窟保存着彩塑和壁画。彩塑占据立体空间，形体与洞窟中的摆放位置都可观察。",
+        "Mogao preserves painted sculpture as well as murals. A sculpture occupies physical space, so its form and placement can be studied."
+      ],
+      "example": [
+        "记录一座塑像时，正面照之外也可以画出它与墙壁和入口的位置关系。",
+        "Along with a front view, draw where the statue stands relative to the wall and entrance."
+      ],
+      "pitfall": [
+        "用正面照片估算深度容易失准。",
+        "A frontal photograph can distort the apparent depth of a sculpture."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "哪种记录最有助于理解一身彩塑怎样占据洞窟空间？",
+            "Which record best shows how a painted statue occupied the cave?"
+          ],
+          "options": [
+            [
+              "多个角度的照片和窟内平面位置",
+              "Views from several angles and its position on a cave plan"
+            ],
+            [
+              "只拍展签文字",
+              "A shot of just the display label"
+            ],
+            [
+              "只录颜料价格",
+              "A list of pigment prices"
+            ],
+            [
+              "只量入口门槛",
+              "A measurement of the threshold alone"
+            ]
+          ],
+          "hint": [
+            "同一洞窟内先分别记录绘画与塑像的材料和位置。",
+            "Record the materials and positions of painted images and statues separately."
+          ],
+          "explanation": [
+            "莫高窟保存着彩塑和壁画。彩塑占据立体空间，形体与洞窟中的摆放位置都可观察。",
+            "Mogao preserves painted sculpture as well as murals. A sculpture occupies physical space, so its form and placement can be studied."
+          ]
+        },
+        {
+          "prompt": [
+            "展签想说明礼拜者从入口望见什么，最需补充哪项资料？",
+            "What would help explain what a worshipper saw upon entering?"
+          ],
+          "options": [
+            [
+              "塑像与入口之间的位置关系",
+              "The relationship between the statue and the entrance"
+            ],
+            [
+              "窟号有几位数字",
+              "The number of digits in the cave number"
+            ],
+            [
+              "旅游季节",
+              "The peak tourist season"
+            ],
+            [
+              "现代印刷图录价格",
+              "The price of the modern illustrated catalogue"
+            ]
+          ],
+          "hint": [
+            "记录一座塑像时，正面照之外也可以画出它与墙壁和入口的位置关系。",
+            "Along with a front view, draw where the statue stands relative to the wall and entrance."
+          ],
+          "explanation": [
+            "莫高窟保存着彩塑和壁画。彩塑占据立体空间，形体与洞窟中的摆放位置都可观察。",
+            "Mogao preserves painted sculpture as well as murals. A sculpture occupies physical space, so its form and placement can be studied."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "三〇二窟的车",
+        "The cart in Cave 302"
+      ],
+      "intuition": [
+        "画中的一辆车能说明一个图像细节。车队日常规模需要其他记录。",
+        "A single pictured cart documents a visual detail. Estimating ordinary caravan sizes requires other records."
+      ],
+      "core": [
+        "隋代的莫高窟第302窟画有骆驼拉车的场面。它保存了当时艺术家描绘运输的一种方式。",
+        "Sui-period Cave 302 depicts a camel pulling a cart. It shows one way artists represented transport at the time."
+      ],
+      "example": [
+        "比较壁画中动物与车的位置，能看出画家让骆驼承担什么工作。",
+        "Look at the animal’s position relative to the cart to identify the work it performs in the scene."
+      ],
+      "pitfall": [
+        "一辆画出来的车是图像证据。车流量还需查途经记录。",
+        "A painted cart is visual evidence. Traffic volume calls for passage records."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "给第302窟中的运输图像写说明，哪一项最贴近画面？",
+            "Which caption best describes the transport scene in Cave 302?"
+          ],
+          "options": [
+            [
+              "画中有骆驼拉车",
+              "A camel is shown drawing a cart"
+            ],
+            [
+              "画中有水牛拉犁",
+              "An ox draws a plough"
+            ],
+            [
+              "画中有马拉战车",
+              "Horses draw a war chariot"
+            ],
+            [
+              "画中有人用木筏运粮",
+              "People carry grain on a raft"
+            ]
+          ],
+          "hint": [
+            "画中的一辆车能说明一个图像细节。车队日常规模需要其他记录。",
+            "A single pictured cart documents a visual detail. Estimating ordinary caravan sizes requires other records."
+          ],
+          "explanation": [
+            "隋代的莫高窟第302窟画有骆驼拉车的场面。它保存了当时艺术家描绘运输的一种方式。",
+            "Sui-period Cave 302 depicts a camel pulling a cart. It shows one way artists represented transport at the time."
+          ]
+        },
+        {
+          "prompt": [
+            "若想知道当时每年有多少运输车辆通过敦煌，还要寻找什么？",
+            "What further record would help estimate annual vehicle traffic at Dunhuang?"
+          ],
+          "options": [
+            [
+              "有明确时期和统计范围的通行记录",
+              "Traffic records with a defined period and coverage"
+            ],
+            [
+              "后人画的一张车轮图",
+              "A later drawing of a wheel"
+            ],
+            [
+              "同一壁画的三张照片",
+              "Three photographs of the same wall painting"
+            ],
+            [
+              "现代景区的客流量",
+              "Visitor numbers at the modern site"
+            ]
+          ],
+          "hint": [
+            "比较壁画中动物与车的位置，能看出画家让骆驼承担什么工作。",
+            "Look at the animal’s position relative to the cart to identify the work it performs in the scene."
+          ],
+          "explanation": [
+            "隋代的莫高窟第302窟画有骆驼拉车的场面。它保存了当时艺术家描绘运输的一种方式。",
+            "Sui-period Cave 302 depicts a camel pulling a cart. It shows one way artists represented transport at the time."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "十七号藏经洞",
+        "The Library Cave"
+      ],
+      "intuition": [
+        "出土地应和制作地、制作时间分栏记录。",
+        "Record the findspot separately from where and when an item was made."
+      ],
+      "core": [
+        "莫高窟第17窟又称藏经洞，其中发现过写本和印刷品。同一收藏地点可以保存不同方式制作的材料。",
+        "Mogao Cave 17, known as the Library Cave, held manuscripts and printed works. Items found together could have been produced by different methods."
+      ],
+      "example": [
+        "同一箱资料中既可能有手抄件，也可能有纸上印本，编目时要分别观察。",
+        "A group of finds may include both handwritten and printed items. Catalogue each object on its own evidence."
+      ],
+      "pitfall": [
+        "同窟出土的经卷，可以分别属于不同年代和制作地点。",
+        "Scrolls found in one cave can have different dates and places of manufacture."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "同在第17窟发现的两件文书，怎样判断一件手写、一件印刷？",
+            "How should two texts from Cave 17 be distinguished as manuscript or print?"
+          ],
+          "options": [
+            [
+              "分别检查纸面笔迹和印痕",
+              "Inspect each sheet for writing strokes and printing marks"
+            ],
+            [
+              "只比两卷的长度",
+              "Compare only the lengths"
+            ],
+            [
+              "只比存放柜的编号",
+              "Compare only the cabinets’ numbers"
+            ],
+            [
+              "只看发现地点",
+              "Use only the findspot"
+            ]
+          ],
+          "hint": [
+            "出土地应和制作地、制作时间分栏记录。",
+            "Record the findspot separately from where and when an item was made."
+          ],
+          "explanation": [
+            "莫高窟第17窟又称藏经洞，其中发现过写本和印刷品。同一收藏地点可以保存不同方式制作的材料。",
+            "Mogao Cave 17, known as the Library Cave, held manuscripts and printed works. Items found together could have been produced by different methods."
+          ]
+        },
+        {
+          "prompt": [
+            "一卷书在藏经洞发现，登录时可以直接确定哪一栏？",
+            "Which catalogue field is established by a find in the Library Cave?"
+          ],
+          "options": [
+            [
+              "发现地点",
+              "Findspot"
+            ],
+            [
+              "制作年份",
+              "Year of manufacture"
+            ],
+            [
+              "抄写者姓名",
+              "Scribe’s name"
+            ],
+            [
+              "最初印制的工坊",
+              "Original printing workshop"
+            ]
+          ],
+          "hint": [
+            "同一箱资料中既可能有手抄件，也可能有纸上印本，编目时要分别观察。",
+            "A group of finds may include both handwritten and printed items. Catalogue each object on its own evidence."
+          ],
+          "explanation": [
+            "莫高窟第17窟又称藏经洞，其中发现过写本和印刷品。同一收藏地点可以保存不同方式制作的材料。",
+            "Mogao Cave 17, known as the Library Cave, held manuscripts and printed works. Items found together could have been produced by different methods."
+          ]
+        }
+      ],
+      "source_index": 1
+    },
+    {
+      "topic": [
+        "跨越千年的洞窟群",
+        "A thousand years of caves"
+      ],
+      "intuition": [
+        "把有可靠年代依据的材料作为比较起点。",
+        "Use securely dated material as a starting point for comparison."
+      ],
+      "core": [
+        "莫高窟的营建与艺术创作延续了约千年。编年时要分别判断每座洞窟和遗物。",
+        "Construction and artistic work at Mogao span roughly a millennium. Date each cave and object on its own evidence."
+      ],
+      "example": [
+        "两窟题材相近，若有明确纪年铭题，可据此分别讨论各自所处的时期。",
+        "Two caves can share a subject. Dated inscriptions can help place each in its own period."
+      ],
+      "pitfall": [
+        "窟号是编目编号，年代要从题记、风格等材料另查。",
+        "A cave number identifies a record. Date the work using inscriptions and other evidence."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "有人给所有莫高窟艺术品统一写了一个年份，怎样改进编目？",
+            "How could a catalogue that assigns one date to every Mogao work be improved?"
+          ],
+          "options": [
+            [
+              "分别核查各窟和各件作品的年代依据",
+              "Check dating evidence for each cave and each work"
+            ],
+            [
+              "全写成开窟的第一年",
+              "Date all works to the year digging began"
+            ],
+            [
+              "全写成现代修复年",
+              "Give every work its restoration year"
+            ],
+            [
+              "共用最晚一次修缮年份",
+              "Use the most recent repair date for all"
+            ]
+          ],
+          "hint": [
+            "把有可靠年代依据的材料作为比较起点。",
+            "Use securely dated material as a starting point for comparison."
+          ],
+          "explanation": [
+            "莫高窟的营建与艺术创作延续了约千年。编年时要分别判断每座洞窟和遗物。",
+            "Construction and artistic work at Mogao span roughly a millennium. Date each cave and object on its own evidence."
+          ]
+        },
+        {
+          "prompt": [
+            "要比较两个时期的风格，哪一组样本最好？",
+            "Which sample would be strongest for comparing styles across periods?"
+          ],
+          "options": [
+            [
+              "各有可靠断代依据的作品",
+              "Works securely dated to their respective periods"
+            ],
+            [
+              "同一洞窟今天的两张照片",
+              "Two modern photos of the same cave"
+            ],
+            [
+              "两份没有年代的临摹稿",
+              "Two undated copies"
+            ],
+            [
+              "同一构图的不同裁切",
+              "Two crops of the same composition"
+            ]
+          ],
+          "hint": [
+            "两窟题材相近，若有明确纪年铭题，可据此分别讨论各自所处的时期。",
+            "Two caves can share a subject. Dated inscriptions can help place each in its own period."
+          ],
+          "explanation": [
+            "莫高窟的营建与艺术创作延续了约千年。编年时要分别判断每座洞窟和遗物。",
+            "Construction and artistic work at Mogao span roughly a millennium. Date each cave and object on its own evidence."
+          ]
+        }
+      ],
+      "source_index": 0
+    }
+  ]
+}

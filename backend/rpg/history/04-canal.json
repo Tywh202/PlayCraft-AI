@@ -1,0 +1,555 @@
+{
+  "title": [
+    "把粮从南方运来",
+    "Moving grain on the Grand Canal"
+  ],
+  "subtitle": [
+    "跟着一船米看运河怎样连起各地的水系。",
+    "Follow a grain boat through the connected river basins."
+  ],
+  "sources": [
+    {
+      "label": [
+        "联合国教科文组织《中国大运河》",
+        "UNESCO, The Grand Canal"
+      ],
+      "url": "https://whc.unesco.org/en/list/1443/"
+    }
+  ],
+  "nodes": [
+    {
+      "topic": [
+        "早期渠段",
+        "The early channels"
+      ],
+      "intuition": [
+        "给一段渠断代时，要写明调查的是哪一段。",
+        "When dating a canal, specify the section being studied."
+      ],
+      "core": [
+        "大运河由不同时期的渠段组成。部分水道的开凿可追溯到公元前5世纪。",
+        "The Grand Canal incorporates channels built at different times. Work on some sections goes back to the fifth century BCE."
+      ],
+      "example": [
+        "一段古渠的年代早于隋朝，可以把它与后来的接通工程分列。",
+        "An early channel may predate the Sui. Catalogue its construction separately from later connections."
+      ],
+      "pitfall": [
+        "展签要写清开挖、接通还是后来的疏浚。",
+        "State whether a date marks digging, connection or later dredging."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "地方水道年代早于隋代，如何放入大运河沿革图？",
+            "How should a local channel older than the Sui appear on a canal timeline?"
+          ],
+          "options": [
+            [
+              "作为后来并入大网络的早期渠段",
+              "As an early section later incorporated into a larger network"
+            ],
+            [
+              "标为隋代新挖的渠段",
+              "Mark it as first dug under the Sui"
+            ],
+            [
+              "按今天疏浚日期定年",
+              "Date it by its last modern dredging"
+            ],
+            [
+              "把它移到元代才出现的路线",
+              "Transfer it onto a route first used under the Yuan"
+            ]
+          ],
+          "hint": [
+            "给一段渠断代时，要写明调查的是哪一段。",
+            "When dating a canal, specify the section being studied."
+          ],
+          "explanation": [
+            "大运河由不同时期的渠段组成。部分水道的开凿可追溯到公元前5世纪。",
+            "The Grand Canal incorporates channels built at different times. Work on some sections goes back to the fifth century BCE."
+          ]
+        },
+        {
+          "prompt": [
+            "一块标牌要写“始建时间”。先要问清什么？",
+            "Before dating the start of construction, what needs clarification?"
+          ],
+          "options": [
+            [
+              "所说的是这个渠段还是统一的运河系统",
+              "Whether the date concerns this section or the integrated system"
+            ],
+            [
+              "今天行船的班次",
+              "The modern shipping schedule"
+            ],
+            [
+              "谁设计了展板",
+              "Who designed the display"
+            ],
+            [
+              "标牌采用多大字号",
+              "The font size on the sign"
+            ]
+          ],
+          "hint": [
+            "一段古渠的年代早于隋朝，可以把它与后来的接通工程分列。",
+            "An early channel may predate the Sui. Catalogue its construction separately from later connections."
+          ],
+          "explanation": [
+            "大运河由不同时期的渠段组成。部分水道的开凿可追溯到公元前5世纪。",
+            "The Grand Canal incorporates channels built at different times. Work on some sections goes back to the fifth century BCE."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "隋代的连接工程",
+        "Connecting the Sui system"
+      ],
+      "intuition": [
+        "把疏通旧渠、开凿新段和连成水系分开注明。",
+        "Distinguish dredging an old channel, constructing a new one and linking routes."
+      ],
+      "core": [
+        "公元7世纪，隋朝首次把分散水道作为全国性的交通系统来建设。",
+        "In the seventh century CE the Sui conceived the separate waterways as an integrated transport system for the empire."
+      ],
+      "example": [
+        "在不同时期的水系图上标出接通之处，可以看到路线如何从地方延伸到远方。",
+        "Compare waterway maps from different periods to see how connections extended travel beyond local routes."
+      ],
+      "pitfall": [
+        "有些河段在大工程开始前已经通船。",
+        "Some reaches already carried boats before the larger project began."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "隋代工程最能解释哪一项变化？",
+            "Which change best describes the Sui project?"
+          ],
+          "options": [
+            [
+              "分散的地方航道被组织成全国交通网",
+              "Separate regional waterways became an empire-wide network"
+            ],
+            [
+              "运输完全转移到海上",
+              "All transport shifted to sea"
+            ],
+            [
+              "内陆城市停止使用水运",
+              "Inland cities stopped using waterways"
+            ],
+            [
+              "各地航道都改成独立封闭水系",
+              "Regional waterways became isolated systems"
+            ]
+          ],
+          "hint": [
+            "把疏通旧渠、开凿新段和连成水系分开注明。",
+            "Distinguish dredging an old channel, constructing a new one and linking routes."
+          ],
+          "explanation": [
+            "公元7世纪，隋朝首次把分散水道作为全国性的交通系统来建设。",
+            "In the seventh century CE the Sui conceived the separate waterways as an integrated transport system for the empire."
+          ]
+        },
+        {
+          "prompt": [
+            "两条旧河之间新增一段渠道，应怎样描述它的作用？",
+            "What did a new channel between old waterways add?"
+          ],
+          "options": [
+            [
+              "它让原来分开的水路能够连续通行",
+              "It allowed travellers to continue between previously separate routes"
+            ],
+            [
+              "它统一了两条旧河的名称",
+              "It gave the two rivers the same name"
+            ],
+            [
+              "它让两岸田地变成同一行政区",
+              "It placed both banks in one administrative district"
+            ],
+            [
+              "它废止沿线所有仓储",
+              "It closed every warehouse along the route"
+            ]
+          ],
+          "hint": [
+            "在不同时期的水系图上标出接通之处，可以看到路线如何从地方延伸到远方。",
+            "Compare waterway maps from different periods to see how connections extended travel beyond local routes."
+          ],
+          "explanation": [
+            "公元7世纪，隋朝首次把分散水道作为全国性的交通系统来建设。",
+            "In the seventh century CE the Sui conceived the separate waterways as an integrated transport system for the empire."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "跨流域航行",
+        "Connecting river basins"
+      ],
+      "intuition": [
+        "看航程时，检查天然河流和人工河段能否接续。",
+        "Check where navigable natural rivers and artificial channels join."
+      ],
+      "core": [
+        "到13世纪，大运河连接中国五大河流水系。人工渠道使船货能从一个流域进入另一个流域。",
+        "By the thirteenth century the canal linked five major river basins. Artificial channels allowed cargo to move between them."
+      ],
+      "example": [
+        "把天然河道用蓝色标出来，再用另一种颜色标出跨越流域的人工段。",
+        "Mark natural rivers in one colour and the man-made links between basins in another."
+      ],
+      "pitfall": [
+        "在图上看起来相邻的两条河，船得有实际通道才能驶过去。",
+        "Rivers may look adjacent on a map. A boat needs a navigable link."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "为什么运河运输图要同时标出天然河流和人工渠段？",
+            "Why does a reconstruction of transport need more than natural rivers?"
+          ],
+          "options": [
+            [
+              "跨流域的人工连接段也是航程的一部分",
+              "Artificial links between river basins formed part of the voyage"
+            ],
+            [
+              "各段水路都沿海岸行进",
+              "Every reach follows the coastline"
+            ],
+            [
+              "古代没有天然水道",
+              "There were no natural waterways in antiquity"
+            ],
+            [
+              "河名在各朝始终没变",
+              "All river names stayed constant"
+            ]
+          ],
+          "hint": [
+            "看航程时，检查天然河流和人工河段能否接续。",
+            "Check where navigable natural rivers and artificial channels join."
+          ],
+          "explanation": [
+            "到13世纪，大运河连接中国五大河流水系。人工渠道使船货能从一个流域进入另一个流域。",
+            "By the thirteenth century the canal linked five major river basins. Artificial channels allowed cargo to move between them."
+          ]
+        },
+        {
+          "prompt": [
+            "两批货要从不同流域汇到一处，应优先找什么？",
+            "What feature matters when cargo from two basins must meet?"
+          ],
+          "options": [
+            [
+              "两套水路之间可供通航的连接段",
+              "A navigable connection between the water systems"
+            ],
+            [
+              "两处仓库的斗形量器",
+              "The shape of grain measures at two warehouses"
+            ],
+            [
+              "两岸是否同属一县",
+              "Whether both banks lay in one county"
+            ],
+            [
+              "船民使用哪种方言",
+              "Which dialect the boat crews spoke"
+            ]
+          ],
+          "hint": [
+            "把天然河道用蓝色标出来，再用另一种颜色标出跨越流域的人工段。",
+            "Mark natural rivers in one colour and the man-made links between basins in another."
+          ],
+          "explanation": [
+            "到13世纪，大运河连接中国五大河流水系。人工渠道使船货能从一个流域进入另一个流域。",
+            "By the thirteenth century the canal linked five major river basins. Artificial channels allowed cargo to move between them."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "漕粮的去向",
+        "Grain shipments"
+      ],
+      "intuition": [
+        "区分粮食的产地、转运处和最终交付地点。",
+        "Distinguish where grain was produced, transferred and delivered."
+      ],
+      "core": [
+        "大运河运过粮食等物资。把粮食运到需要长期供给的城市，是这套水运系统的一项具体用途。",
+        "The canal carried grain and other supplies. Moving food to cities that needed regular provisioning was one of its practical uses."
+      ],
+      "example": [
+        "要查一批粮的去向，可把仓库交接记录同航线和收货地点放在一起。",
+        "To trace a shipment, compare warehouse handover records with the route and receiving location."
+      ],
+      "pitfall": [
+        "要查货物出发和到达的地点，仓库的位置只是其中一项线索。",
+        "A warehouse location is one clue. Check where its cargo came from and went."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "哪组资料最有助于复原一批漕粮的运输？",
+            "Which material best reconstructs a grain shipment?"
+          ],
+          "options": [
+            [
+              "仓库收发记录与沿线交接地点",
+              "Warehouse dispatch and receipt records with transfer locations"
+            ],
+            [
+              "一座仓库的屋瓦颜色",
+              "The roof tiles of one granary"
+            ],
+            [
+              "河岸商铺今日的租金",
+              "Current shop rents on the bank"
+            ],
+            [
+              "现代客轮的票价",
+              "Modern ferry fares"
+            ]
+          ],
+          "hint": [
+            "区分粮食的产地、转运处和最终交付地点。",
+            "Distinguish where grain was produced, transferred and delivered."
+          ],
+          "explanation": [
+            "大运河运过粮食等物资。把粮食运到需要长期供给的城市，是这套水运系统的一项具体用途。",
+            "The canal carried grain and other supplies. Moving food to cities that needed regular provisioning was one of its practical uses."
+          ]
+        },
+        {
+          "prompt": [
+            "一座大城需要按时收到粮食。运河承担了哪项工作？",
+            "How did a canal help a city receive regular food supplies?"
+          ],
+          "options": [
+            [
+              "把各地粮食水运到消费地",
+              "It moved grain from producing areas to consumers by water"
+            ],
+            [
+              "在仓库中种出粮食",
+              "Growing grain inside the granary"
+            ],
+            [
+              "规定稻种的播种日期",
+              "Setting the date for sowing rice seed"
+            ],
+            [
+              "把所有粮食磨成面粉",
+              "Milling all grain into flour"
+            ]
+          ],
+          "hint": [
+            "要查一批粮的去向，可把仓库交接记录同航线和收货地点放在一起。",
+            "To trace a shipment, compare warehouse handover records with the route and receiving location."
+          ],
+          "explanation": [
+            "大运河运过粮食等物资。把粮食运到需要长期供给的城市，是这套水运系统的一项具体用途。",
+            "The canal carried grain and other supplies. Moving food to cities that needed regular provisioning was one of its practical uses."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "水闸与水位",
+        "Locks and water levels"
+      ],
+      "intuition": [
+        "闸门的作用要结合水位差来解释。",
+        "Explain a gate’s purpose in relation to the difference in water level."
+      ],
+      "core": [
+        "运河需要管理不同河段之间的水位。闸门通过控制水流帮助船只通过有高差的渠段。",
+        "Canal operators had to manage water levels. Gates control flow so vessels can pass between stretches at different levels."
+      ],
+      "example": [
+        "上下游水位不同，管理人员先观察船所在河段，再调整闸门。",
+        "With different levels upstream and downstream, operators first check the boat’s position before adjusting a gate."
+      ],
+      "pitfall": [
+        "观察水位变化时，要把闸内、上游、下游分开记录。",
+        "Record the levels inside the lock, upstream and downstream separately."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "一船粮遇到上下游水位差，到达哪类设施时要按次序操作？",
+            "Which facility requires a controlled sequence when a grain boat meets a change in water level?"
+          ],
+          "options": [
+            [
+              "调节水位的船闸",
+              "A navigation lock that manages water levels"
+            ],
+            [
+              "堆货的码头",
+              "A cargo landing"
+            ],
+            [
+              "拉船的纤道",
+              "A towpath"
+            ],
+            [
+              "储粮的仓廒",
+              "A granary"
+            ]
+          ],
+          "hint": [
+            "闸门的作用要结合水位差来解释。",
+            "Explain a gate’s purpose in relation to the difference in water level."
+          ],
+          "explanation": [
+            "运河需要管理不同河段之间的水位。闸门通过控制水流帮助船只通过有高差的渠段。",
+            "Canal operators had to manage water levels. Gates control flow so vessels can pass between stretches at different levels."
+          ]
+        },
+        {
+          "prompt": [
+            "解释船闸的用途，最有帮助的现场记录是什么？",
+            "What observation best explains how a lock works?"
+          ],
+          "options": [
+            [
+              "开闭闸门时船旁水位的变化",
+              "Changes in the water level beside the vessel as the gates operate"
+            ],
+            [
+              "河边集市的营业时间",
+              "Market opening hours"
+            ],
+            [
+              "附近粮仓的屋脊高度",
+              "The height of a granary roof"
+            ],
+            [
+              "岸边碑刻的字体",
+              "The script on a bank-side stele"
+            ]
+          ],
+          "hint": [
+            "上下游水位不同，管理人员先观察船所在河段，再调整闸门。",
+            "With different levels upstream and downstream, operators first check the boat’s position before adjusting a gate."
+          ],
+          "explanation": [
+            "运河需要管理不同河段之间的水位。闸门通过控制水流帮助船只通过有高差的渠段。",
+            "Canal operators had to manage water levels. Gates control flow so vessels can pass between stretches at different levels."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "历代运河路线",
+        "Changing routes"
+      ],
+      "intuition": [
+        "在任何关于里程的数字旁写上所指的年代和范围。",
+        "Attach a period and a geographic scope to every distance figure."
+      ],
+      "core": [
+        "大运河经过长期建设和维护。到13世纪，人工水道总长已超过两千公里。",
+        "The canal was built and maintained over many centuries. By the thirteenth century the artificial waterways exceeded 2,000 kilometres."
+      ],
+      "example": [
+        "在同一张底图上分时期标出渠道，能够看到古今航线的变化。",
+        "Plot channels from different periods on the same base map to see how routes changed."
+      ],
+      "pitfall": [
+        "同名的一条运河在两个朝代可能走不同的路线。",
+        "A canal with the same name could follow different routes under different dynasties."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "一本运输史把13世纪的里程套在隋代地图上，应该怎样修订？",
+            "How should a study using thirteenth-century distances on a Sui map be corrected?"
+          ],
+          "options": [
+            [
+              "按各时期的渠段分别重建与统计",
+              "Reconstruct and measure the sections belonging to each period"
+            ],
+            [
+              "挑最长的数字作通用里程",
+              "Use the longest figure for every period"
+            ],
+            [
+              "把现代航运里程套用到各朝",
+              "Apply modern shipping distances to every dynasty"
+            ],
+            [
+              "只要起终点地名相同就沿用原值",
+              "Reuse a figure whenever endpoint names match"
+            ]
+          ],
+          "hint": [
+            "在任何关于里程的数字旁写上所指的年代和范围。",
+            "Attach a period and a geographic scope to every distance figure."
+          ],
+          "explanation": [
+            "大运河经过长期建设和维护。到13世纪，人工水道总长已超过两千公里。",
+            "The canal was built and maintained over many centuries. By the thirteenth century the artificial waterways exceeded 2,000 kilometres."
+          ]
+        },
+        {
+          "prompt": [
+            "对比现代航道与古代航路，先要确认什么？",
+            "What should be established before comparing a modern route with an ancient one?"
+          ],
+          "options": [
+            [
+              "各条图线对应的具体时期",
+              "The period represented by each line on the map"
+            ],
+            [
+              "各图采用的配色",
+              "The palette used in each map"
+            ],
+            [
+              "旅游地图的售价",
+              "The price of the tourist map"
+            ],
+            [
+              "展板上的装饰图案",
+              "The displays’ decorative patterns"
+            ]
+          ],
+          "hint": [
+            "在同一张底图上分时期标出渠道，能够看到古今航线的变化。",
+            "Plot channels from different periods on the same base map to see how routes changed."
+          ],
+          "explanation": [
+            "大运河经过长期建设和维护。到13世纪，人工水道总长已超过两千公里。",
+            "The canal was built and maintained over many centuries. By the thirteenth century the artificial waterways exceeded 2,000 kilometres."
+          ]
+        }
+      ],
+      "source_index": 0
+    }
+  ]
+}

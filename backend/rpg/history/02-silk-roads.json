@@ -1,0 +1,555 @@
+{
+  "title": [
+    "沿着丝路找驿站",
+    "Following the Silk Roads"
+  ],
+  "subtitle": [
+    "为商队选一条能补水、歇脚、过山口的路。",
+    "Trace water, stopping places and mountain passes along the corridor."
+  ],
+  "sources": [
+    {
+      "label": [
+        "联合国教科文组织《长安—天山廊道路网》",
+        "UNESCO, Silk Roads: the Chang’an–Tianshan Corridor"
+      ],
+      "url": "https://whc.unesco.org/en/list/1442/"
+    }
+  ],
+  "nodes": [
+    {
+      "topic": [
+        "长安到七河",
+        "From Chang’an to Zhetysu"
+      ],
+      "intuition": [
+        "先查地图画的是整套路网，还是其中一条廊道。",
+        "Check whether a map shows the whole network or just one corridor."
+      ],
+      "core": [
+        "长安、洛阳以西，古道连到中亚七河地区。列入世界遗产的是丝路路网中的一段。",
+        "The inscribed corridor runs west from Chang’an and Luoyang to Zhetysu in Central Asia. It covers part of a wider network."
+      ],
+      "example": [
+        "画一张廊道示意图，两端分别标出中国古都与中亚七河地区。",
+        "On a sketch map, mark the old Chinese capitals at one end and Zhetysu at the other."
+      ],
+      "pitfall": [
+        "一段廊道只覆盖整张丝路网络的一部分。",
+        "A corridor is one part of the wider Silk Roads network."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "地图只画到七河地区。给它取哪个标题最准确？",
+            "Which heading fits a map ending at Zhetysu?"
+          ],
+          "options": [
+            [
+              "长安—天山廊道",
+              "The Chang’an–Tianshan Corridor"
+            ],
+            [
+              "大运河隋唐段",
+              "The Sui–Tang Grand Canal"
+            ],
+            [
+              "丝绸之路全程",
+              "The entire Silk Roads network"
+            ],
+            [
+              "河西走廊东段",
+              "The eastern Hexi Corridor"
+            ]
+          ],
+          "hint": [
+            "先查地图画的是整套路网，还是其中一条廊道。",
+            "Check whether a map shows the whole network or just one corridor."
+          ],
+          "explanation": [
+            "长安、洛阳以西，古道连到中亚七河地区。列入世界遗产的是丝路路网中的一段。",
+            "The inscribed corridor runs west from Chang’an and Luoyang to Zhetysu in Central Asia. It covers part of a wider network."
+          ]
+        },
+        {
+          "prompt": [
+            "哪一对地名可以标出这段廊道的东西两端？",
+            "Which pair of places marks opposite ends of the corridor?"
+          ],
+          "options": [
+            [
+              "长安、洛阳一带与中亚七河地区",
+              "The Chang’an–Luoyang area and Zhetysu in Central Asia"
+            ],
+            [
+              "成都平原和珠江口",
+              "The Chengdu Plain and the Pearl estuary"
+            ],
+            [
+              "北京和杭州",
+              "Beijing and Hangzhou"
+            ],
+            [
+              "长安和罗马",
+              "Chang’an and Rome"
+            ]
+          ],
+          "hint": [
+            "画一张廊道示意图，两端分别标出中国古都与中亚七河地区。",
+            "On a sketch map, mark the old Chinese capitals at one end and Zhetysu at the other."
+          ],
+          "explanation": [
+            "长安、洛阳以西，古道连到中亚七河地区。列入世界遗产的是丝路路网中的一段。",
+            "The inscribed corridor runs west from Chang’an and Luoyang to Zhetysu in Central Asia. It covers part of a wider network."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "沙地里的水源",
+        "Water in dry country"
+      ],
+      "intuition": [
+        "估计一天能走多远时，把下一个补水点也标出来。",
+        "When estimating a day’s travel, mark the next available water source."
+      ],
+      "core": [
+        "穿过干旱地区的商旅需要沿途的水和补给。绿洲让一段长路有了落脚处。",
+        "Travellers crossing dry country needed water and supplies. Oases provided places to stop."
+      ],
+      "example": [
+        "两条路都通向下一处市场，绕行绿洲的那条路有水可补。",
+        "Two paths lead to the next market. The one passing an oasis offers a chance to refill water."
+      ],
+      "pitfall": [
+        "今天的水源分布可能已经改变，要找当时的水文证据。",
+        "Modern water sources may have shifted. Look for evidence from the period."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "两条路线目的地相同，商队为何可能选较长的一条？",
+            "Why might a caravan choose the longer of two paths to the same market?"
+          ],
+          "options": [
+            [
+              "沿途有可靠水源",
+              "It passes reliable water sources"
+            ],
+            [
+              "全程沿一直线行进",
+              "It follows a straight line throughout"
+            ],
+            [
+              "两端的海拔完全相同",
+              "Its endpoints have identical elevations"
+            ],
+            [
+              "图上所跨经线最少",
+              "It crosses the fewest meridians"
+            ]
+          ],
+          "hint": [
+            "估计一天能走多远时，把下一个补水点也标出来。",
+            "When estimating a day’s travel, mark the next available water source."
+          ],
+          "explanation": [
+            "穿过干旱地区的商旅需要沿途的水和补给。绿洲让一段长路有了落脚处。",
+            "Travellers crossing dry country needed water and supplies. Oases provided places to stop."
+          ]
+        },
+        {
+          "prompt": [
+            "要重建队伍的休息点，最值得先叠加哪种地图？",
+            "Which map layer would help locate likely rest stops in dry country?"
+          ],
+          "options": [
+            [
+              "绿洲和可取水的地点",
+              "Oases and accessible water"
+            ],
+            [
+              "今天的省级行政区",
+              "Present-day provincial boundaries"
+            ],
+            [
+              "现代机场航线",
+              "Modern airline routes"
+            ],
+            [
+              "当代时区分界",
+              "Modern time zones"
+            ]
+          ],
+          "hint": [
+            "两条路都通向下一处市场，绕行绿洲的那条路有水可补。",
+            "Two paths lead to the next market. The one passing an oasis offers a chance to refill water."
+          ],
+          "explanation": [
+            "穿过干旱地区的商旅需要沿途的水和补给。绿洲让一段长路有了落脚处。",
+            "Travellers crossing dry country needed water and supplies. Oases provided places to stop."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "途中驿站",
+        "Posthouses"
+      ],
+      "intuition": [
+        "把一处建筑与相邻道路、前后站点一并考察。",
+        "Study the building together with nearby roads and the stops on either side."
+      ],
+      "core": [
+        "驿站供路途中的人员停歇、换取补给和传递消息。它在长途路线上的位置也是线索。",
+        "A posthouse provided a stop for supplies and communications. Its place on a longer route helps explain its use."
+      ],
+      "example": [
+        "一份文书分段送往远方，沿途有人换班接手。",
+        "A dispatch travels in stages, changing hands at stops along the way."
+      ],
+      "pitfall": [
+        "驿站、市场和客栈都有人停留，辨认功能还得看布局和文书。",
+        "Posting stations, markets and inns all drew travellers. Layout and records help tell them apart."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "哪一类遗址最适合研究沿途人员怎样接力送信？",
+            "Which kind of site would help study how dispatches changed hands?"
+          ],
+          "options": [
+            [
+              "驿站",
+              "A posthouse"
+            ],
+            [
+              "王陵",
+              "A royal tomb"
+            ],
+            [
+              "石窟主殿",
+              "A cave sanctuary"
+            ],
+            [
+              "制陶窑",
+              "A pottery kiln"
+            ]
+          ],
+          "hint": [
+            "把一处建筑与相邻道路、前后站点一并考察。",
+            "Study the building together with nearby roads and the stops on either side."
+          ],
+          "explanation": [
+            "驿站供路途中的人员停歇、换取补给和传递消息。它在长途路线上的位置也是线索。",
+            "A posthouse provided a stop for supplies and communications. Its place on a longer route helps explain its use."
+          ]
+        },
+        {
+          "prompt": [
+            "想辨认一处建筑的中途转运功能，可以查看哪项关系？",
+            "What relationship would help identify an intermediate relay point?"
+          ],
+          "options": [
+            [
+              "它与古道及前后站点的距离",
+              "Its distance from the route and neighbouring relay stations"
+            ],
+            [
+              "屋顶瓦片的颜色",
+              "The colour of the roof tiles"
+            ],
+            [
+              "现代公路上的限速",
+              "The speed limit on the modern road"
+            ],
+            [
+              "景区售票厅的方位",
+              "The current ticket office location"
+            ]
+          ],
+          "hint": [
+            "一份文书分段送往远方，沿途有人换班接手。",
+            "A dispatch travels in stages, changing hands at stops along the way."
+          ],
+          "explanation": [
+            "驿站供路途中的人员停歇、换取补给和传递消息。它在长途路线上的位置也是线索。",
+            "A posthouse provided a stop for supplies and communications. Its place on a longer route helps explain its use."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "山口与烽燧",
+        "Passes and beacon towers"
+      ],
+      "intuition": [
+        "先分清通行的位置和观察通行的位置。",
+        "Distinguish a crossing from a vantage point overlooking it."
+      ],
+      "core": [
+        "廊道沿线保有关隘和烽燧。山口约束通行的方向，烽燧帮助守望者传递警报。",
+        "Passes and beacon towers survive along the corridor. A pass channels movement, while beacon stations relayed warnings."
+      ],
+      "example": [
+        "研究地形时，在狭窄通道附近标出能互相望见的高处。",
+        "When studying terrain, mark high points overlooking a narrow approach."
+      ],
+      "pitfall": [
+        "现代观景点视野好，也要查它在当时是否承担守望任务。",
+        "A good view today still needs evidence of its use as a lookout at the time."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "研究守望者怎样发现并传递紧急消息，首选哪类地点？",
+            "Where should a historian look for evidence of relaying an alarm?"
+          ],
+          "options": [
+            [
+              "关口附近的烽燧",
+              "Beacon towers near a pass"
+            ],
+            [
+              "绿洲中的陶窑",
+              "A pottery kiln in an oasis"
+            ],
+            [
+              "城内的染坊",
+              "A town dyeworks"
+            ],
+            [
+              "河岸的粮仓",
+              "A riverside granary"
+            ]
+          ],
+          "hint": [
+            "先分清通行的位置和观察通行的位置。",
+            "Distinguish a crossing from a vantage point overlooking it."
+          ],
+          "explanation": [
+            "廊道沿线保有关隘和烽燧。山口约束通行的方向，烽燧帮助守望者传递警报。",
+            "Passes and beacon towers survive along the corridor. A pass channels movement, while beacon stations relayed warnings."
+          ]
+        },
+        {
+          "prompt": [
+            "比较守望点的位置时，哪项记录最有用？",
+            "Which observation would help compare lookout sites?"
+          ],
+          "options": [
+            [
+              "高处能否看见相邻岗哨和进山通道",
+              "Visibility of the next station and the mountain approach"
+            ],
+            [
+              "绘制展板时所用的底色",
+              "The background colour of the display"
+            ],
+            [
+              "现代公路的收费标准",
+              "The toll on the modern road"
+            ],
+            [
+              "建筑残墙所占面积",
+              "The area of surviving wall"
+            ]
+          ],
+          "hint": [
+            "研究地形时，在狭窄通道附近标出能互相望见的高处。",
+            "When studying terrain, mark high points overlooking a narrow approach."
+          ],
+          "explanation": [
+            "廊道沿线保有关隘和烽燧。山口约束通行的方向，烽燧帮助守望者传递警报。",
+            "Passes and beacon towers survive along the corridor. A pass channels movement, while beacon stations relayed warnings."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "路边的石窟寺",
+        "Cave temples on the route"
+      ],
+      "intuition": [
+        "把寺院位置与寺内图像、铭文结合起来读。",
+        "Read a temple’s location alongside its imagery and inscriptions."
+      ],
+      "core": [
+        "这条廊道留有城镇、道路，也留有佛教石窟寺。后者为信仰随着人员往来传播提供实物线索。",
+        "The corridor preserves towns and roads as well as Buddhist cave temples. The temples provide material evidence of religious exchange."
+      ],
+      "example": [
+        "在城址和驿站图层之外，再标一层石窟寺，可以讨论旅行者接触过哪些宗教场所。",
+        "Adding cave temples to a map of towns and relay stations reveals places where travellers encountered religious life."
+      ],
+      "pitfall": [
+        "同一条路可以有多种信仰，找到一座寺院要标清地点和年代。",
+        "Several faiths could share a road. Locate and date each sanctuary."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "哪类遗存最适合讨论这条路上的宗教往来？",
+            "Which remains best illuminate religious contacts along the corridor?"
+          ],
+          "options": [
+            [
+              "佛教石窟寺",
+              "Buddhist cave temples"
+            ],
+            [
+              "铸钱模具",
+              "Coin moulds"
+            ],
+            [
+              "灌渠闸口",
+              "Canal sluices"
+            ],
+            [
+              "车辙宽度",
+              "Wheel-track widths"
+            ]
+          ],
+          "hint": [
+            "把寺院位置与寺内图像、铭文结合起来读。",
+            "Read a temple’s location alongside its imagery and inscriptions."
+          ],
+          "explanation": [
+            "这条廊道留有城镇、道路，也留有佛教石窟寺。后者为信仰随着人员往来传播提供实物线索。",
+            "The corridor preserves towns and roads as well as Buddhist cave temples. The temples provide material evidence of religious exchange."
+          ]
+        },
+        {
+          "prompt": [
+            "要从交通史转向信仰史，应该给古道地图补充哪层信息？",
+            "Which addition turns a transport map into a tool for studying belief?"
+          ],
+          "options": [
+            [
+              "寺院的分布和礼拜图像",
+              "The distribution of temples and their devotional imagery"
+            ],
+            [
+              "驿站的平均间距",
+              "Mean spacing of post stations"
+            ],
+            [
+              "谷仓容量",
+              "Granary capacities"
+            ],
+            [
+              "山路坡度",
+              "Road gradients"
+            ]
+          ],
+          "hint": [
+            "在城址和驿站图层之外，再标一层石窟寺，可以讨论旅行者接触过哪些宗教场所。",
+            "Adding cave temples to a map of towns and relay stations reveals places where travellers encountered religious life."
+          ],
+          "explanation": [
+            "这条廊道留有城镇、道路，也留有佛教石窟寺。后者为信仰随着人员往来传播提供实物线索。",
+            "The corridor preserves towns and roads as well as Buddhist cave temples. The temples provide material evidence of religious exchange."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "三十三处遗产点",
+        "Thirty-three component sites"
+      ],
+      "intuition": [
+        "一张选址清单和全部古代城镇的总数有不同用途。",
+        "A selection of protected sites and a census of ancient settlements answer different questions."
+      ],
+      "core": [
+        "世界遗产登记列出这条廊道的33个组成点。名单给出研究样本和范围，古代路网还延伸到这些点之外。",
+        "The World Heritage property lists 33 component sites. The list defines the selected property while the historical network extends beyond it."
+      ],
+      "example": [
+        "看世界遗产地图时，先读图例，确认小圆点表示登记地点。",
+        "Read the key before counting dots on a heritage map. Here the dots mark listed sites."
+      ],
+      "pitfall": [
+        "地图上的点经过遴选；统计古代聚落要另找调查资料。",
+        "The map shows a selection. A settlement count requires survey data."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "地图上有33个遗产标记。图注应怎样说明这个数字？",
+            "How should a caption explain the 33 markers on the heritage map?"
+          ],
+          "options": [
+            [
+              "已列入该廊道遗产项目的组成点数",
+              "The number of listed components of this heritage property"
+            ],
+            [
+              "所有古代驿站的总数",
+              "The total of all ancient posting stations"
+            ],
+            [
+              "商队走完全程所需天数",
+              "The days taken by a caravan to finish the route"
+            ],
+            [
+              "历史上沿线定居点总数",
+              "The total of all historical settlements along the route"
+            ]
+          ],
+          "hint": [
+            "一张选址清单和全部古代城镇的总数有不同用途。",
+            "A selection of protected sites and a census of ancient settlements answer different questions."
+          ],
+          "explanation": [
+            "世界遗产登记列出这条廊道的33个组成点。名单给出研究样本和范围，古代路网还延伸到这些点之外。",
+            "The World Heritage property lists 33 component sites. The list defines the selected property while the historical network extends beyond it."
+          ]
+        },
+        {
+          "prompt": [
+            "有古代聚落位于标记之外。应先核对哪份信息？",
+            "An ancient settlement falls outside the marked property. What should be checked first?"
+          ],
+          "options": [
+            [
+              "世界遗产项目的边界与选址说明",
+              "The property boundary and the reasons for selecting its sites"
+            ],
+            [
+              "今天的商店营业时间",
+              "Current shop opening hours"
+            ],
+            [
+              "附近景点的门票价格",
+              "Admission prices at nearby sights"
+            ],
+            [
+              "现代行政区的人口普查",
+              "A modern regional census"
+            ]
+          ],
+          "hint": [
+            "看世界遗产地图时，先读图例，确认小圆点表示登记地点。",
+            "Read the key before counting dots on a heritage map. Here the dots mark listed sites."
+          ],
+          "explanation": [
+            "世界遗产登记列出这条廊道的33个组成点。名单给出研究样本和范围，古代路网还延伸到这些点之外。",
+            "The World Heritage property lists 33 component sites. The list defines the selected property while the historical network extends beyond it."
+          ]
+        }
+      ],
+      "source_index": 0
+    }
+  ]
+}
