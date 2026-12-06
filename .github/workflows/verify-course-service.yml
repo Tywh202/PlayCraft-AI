@@ -1,0 +1,15 @@
+name: Verify public course authoring
+on:
+  workflow_dispatch:
+  push:
+    branches: [course-service]
+permissions:
+  contents: read
+jobs:
+  public-course:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check anonymous CORS and generate a synthetic course
+        run: node deploy/course-service/verify.mjs
