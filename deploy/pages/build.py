@@ -73,7 +73,10 @@ def frontend(site):
             shutil.copyfile(f,target);continue
         text=f.read_text('utf8')
         text=re.sub(r"""(?P<q>['"\x60(])/(?=(?:rpg|matching|js|study|examples|styles\.css|favicon\.svg)(?:[/?"'\x60)]|$))""",lambda m:m.group('q')+PREFIX+'/',text)
-        text=re.sub(r"""(?P<q>['"])/(?=[#?'"])""",lambda m:m.group('q')+PREFIX+'/studio/',text)
+        # Only navigation targets point to the relocated studio. A slash in an HP
+        # readout, a fraction or a save key is part of the game data.
+        text=re.sub(r"""(\bhref\s*=\s*|\blocation\.(?:assign|replace)\(\s*)(['"])/(?=[#?'"])""",
+                    lambda m:m.group(1)+m.group(2)+PREFIX+'/studio/',text)
         if f.suffix=='.html':
             text=text.replace('<head>','<head>\n<script src="'+PREFIX+'/runtime/bridge.js"></script>',1)
         target.write_text(text,encoding='utf8')

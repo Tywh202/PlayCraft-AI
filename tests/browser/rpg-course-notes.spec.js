@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { prepareExpedition } from './mechanics-fixture.js';
+import { acts } from '../../public/rpg/world/saga/chapters.js';
 
 test('choose chapter pages for a single PDF and identify the offline question bank', async ({page}) => {
   await page.route('**/health', route => route.fulfill({json:{rpg_course_authoring:false}}));
@@ -74,7 +75,8 @@ test('learn from the keeper and a landmark, then consult the same notes without 
   await page.goto('/rpg/?session=' + initial.session_id);
   await walk('ship');
   const conversation = page.locator('#story-dialog');
-  await expect(conversation.locator('.sc-dialogue')).toContainText('赤翎', {timeout:20000});
+  await expect(conversation).toHaveAttribute('data-speaker', 'reed', {timeout:20000});
+  await expect(conversation.locator('.sc-dialogue')).toHaveText(acts[0].conversation[0].text[0]);
   await conversation.getByRole('button', {name:/下一句/}).click();
   await expect(conversation.locator('.sc-dialogue')).toContainText('先把质量换成千克');
   await expect(conversation.locator('.katex')).toBeVisible();
