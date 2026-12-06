@@ -103,7 +103,10 @@ def test_uploaded_save_keeps_authored_text_and_grade_when_ui_changes():
     assert view["chapters"][0]["nodes"][0]["topic"] == node["topic"]
     assert view["last_answer"] == {"question_id": q["id"], "explanation": q["explanation"]}
     assert_english(view["faction"])
-    assert_english(view["allies"])
+    for ally in view["allies"]:
+        assert_english({k: v for k, v in ally.items() if k != "trial_questions"})
+        assert all(trial["id"] in {question["id"] for course_node in chapters[0]["nodes"]
+                                   for question in course_node["questions"]} for trial in ally["trial_questions"])
     assert view["weakness_rifts"][0]["topic"] == node["topic"]
 
 
@@ -133,3 +136,19 @@ def test_saved_material_uses_bilingual_exam_wording_when_creating_english_campai
     assert node["questions"][0]["prompt"] == en["prompt"]
     grade = engine.train_node(state, node["chapter_id"], node["id"], node["questions"][0]["id"], 0)
     assert grade["correct"] and grade["explanation"] == en["explanation"]
+
+
+def test_pre_history_builtin_save_keeps_its_questions_after_switching_ui():
+    state = engine.create_campaign("lumina")
+    del state["builtin_course_edition"]
+    original = state["chapters"][0]["nodes"][0]
+    original["topic"] = "旧版课程中的知识点"
+    original["questions"][0]["prompt"] = "旧课中保存的问题？"
+    original["questions"][0]["correct"] = 2
+    engine.switch_language(state, "en")
+    view = engine.build_campaign_view("old", state)
+    assert view["lang"] == "en" and view["content_lang"] == "zh"
+    assert view["chapters"][0]["nodes"][0]["topic"] == original["topic"]
+    assert view["allies"][0]["trial_questions"][0]["prompt"] == "旧课中保存的问题？"
+    question = original["questions"][0]
+    assert engine.train_node(state, original["chapter_id"], original["id"], question["id"], 2)["correct"]

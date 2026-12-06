@@ -866,6 +866,8 @@ def _repair_lesson_copy(cfg: dict, chapter: dict, lang: str) -> bool:
 def _author_window(cfg: dict | None, index: int, total: int, units: list[dict], genre: tuple[str, str], lang: str) -> dict:
     if not cfg:
         return _offline_glossary(index, units, lang)
+    if cfg.get("provider") == "deepseek" and not any(u.get("text", "").strip() for u in units):
+        raise CourseImportError("source")
     en = lang == "en"
     content = _build_window_prompt_content(index, total, units, genre, lang)
     system = course_language.EXTRACT_EN + course_language.WORDING_EN if en else _EXTRACT_SYSTEM + course_language.WORDING_ZH + "\n全文使用自然简体中文，资料为英文时用中文讲解与命题，保留原始文件名、公式与专有名词。"

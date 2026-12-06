@@ -1,7 +1,14 @@
 {
   "name": "PlayCraft AI course service",
   "image": "mcr.microsoft.com/devcontainers/universal:2",
-  "forwardPorts": [8764],
-  "portsAttributes": {"8764": {"label": "PlayCraft course authoring", "onAutoForward": "silent"}},
-  "postStartCommand": "nohup node deploy/course-service/serve.mjs >/tmp/playcraft-course-service.log 2>&1 </dev/null &"
+  "forwardPorts": [
+    8764
+  ],
+  "portsAttributes": {
+    "8764": {
+      "label": "PlayCraft course authoring",
+      "onAutoForward": "silent"
+    }
+  },
+  "postStartCommand": "bash -ilc 'bash /workspaces/PlayCraft-AI/.devcontainer/course-service/start.sh'"
 }

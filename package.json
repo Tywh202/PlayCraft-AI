@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "EduGame Agent browser client and integration tests",
+  "description": "PlayCraft AI browser client and integration tests",
   "engines": {
     "node": ">=22"
   },

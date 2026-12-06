@@ -21,5 +21,4 @@ jobs:
       - name: Request lessons using a synthetic paragraph
         env:
           LANG_REQUEST: ${{ inputs.language }}
-        run: node deploy/verify-service.mjs https://playcraft-ai-course-service.truedough16.chatgpt.site "$LANG_REQUEST"
-
+        run: node deploy/course-service/verify.mjs

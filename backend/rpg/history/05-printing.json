@@ -17,10 +17,10 @@
     },
     {
       "label": [
-        "国际敦煌项目《第17窟中保存了什么》",
-        "International Dunhuang Programme, What was stored in Cave 17?"
+        "国际敦煌项目《佛教典籍：金刚经》",
+        "International Dunhuang Programme, Buddhist texts: The Diamond Sutra"
       ],
-      "url": "https://idp.bl.uk/discover/learning/dunhuang/dunhuang-articles/cave-17-the-library-cave/what-was-stored-in-cave-17/"
+      "url": "https://idp.bl.uk/discover/learning/buddhism-on-the-silk-roads/articles/buddhism-on-the-ground/buddhist-texts-the-diamond-sutra/"
     }
   ],
   "nodes": [
@@ -111,7 +111,7 @@
           ]
         }
       ],
-      "source_index": 0
+      "source_index": 1
     },
     {
       "topic": [
@@ -556,7 +556,7 @@
           ]
         }
       ],
-      "source_index": 1
+      "source_index": 0
     }
   ]
 }

@@ -91,7 +91,7 @@ export function briefing() {
     <h2>${enemyName(null)}</h2><p>${msg('树心发亮，闸轮随之转动。听见木齿咬合时举盾，根须就会松开。','The tree heart glows and the wheel begins to turn. Raise your guard as its wooden teeth catch.')}</p></aside>
     <section class="bf-paper bf-briefing"><div class="bf-section-label">${icon('book-open')} ${msg('船工的委托','The ferryman’s request')}</div>
     <h2>${msg('夺回渡口总闸','Take back the sluice')}</h2>
-    <p>${msg('“对岸一直亮着灯。他们还在等我的船。带上这本细胞图鉴吧，闸轮吃得懂上面的印记。”','“They keep a light burning on the opposite bank. Take my field guide. The wheel remembers the marks on its pages.”')}</p>
+    <p>${msg('“对岸那盏灯还亮着。他们在等我的船。把手册揣好，遇到拿不准的题就翻一翻。”','“See the lamp on the far bank? They’re waiting for my boat. Keep the field guide handy. Open it whenever a question has you stumped.”')}</p>
     <button class="bf-primary" type="button" data-act="start" data-testid="battle-start">${icon('swords')} ${msg('进入首领战','Challenge the gatekeeper')}</button></section>`;
 }
 function skillButton(id, label, image, selected, disabled, detail) {

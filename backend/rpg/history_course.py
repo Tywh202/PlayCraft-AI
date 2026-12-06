@@ -60,13 +60,10 @@ def course_chapters(lang="zh"):
 def recruit_questions(ally, lang):
     recruits = ("sora", "orion", "vera", "cmd_lumina", "cmd_axiom", "cmd_arbiter")
     index = recruits.index(ally)
-    if not lessons():
-        return []
     # Once the squad panel opens each recruit offers a different evidence-reading exercise.
-    chapter = course_chapters(lang)[index % len(lessons())]
+    chapter = course_chapters(lang)[index]
     items = [chapter["nodes"][0]["questions"][0], chapter["nodes"][1]["questions"][1]]
     return [dict(item, id=f"trial-{ally.replace('cmd_', '')}-{i}") for i, item in enumerate(items, 1)]
-
 
 
 def fieldbook_entries():

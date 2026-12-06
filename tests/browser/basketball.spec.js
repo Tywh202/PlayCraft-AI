@@ -97,8 +97,8 @@ test('the fourth ball keeps four dedicated hoops through a wrong basket, reload 
     expect(goal).toBeDefined();
     return { ball, ids, goal };
   });
-  // Leave the velocity question until 3/4, reproducing the late-game screen.
-  const final = questions.splice(lesson.shots.findIndex(shot => shot.ball.includes('平均速度')), 1)[0];
+  // Leave the Song capital question until 3/4, reproducing the late-game screen.
+  const final = questions.splice(lesson.shots.findIndex(shot => shot.term === '北宋汴京'), 1)[0];
   await page.goto('/?court=' + game.game_id + '#play');
   const chooser = page.locator('#court-targets');
   const boards = page.locator('[data-hoop-id]');

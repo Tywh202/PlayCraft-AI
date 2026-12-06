@@ -17,7 +17,8 @@ try {
       await page.goto(site);
       await page.locator('#language').click();
       await page.locator('a[href="course/?game='+game+'"]').click();
-      assert.equal(await page.locator('#game').inputValue(),game);
+      await page.waitForFunction(expected => document.querySelector('#game')?.value === expected
+        && !document.querySelector('#generate').disabled, game);
       const filename='Market history workshop.txt';
       await page.locator('#files').setInputFiles({name:filename,mimeType:'text/plain',buffer:Buffer.from(source)});
       await page.locator('#output').selectOption(game === 'lantern' ? 'zh' : 'en');
@@ -47,7 +48,7 @@ try {
           await api(base+'/comprehend',{node_id:node.id});
           const start=await api(base+'/battle/start',{node_id:node.id,mode:'standard'});
           const turn=await api(base+'/battle/turn',{action:'standard',choice_index:0});
-          return {source:view.course_source,topic:node.topic,prompt:start.battle.current_question.prompt,turn:Boolean(turn.turn_events?.length)};
+          return {source:view.course_source,topic:node.topic,prompt:start.battle.current_question.prompt,turn:typeof turn.turn_events?.correct === 'boolean'};
         }
         if (mode==='lantern') {
           const base='/rpg/expeditions/'+id,view=await api(base);

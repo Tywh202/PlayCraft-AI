@@ -11,7 +11,7 @@ def card(left, right, **kwargs):
 
 
 @pytest.mark.parametrize("language", ["zh", "en"])
-def test_warmups_offer_four_comparable_answers_and_grade_velocity_direction(language):
+def test_history_warmups_offer_four_comparable_answers(language):
     fixture = Path(__file__).parents[1] / "backend" / "fixtures" / f"court-{language}.json"
     items = json.loads(fixture.read_text(encoding="utf-8"))["shots"]
     assert len(items) == 4
@@ -21,10 +21,11 @@ def test_warmups_offer_four_comparable_answers_and_grade_velocity_direction(lang
         )
         assert result == (item["ball"], item["hoop"], item["distractors"])
         assert len(set([result[1], *result[2]])) == 4
-    velocity = [items[2]["hoop"], *items[2]["distractors"]]
-    assert all("m/s" in v for v in velocity)
-    assert sum(("west" if language == "en" else "向西") in v for v in velocity) == 2
-    assert sum("48" in v for v in velocity) == 2
+    dates = items[2]
+    assert dates["hoop"] == ("卷末题记" if language == "zh" else "Closing colophon")
+    cities = items[3]
+    assert cities["hoop"] == ("开封" if language == "zh" else "Kaifeng")
+
 
 
 def test_exam_preserves_prompt_and_key_for_the_selected_language():
