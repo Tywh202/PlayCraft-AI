@@ -25,8 +25,27 @@ try {
       const authored = page.waitForResponse(r=>r.url().endsWith('/v1/lessons') && r.request().method()==='POST' && r.ok()).then(response=>response.json());
       // Handle a rejected wait immediately if the page reports an upstream error first.
       authored.catch(()=>{});
+      await page.evaluate(() => {
+        const status = document.querySelector('#status');
+        new MutationObserver(() => console.info('Course progress:', status.textContent))
+          .observe(status,{childList:true,subtree:true});
+      });
+      page.on('console', info => {
+        if (info.text().startsWith('Course progress:')) console.log(game, info.text());
+      });
+      page.on('response', response => {
+        const route = new URL(response.url());
+        if (['/health','/v1/lessons'].includes(route.pathname)) {
+          console.log(game, route.host, route.pathname, response.status());
+        }
+      });
       await page.locator('#generate').click();
-      await page.waitForFunction(()=>!location.pathname.endsWith('/course/') || document.querySelector('#status.error')?.textContent);
+      // A cold engine download and two sequential regional gateway attempts can span several minutes.
+      // The error listener reports an actual authoring failure as soon as the form displays it.
+      await Promise.race([
+        page.waitForURL(url => !url.pathname.endsWith('/course/'),{waitUntil:'commit',timeout:390000}),
+        page.locator('#status.error').waitFor({state:'visible',timeout:390000}),
+      ]);
       if (new URL(page.url()).pathname.endsWith('/course/')) throw Error(game+' generation: '+await page.locator('#status').innerText());
       const packet = await authored;
       assert.equal(packet.model,'deepseek-flash');
