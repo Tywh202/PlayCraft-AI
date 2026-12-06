@@ -1,0 +1,562 @@
+{
+  "title": [
+    "一卷唐代印本",
+    "An 868 printed scroll"
+  ],
+  "subtitle": [
+    "从接纸、卷首插图和卷尾题记读一卷唐代印本。",
+    "Inspect joined sheets, an opening picture and a dated colophon."
+  ],
+  "sources": [
+    {
+      "label": [
+        "国际敦煌项目《金刚经》馆藏 Or.8210/P.2",
+        "International Dunhuang Programme, Diamond Sutra, Or.8210/P.2"
+      ],
+      "url": "https://idp.bl.uk/collection/51FDAEAFB4A24E2E9981692A98130BC8/"
+    },
+    {
+      "label": [
+        "国际敦煌项目《第17窟中保存了什么》",
+        "International Dunhuang Programme, What was stored in Cave 17?"
+      ],
+      "url": "https://idp.bl.uk/discover/learning/dunhuang/dunhuang-articles/cave-17-the-library-cave/what-was-stored-in-cave-17/"
+    }
+  ],
+  "nodes": [
+    {
+      "topic": [
+        "纸上的雕版印痕",
+        "A woodblock impression"
+      ],
+      "intuition": [
+        "记录纸上印出的字形，再判断制作工序。",
+        "Record the printed forms before identifying the process."
+      ],
+      "core": [
+        "这件唐代《金刚经》用雕版印在纸上。雕好一版后，可重复上墨印制同一版面。",
+        "This Tang copy of the Diamond Sutra was printed on paper from carved woodblocks. A block could be inked repeatedly to produce the same layout."
+      ],
+      "example": [
+        "几份印张在相同位置保留同一处刻痕，可以比较它们是否使用过同一块版。",
+        "Matching carved details on several impressions can help identify their common block."
+      ],
+      "pitfall": [
+        "同样的经文可以重刻好多次，字相同还得比版面细节。",
+        "The same text could be recut many times. Check the details of the block."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "工坊要多次印出同一版文字，哪项准备最关键？",
+            "What does a workshop need to reproduce the same printed layout?"
+          ],
+          "options": [
+            [
+              "一块刻好版面的木版",
+              "A carved woodblock carrying the layout"
+            ],
+            [
+              "用来接纸的糨糊",
+              "Paste for joining sheets"
+            ],
+            [
+              "记账用的空簿",
+              "An empty ledger"
+            ],
+            [
+              "包卷的布套",
+              "A cloth wrapper"
+            ]
+          ],
+          "hint": [
+            "记录纸上印出的字形，再判断制作工序。",
+            "Record the printed forms before identifying the process."
+          ],
+          "explanation": [
+            "这件唐代《金刚经》用雕版印在纸上。雕好一版后，可重复上墨印制同一版面。",
+            "This Tang copy of the Diamond Sutra was printed on paper from carved woodblocks. A block could be inked repeatedly to produce the same layout."
+          ]
+        },
+        {
+          "prompt": [
+            "怎样调查两张印本是否来自同一块版？",
+            "How can two impressions be checked for a common block?"
+          ],
+          "options": [
+            [
+              "比对相同位置的刻字细节",
+              "Compare carved details in corresponding positions"
+            ],
+            [
+              "比较两件的包装颜色",
+              "Compare the wrappers’ colours"
+            ],
+            [
+              "只数两卷各有几个字",
+              "Count the characters alone"
+            ],
+            [
+              "只比两张纸今天的尺寸",
+              "Compare present sheet sizes alone"
+            ]
+          ],
+          "hint": [
+            "几份印张在相同位置保留同一处刻痕，可以比较它们是否使用过同一块版。",
+            "Matching carved details on several impressions can help identify their common block."
+          ],
+          "explanation": [
+            "这件唐代《金刚经》用雕版印在纸上。雕好一版后，可重复上墨印制同一版面。",
+            "This Tang copy of the Diamond Sutra was printed on paper from carved woodblocks. A block could be inked repeatedly to produce the same layout."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "卷尾题记",
+        "The dated colophon"
+      ],
+      "intuition": [
+        "区分本件的印制日期与印刷技术的起源。",
+        "Distinguish the date of this impression from the origins of printing."
+      ],
+      "core": [
+        "卷尾题记记下这次印制的时间，换算为公元868年。这为这件印本提供了明确年代。",
+        "The colophon records a date corresponding to 868 CE. It dates this particular printed copy."
+      ],
+      "example": [
+        "图书馆给这卷印本编目时，可以把题记日期与馆藏登记号一并记录。",
+        "A cataloguer can record the date in the colophon alongside the object’s catalogue number."
+      ],
+      "pitfall": [
+        "经文完成、汉译成文和这一卷印出，各有自己的年代。",
+        "Composition, translation and the printing of this copy each have a date."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "研究人员要给这一件印本断代，应先读哪里？",
+            "Which part should be examined first to date this copy?"
+          ],
+          "options": [
+            [
+              "卷末记载印制时间的题记",
+              "The colophon at the end recording its production date"
+            ],
+            [
+              "今人添加的封套",
+              "The modern wrapper"
+            ],
+            [
+              "一张展览海报",
+              "An exhibition poster"
+            ],
+            [
+              "卷首人物的衣袖",
+              "A figure’s sleeve in the frontispiece"
+            ]
+          ],
+          "hint": [
+            "区分本件的印制日期与印刷技术的起源。",
+            "Distinguish the date of this impression from the origins of printing."
+          ],
+          "explanation": [
+            "卷尾题记记下这次印制的时间，换算为公元868年。这为这件印本提供了明确年代。",
+            "The colophon records a date corresponding to 868 CE. It dates this particular printed copy."
+          ]
+        },
+        {
+          "prompt": [
+            "关于868年，哪一种展签说明最严谨？",
+            "Which caption uses the date 868 most precisely?"
+          ],
+          "options": [
+            [
+              "这卷存世印本注明了这一年的日期",
+              "This surviving printed scroll bears a date in that year"
+            ],
+            [
+              "中国在这一年发明造纸",
+              "Papermaking began in China that year"
+            ],
+            [
+              "这一年才开始翻译佛经",
+              "Translation of Buddhist texts began that year"
+            ],
+            [
+              "此书的全部手抄本均写于这一年",
+              "Every manuscript of the scripture dates to that year"
+            ]
+          ],
+          "hint": [
+            "图书馆给这卷印本编目时，可以把题记日期与馆藏登记号一并记录。",
+            "A cataloguer can record the date in the colophon alongside the object’s catalogue number."
+          ],
+          "explanation": [
+            "卷尾题记记下这次印制的时间，换算为公元868年。这为这件印本提供了明确年代。",
+            "The colophon records a date corresponding to 868 CE. It dates this particular printed copy."
+          ]
+        }
+      ],
+      "source_index": 1
+    },
+    {
+      "topic": [
+        "出资者王玠",
+        "Wang Jie as sponsor"
+      ],
+      "intuition": [
+        "解释署名时，要看名字旁边写的是哪种行为。",
+        "Read the action attached to a name before assigning a role."
+      ],
+      "core": [
+        "题记把王玠与这次印施联系起来，他为父母发愿出资。翻译、赞助和印制可由不同的人承担。",
+        "The colophon associates Wang Jie with sponsoring distribution on behalf of his parents. Translation, sponsorship and printing were distinct roles."
+      ],
+      "example": [
+        "给卷末出现的人名做索引时，可在王玠名下标注“出资印施”。",
+        "When indexing the names in the colophon, record Wang Jie as the sponsor of the printing."
+      ],
+      "pitfall": [
+        "题记中的姓名要连同旁边写的动词一起读。",
+        "Read the name alongside the words describing what the person did."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "展签要说明王玠与此印本的关系。哪项表述有题记依据？",
+            "Which role for Wang Jie is supported by the colophon?"
+          ],
+          "options": [
+            [
+              "为父母发愿并出资印施",
+              "He sponsored its printing and distribution on behalf of his parents"
+            ],
+            [
+              "担任经文译者",
+              "Translating the sutra"
+            ],
+            [
+              "主持石窟开凿",
+              "Supervising the cave excavation"
+            ],
+            [
+              "出任后来编目的收藏者",
+              "Cataloguing the scroll as its later collector"
+            ]
+          ],
+          "hint": [
+            "解释署名时，要看名字旁边写的是哪种行为。",
+            "Read the action attached to a name before assigning a role."
+          ],
+          "explanation": [
+            "题记把王玠与这次印施联系起来，他为父母发愿出资。翻译、赞助和印制可由不同的人承担。",
+            "The colophon associates Wang Jie with sponsoring distribution on behalf of his parents. Translation, sponsorship and printing were distinct roles."
+          ]
+        },
+        {
+          "prompt": [
+            "看到王玠的姓名后，应查哪些文字来判断其身份？",
+            "What helps establish Wang Jie’s role from his name in the document?"
+          ],
+          "options": [
+            [
+              "题记对发愿和印施所作的说明",
+              "The colophon’s description of the dedication and sponsorship"
+            ],
+            [
+              "现代借展协议",
+              "A recent exhibition loan agreement"
+            ],
+            [
+              "卷首图的人物衣纹",
+              "Drapery in the opening illustration"
+            ],
+            [
+              "纸张边缘的虫孔",
+              "Wormholes at the edge of the paper"
+            ]
+          ],
+          "hint": [
+            "给卷末出现的人名做索引时，可在王玠名下标注“出资印施”。",
+            "When indexing the names in the colophon, record Wang Jie as the sponsor of the printing."
+          ],
+          "explanation": [
+            "题记把王玠与这次印施联系起来，他为父母发愿出资。翻译、赞助和印制可由不同的人承担。",
+            "The colophon associates Wang Jie with sponsoring distribution on behalf of his parents. Translation, sponsorship and printing were distinct roles."
+          ]
+        }
+      ],
+      "source_index": 1
+    },
+    {
+      "topic": [
+        "七张纸接成长卷",
+        "Joining a scroll"
+      ],
+      "intuition": [
+        "整卷长度与单张纸的尺寸要分别记录。",
+        "Keep the dimensions of a sheet separate from those of the whole scroll."
+      ],
+      "core": [
+        "这卷经文印在七张纸上，接起来接近五米。长卷可由多张纸拼接而成。",
+        "The work was printed on seven sheets joined into a scroll nearly five metres long. A long scroll could be assembled from several sheets."
+      ],
+      "example": [
+        "测量整卷之外，再记录接缝的位置，就能看出书页是怎样组成长卷的。",
+        "Measure the scroll and record the joins to see how the sheets form a continuous object."
+      ],
+      "pitfall": [
+        "卷轴的长短和每张纸的长短是两项数据。",
+        "The length of the scroll and that of each sheet are separate measurements."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "修复人员想了解这卷书怎样拼接，应该首先检查什么？",
+            "Where should a conservator look to understand the scroll’s assembly?"
+          ],
+          "options": [
+            [
+              "纸张之间的接缝",
+              "The joins between the individual sheets"
+            ],
+            [
+              "展柜的金属包边",
+              "The rim of the display case"
+            ],
+            [
+              "封套的现代编号",
+              "The number on the modern wrapper"
+            ],
+            [
+              "灯箱玻璃的拼缝",
+              "Joins in the lightbox glass"
+            ]
+          ],
+          "hint": [
+            "整卷长度与单张纸的尺寸要分别记录。",
+            "Keep the dimensions of a sheet separate from those of the whole scroll."
+          ],
+          "explanation": [
+            "这卷经文印在七张纸上，接起来接近五米。长卷可由多张纸拼接而成。",
+            "The work was printed on seven sheets joined into a scroll nearly five metres long. A long scroll could be assembled from several sheets."
+          ]
+        },
+        {
+          "prompt": [
+            "一件近五米长的印本意味着什么？",
+            "What can the length of this nearly five-metre object tell us?"
+          ],
+          "options": [
+            [
+              "多张印好的纸能接成一个连续长卷",
+              "Several printed sheets were joined into one continuous scroll"
+            ],
+            [
+              "由一块五米长的木版一次刷成",
+              "A single five-metre block printed it in one pass"
+            ],
+            [
+              "纸只能连续抄造到五米长",
+              "A papermaker could only make sheets five metres long"
+            ],
+            [
+              "印本原来一定装订成翻页书",
+              "It must have started as a book with turning pages"
+            ]
+          ],
+          "hint": [
+            "测量整卷之外，再记录接缝的位置，就能看出书页是怎样组成长卷的。",
+            "Measure the scroll and record the joins to see how the sheets form a continuous object."
+          ],
+          "explanation": [
+            "这卷经文印在七张纸上，接起来接近五米。长卷可由多张纸拼接而成。",
+            "The work was printed on seven sheets joined into a scroll nearly five metres long. A long scroll could be assembled from several sheets."
+          ]
+        }
+      ],
+      "source_index": 1
+    },
+    {
+      "topic": [
+        "卷首说法图",
+        "The frontispiece"
+      ],
+      "intuition": [
+        "图像所在的位置也有助于判断它在书中起什么作用。",
+        "An image’s placement helps explain its function within the book."
+      ],
+      "core": [
+        "经文前有一幅说法图。图像在阅读开始时呈现经文场景，卷尾的题记则交代印施信息。",
+        "A preaching scene precedes the text. This opening image presents the setting, while the colophon at the end gives production details."
+      ],
+      "example": [
+        "翻阅数字图像时，从卷首看图，再到卷末核对年代。",
+        "When viewing the digitised scroll, begin with the picture, then consult the end for the date."
+      ],
+      "pitfall": [
+        "卷首画适合观察构图。要查人名与时间，还得看题记。",
+        "Study the opening image for composition and the colophon for names and dates."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "哪一处最适合观察这卷书开头如何呈现说法场面？",
+            "Which part shows the preaching scene that introduces the text?"
+          ],
+          "options": [
+            [
+              "正文前的卷首画",
+              "The frontispiece before the main text"
+            ],
+            [
+              "卷末发愿题记",
+              "The final dedication"
+            ],
+            [
+              "卷背的现代编号",
+              "The modern shelfmark on the back"
+            ],
+            [
+              "博物馆展柜说明",
+              "The modern display label"
+            ]
+          ],
+          "hint": [
+            "图像所在的位置也有助于判断它在书中起什么作用。",
+            "An image’s placement helps explain its function within the book."
+          ],
+          "explanation": [
+            "经文前有一幅说法图。图像在阅读开始时呈现经文场景，卷尾的题记则交代印施信息。",
+            "A preaching scene precedes the text. This opening image presents the setting, while the colophon at the end gives production details."
+          ]
+        },
+        {
+          "prompt": [
+            "有人用卷首画给王玠确定出资日期，还应补查哪部分？",
+            "What should be checked to date Wang Jie’s sponsorship in addition to inspecting the opening image?"
+          ],
+          "options": [
+            [
+              "记录印施的卷末文字",
+              "The inscription recording sponsorship at the end"
+            ],
+            [
+              "纸边修补痕迹",
+              "Repairs along the paper edge"
+            ],
+            [
+              "包装盒上的新标签",
+              "The new label on its storage box"
+            ],
+            [
+              "卷首人物的手势",
+              "A gesture in the frontispiece"
+            ]
+          ],
+          "hint": [
+            "翻阅数字图像时，从卷首看图，再到卷末核对年代。",
+            "When viewing the digitised scroll, begin with the picture, then consult the end for the date."
+          ],
+          "explanation": [
+            "经文前有一幅说法图。图像在阅读开始时呈现经文场景，卷尾的题记则交代印施信息。",
+            "A preaching scene precedes the text. This opening image presents the setting, while the colophon at the end gives production details."
+          ]
+        }
+      ],
+      "source_index": 1
+    },
+    {
+      "topic": [
+        "汉译与刻印",
+        "Translation and printing"
+      ],
+      "intuition": [
+        "发现、翻译、印制各有自己的地点或时间。",
+        "Separate the circumstances of discovery, translation and printing."
+      ],
+      "core": [
+        "鸠摩罗什的汉译约成于公元400年前后，现存这件印本的日期是868年。译文可在数百年后再刻印。",
+        "Kumarajiva’s Chinese translation dates to around 400 CE. The surviving copy is dated 868. A translation could be printed centuries later."
+      ],
+      "example": [
+        "给书写两条目录信息，把译者列在文本来源下，把868年列在这件印本下。",
+        "Create separate catalogue entries for the translator of the text and the date of this printed copy."
+      ],
+      "pitfall": [
+        "文书出土以后还经历流转，馆藏地点是它历史中的又一站。",
+        "A manuscript can travel after discovery. Its present collection marks another stop."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "为何可以把鸠摩罗什和868年都写进目录？",
+            "Why can a catalogue include both Kumarajiva and the date 868?"
+          ],
+          "options": [
+            [
+              "前者是译者，后者是这件印本的年代",
+              "One identifies the translator, the other the date of the surviving print"
+            ],
+            [
+              "译者在868年主持发现此卷",
+              "The translator discovered this scroll in 868"
+            ],
+            [
+              "二者都指此件的出土地",
+              "Both identify the findspot"
+            ],
+            [
+              "868年是译者生年",
+              "868 was the translator’s year of birth"
+            ]
+          ],
+          "hint": [
+            "发现、翻译、印制各有自己的地点或时间。",
+            "Separate the circumstances of discovery, translation and printing."
+          ],
+          "explanation": [
+            "鸠摩罗什的汉译约成于公元400年前后，现存这件印本的日期是868年。译文可在数百年后再刻印。",
+            "Kumarajiva’s Chinese translation dates to around 400 CE. The surviving copy is dated 868. A translation could be printed centuries later."
+          ]
+        },
+        {
+          "prompt": [
+            "敦煌是这件经卷的发现地。还要查哪种材料才能讨论制作地点？",
+            "Dunhuang was the findspot. What else would help investigate the place of production?"
+          ],
+          "options": [
+            [
+              "与印制工坊或流通有关的独立记录",
+              "Independent evidence about workshops or circulation"
+            ],
+            [
+              "今天库房的楼层",
+              "The floor of its present storeroom"
+            ],
+            [
+              "仅凭出土洞窟编号",
+              "The find cave’s number alone"
+            ],
+            [
+              "今日游客阅读顺序",
+              "The route visitors follow today"
+            ]
+          ],
+          "hint": [
+            "给书写两条目录信息，把译者列在文本来源下，把868年列在这件印本下。",
+            "Create separate catalogue entries for the translator of the text and the date of this printed copy."
+          ],
+          "explanation": [
+            "鸠摩罗什的汉译约成于公元400年前后，现存这件印本的日期是868年。译文可在数百年后再刻印。",
+            "Kumarajiva’s Chinese translation dates to around 400 CE. The surviving copy is dated 868. A translation could be printed centuries later."
+          ]
+        }
+      ],
+      "source_index": 1
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Chinese history shootaround",
+  "shots": [
+    {
+      "term": "The Qin sheng",
+      "evidence": "Qin used a bronze vessel as a capacity standard. A granary clerk could compare a delivery container with the standard.",
+      "ball": "Which object should a Qin clerk use to check a delivery of one sheng of grain?",
+      "hoop": "Bronze capacity measure",
+      "distractors": [
+        "Bronze weight",
+        "Measuring rule",
+        "Sundial"
+      ],
+      "hint": "Think about the space the grain occupies.",
+      "explanation": "The vessel fixes a volume. A bronze weight measures mass."
+    },
+    {
+      "term": "Grand Canal locks",
+      "evidence": "Lock gates let boats pass between adjoining reaches of water at different levels.",
+      "ball": "A grain boat must rise to a higher stretch of canal. Which facility can lift it with the water?",
+      "hoop": "Navigation lock",
+      "distractors": [
+        "Towpath",
+        "Landing stage",
+        "Granary"
+      ],
+      "hint": "Look for a chamber with controlled water flow.",
+      "explanation": "A lock fills until its water is level with the upper reach."
+    },
+    {
+      "term": "The Dunhuang colophon",
+      "evidence": "The Dunhuang Diamond Sutra records its date of printing in a colophon at the end. The date corresponds to 868 CE.",
+      "ball": "Where does the Dunhuang Diamond Sutra record its printing date?",
+      "hoop": "Closing colophon",
+      "distractors": [
+        "Opening illustration",
+        "Opening scripture",
+        "Paper join"
+      ],
+      "hint": "Find the words left about producing this particular copy.",
+      "explanation": "The closing colophon records the date and Wang Jie’s dedication to his parents."
+    },
+    {
+      "term": "Bianjing in the Northern Song",
+      "evidence": "Bianjing, portrayed in Zhang Zeduan’s Qingming handscroll, was the Northern Song capital at present-day Kaifeng in Henan.",
+      "ball": "Which modern city would you pin on a map to locate the capital in Zhang Zeduan’s Qingming handscroll?",
+      "hoop": "Kaifeng",
+      "distractors": [
+        "Luoyang",
+        "Nanjing",
+        "Hangzhou"
+      ],
+      "hint": "The city known as Bianjing lay in present-day Henan.",
+      "explanation": "The Northern Song capital Bianjing stood at modern Kaifeng."
+    }
+  ]
+}

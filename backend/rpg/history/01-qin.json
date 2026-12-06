@@ -1,0 +1,562 @@
+{
+  "title": [
+    "秦国的一升有多大",
+    "Measuring a Qin sheng"
+  ],
+  "subtitle": [
+    "看青铜量器上的两道铭文，辨认制造和补刻的年代。",
+    "Read two inscriptions on a bronze vessel and date each one."
+  ],
+  "sources": [
+    {
+      "label": [
+        "上海博物馆《商鞅方升》",
+        "Shanghai Museum, Shang Yang’s bronze measure"
+      ],
+      "url": "https://www.shanghaimuseum.net/mu/show/202411/4335e32d-3cce-4602-955b-17ed7e0b9e59/"
+    },
+    {
+      "label": [
+        "中国国家博物馆《秦始皇、秦二世双诏版》",
+        "National Museum of China, decree plate of two Qin emperors"
+      ],
+      "url": "https://www.chnmuseum.cn/zp/zpml/csp/202008/t20200826_247416.shtml"
+    }
+  ],
+  "nodes": [
+    {
+      "topic": [
+        "商鞅方升",
+        "Shang Yang’s bronze measure"
+      ],
+      "intuition": [
+        "同一件量器上，有人前后刻过两次字。",
+        "Someone added a second inscription to a much older vessel."
+      ],
+      "core": [
+        "秦国在公元前344年铸造这件方升。公元前221年，秦统一六国，器底又刻上推广统一标准的诏书。",
+        "The state of Qin made this bronze measure in 344 BCE. In 221 BCE, after unification, a decree extending a common standard was engraved on its base."
+      ],
+      "example": [
+        "展柜中只有一件器物，标签却列了两个年代。看看铭文分别刻在哪里，再读各自记的事。",
+        "An exhibit label gives two dates for one object. Look for the inscriptions in different places, then identify the event each describes."
+      ],
+      "pitfall": [
+        "铭文能给不同事件断代。先分清造器和补刻。",
+        "Date the making of the vessel separately from the later engraving."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "同一件方升上为什么会有两个时期的铭文？",
+            "Why does the same bronze measure carry inscriptions from two different periods?"
+          ],
+          "options": [
+            [
+              "前一次记录造器，后一次记录把原有标准推行到全国",
+              "The first records its manufacture, the second the extension of an existing standard across the empire"
+            ],
+            [
+              "两次分别规定夏粮和秋粮的不同重量",
+              "The two set different weights for the summer and autumn grain harvests"
+            ],
+            [
+              "两次分别记录了方升和配套天平的制造",
+              "They record the manufacture of a vessel and its matching balance"
+            ],
+            [
+              "工匠给方升的两个部件各标了一次装配日期",
+              "Each gives the assembly date of a different component"
+            ]
+          ],
+          "hint": [
+            "铭文能给不同事件断代。先分清造器和补刻。",
+            "Date the making of the vessel separately from the later engraving."
+          ],
+          "explanation": [
+            "秦国在公元前344年铸造这件方升。公元前221年，秦统一六国，器底又刻上推广统一标准的诏书。",
+            "The state of Qin made this bronze measure in 344 BCE. In 221 BCE, after unification, a decree extending a common standard was engraved on its base."
+          ]
+        },
+        {
+          "prompt": [
+            "博物馆要把这件方升放入一条时间线。哪组标签合适？",
+            "Which pair of labels belongs on a timeline for this vessel?"
+          ],
+          "options": [
+            [
+              "前344年铸造，前221年补刻诏书",
+              "Cast in 344 BCE, decree added in 221 BCE"
+            ],
+            [
+              "前221年铸造，前344年补刻",
+              "Cast in 221 BCE, inscription added in 344 BCE"
+            ],
+            [
+              "前344年同时铸造和补刻统一诏书",
+              "Both casting and the unification decree date to 344 BCE"
+            ],
+            [
+              "前221年铸造，此前只有木制原件",
+              "Cast in 221 BCE with only a wooden predecessor"
+            ]
+          ],
+          "hint": [
+            "同一件量器上，有人前后刻过两次字。",
+            "Someone added a second inscription to a much older vessel."
+          ],
+          "explanation": [
+            "秦国在公元前344年铸造这件方升。公元前221年，秦统一六国，器底又刻上推广统一标准的诏书。",
+            "The state of Qin made this bronze measure in 344 BCE. In 221 BCE, after unification, a decree extending a common standard was engraved on its base."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "一升量的是什么",
+        "What a sheng measures"
+      ],
+      "intuition": [
+        "两份谷物可能一样重，却占据不同的空间。",
+        "Two batches of grain can weigh the same and take up different amounts of space."
+      ],
+      "core": [
+        "升是容量单位。把谷物装入同一标准量器至齐口，可以比较交付了多少容量。",
+        "A sheng measures capacity. Filling the same standard vessel to its rim lets a buyer compare the volumes delivered."
+      ],
+      "example": [
+        "验收时，用同一只方升分别舀取两批谷物，记录装了多少次。",
+        "At delivery, fill the same vessel from each batch and record how many level measures it takes."
+      ],
+      "pitfall": [
+        "计量时先写清单位量的是容量、重量还是长度。",
+        "Identify whether a unit describes volume, weight or length."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "粮商要按升交货。库吏验收时应拿什么作参照？",
+            "A grain delivery is priced by the sheng. What should the clerk use as a reference?"
+          ],
+          "options": [
+            [
+              "有规定容量的量器",
+              "A vessel of standard capacity"
+            ],
+            [
+              "衡量绳长的尺",
+              "A graduated ruler for lengths of cord"
+            ],
+            [
+              "比对重量的砝码",
+              "A set of weights for a balance"
+            ],
+            [
+              "记一天时辰的日晷",
+              "A sundial that marks the hours"
+            ]
+          ],
+          "hint": [
+            "计量时先写清单位量的是容量、重量还是长度。",
+            "Identify whether a unit describes volume, weight or length."
+          ],
+          "explanation": [
+            "升是容量单位。把谷物装入同一标准量器至齐口，可以比较交付了多少容量。",
+            "A sheng measures capacity. Filling the same standard vessel to its rim lets a buyer compare the volumes delivered."
+          ]
+        },
+        {
+          "prompt": [
+            "新来的库吏把一升谷物记成一斤。应当先解释哪件事？",
+            "A new clerk records one sheng of grain as one unit of weight. What distinction matters?"
+          ],
+          "options": [
+            [
+              "容量说的是占多少空间，重量要另称",
+              "Capacity records space occupied. Weight requires a separate measurement."
+            ],
+            [
+              "一升在任何场合都等于一斤",
+              "One sheng always equals one unit of weight"
+            ],
+            [
+              "有了长度就知道谷物重量",
+              "Length alone determines a batch of grain’s weight"
+            ],
+            [
+              "量器材质决定粮食单位名称",
+              "The material of the vessel determines the unit name"
+            ]
+          ],
+          "hint": [
+            "两份谷物可能一样重，却占据不同的空间。",
+            "Two batches of grain can weigh the same and take up different amounts of space."
+          ],
+          "explanation": [
+            "升是容量单位。把谷物装入同一标准量器至齐口，可以比较交付了多少容量。",
+            "A sheng measures capacity. Filling the same standard vessel to its rim lets a buyer compare the volumes delivered."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "秦代双诏版",
+        "The Qin decree plate"
+      ],
+      "intuition": [
+        "把一道政令刻在小铜版上，就能把它附在器具上。",
+        "A small inscribed plate could carry an official order on a measuring instrument."
+      ],
+      "core": [
+        "中国国家博物馆藏有并载秦始皇和秦二世诏令的铜版。有些诏版镶嵌在权上，有些钉在木制量器上。",
+        "A bronze plate at the National Museum of China carries decrees of the First and Second Emperors. Such plates could be fitted to weights or fastened to wooden measures."
+      ],
+      "example": [
+        "一个木量器的器身容易磨损。附着的金属诏版仍可能保存政令的文字。",
+        "A wooden vessel can deteriorate while an attached metal plate preserves the words of an order."
+      ],
+      "pitfall": [
+        "看见铜版边缘的孔，可以检查它原来怎样固定。",
+        "Holes near the edge are a clue to how a plate was attached."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "考古人员发现一片带孔的度量衡诏版。孔最可能用来做什么？",
+            "What is a plausible use for holes along the edge of a Qin measuring decree plate?"
+          ],
+          "options": [
+            [
+              "把诏版固定在量器上",
+              "Fastening the plate to a measuring instrument"
+            ],
+            [
+              "在倒粮时把细糠筛出来",
+              "Sifting fine chaff while pouring grain"
+            ],
+            [
+              "从孔径直接读出一升的容量",
+              "Reading the size of a sheng from the hole diameter"
+            ],
+            [
+              "在铜版上调节天平的水平",
+              "Levelling a balance on top of the plate"
+            ]
+          ],
+          "hint": [
+            "看见铜版边缘的孔，可以检查它原来怎样固定。",
+            "Holes near the edge are a clue to how a plate was attached."
+          ],
+          "explanation": [
+            "中国国家博物馆藏有并载秦始皇和秦二世诏令的铜版。有些诏版镶嵌在权上，有些钉在木制量器上。",
+            "A bronze plate at the National Museum of China carries decrees of the First and Second Emperors. Such plates could be fitted to weights or fastened to wooden measures."
+          ]
+        },
+        {
+          "prompt": [
+            "想查秦二世是否继续发布度量衡政令，应先看哪类记录？",
+            "Which record would help investigate whether the Second Emperor also issued an order about measures?"
+          ],
+          "options": [
+            [
+              "同时保存两代皇帝诏文的铭刻",
+              "An inscription preserving decrees from both reigns"
+            ],
+            [
+              "仅刻粮价的木简",
+              "A wooden slip listing only grain prices"
+            ],
+            [
+              "没有文字的现代复制量器",
+              "An uninscribed modern replica measure"
+            ],
+            [
+              "商队成员的衣物清单",
+              "An inventory of a caravan’s clothing"
+            ]
+          ],
+          "hint": [
+            "把一道政令刻在小铜版上，就能把它附在器具上。",
+            "A small inscribed plate could carry an official order on a measuring instrument."
+          ],
+          "explanation": [
+            "中国国家博物馆藏有并载秦始皇和秦二世诏令的铜版。有些诏版镶嵌在权上，有些钉在木制量器上。",
+            "A bronze plate at the National Museum of China carries decrees of the First and Second Emperors. Such plates could be fitted to weights or fastened to wooden measures."
+          ]
+        }
+      ],
+      "source_index": 1
+    },
+    {
+      "topic": [
+        "铭文中的纪年",
+        "Dating an inscription"
+      ],
+      "intuition": [
+        "公元前年份的数字越小，年代越晚。",
+        "BCE dates count down as time moves forward."
+      ],
+      "core": [
+        "商鞅方升的制作与统一后的加刻分别可系于公元前344年、前221年，两者相隔123年。",
+        "The vessel was made in 344 BCE and the unification decree added in 221 BCE, an interval of 123 years."
+      ],
+      "example": [
+        "把两个事件写在一条从早到晚的线段上，前344年放左边。",
+        "On a timeline running from earlier to later, place 344 BCE on the left."
+      ],
+      "pitfall": [
+        "两个年份都在公元前，可以直接取差值。",
+        "Both dates are BCE, so subtract the smaller number from the larger."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "一位学生把前221年标在前344年之前。哪条解释能帮他改正？",
+            "A student places 221 BCE before 344 BCE. Which explanation fixes the timeline?"
+          ],
+          "options": [
+            [
+              "两者都在公元前，前344年更早",
+              "Both dates are BCE, and 344 BCE came earlier"
+            ],
+            [
+              "公元前年份要先换成皇帝在位年才能排序",
+              "BCE years must be turned into reign years before they can be ordered"
+            ],
+            [
+              "前221年是造器年，因此自然排在最前",
+              "221 BCE must come first because it dates the original casting"
+            ],
+            [
+              "两个数字都表示铜器的容量",
+              "The two numbers indicate volumes and have no place on a timeline"
+            ]
+          ],
+          "hint": [
+            "两个年份都在公元前，可以直接取差值。",
+            "Both dates are BCE, so subtract the smaller number from the larger."
+          ],
+          "explanation": [
+            "商鞅方升的制作与统一后的加刻分别可系于公元前344年、前221年，两者相隔123年。",
+            "The vessel was made in 344 BCE and the unification decree added in 221 BCE, an interval of 123 years."
+          ]
+        },
+        {
+          "prompt": [
+            "从方升铸造到统一诏书补刻，大约经过多久？",
+            "How long elapsed between casting and the addition of the unification decree?"
+          ],
+          "options": [
+            [
+              "123年",
+              "123 years"
+            ],
+            [
+              "565年",
+              "565 years"
+            ],
+            [
+              "23年",
+              "23 years"
+            ],
+            [
+              "221年",
+              "221 years"
+            ]
+          ],
+          "hint": [
+            "公元前年份的数字越小，年代越晚。",
+            "BCE dates count down as time moves forward."
+          ],
+          "explanation": [
+            "商鞅方升的制作与统一后的加刻分别可系于公元前344年、前221年，两者相隔123年。",
+            "The vessel was made in 344 BCE and the unification decree added in 221 BCE, an interval of 123 years."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "地方量器的校验",
+        "Checking local measures"
+      ],
+      "intuition": [
+        "两地主顾都说交一升，手里的旧容器却可能大小不同。",
+        "People in two markets might use the same unit name for vessels of different capacities."
+      ],
+      "core": [
+        "新标准推行后，原来的地方量器可以重新测量、加刻数据。这样的记录能反映地方如何对照新标准。",
+        "Older local vessels could be measured again and marked under a new standard. The added marks record a local comparison."
+      ],
+      "example": [
+        "给一件先后刻有两次容量数值的地方量器拍照时，应把两条铭文分别登记。",
+        "When documenting a local measure with two capacity inscriptions, record each inscription separately."
+      ],
+      "pitfall": [
+        "给器物作新标记与重新铸造整件器物是两件事。",
+        "Distinguish a new marking from recasting the whole vessel."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "同一个旧铜器多出一组容量数据。要判断地方是否重新校量，下一步该查什么？",
+            "An old bronze vessel bears a second capacity figure. How could you investigate a possible recalibration?"
+          ],
+          "options": [
+            [
+              "比较两条铭文的年代及所用标准",
+              "Compare the dates and the standards behind the two inscriptions"
+            ],
+            [
+              "根据铜器颜色决定哪批粮更重",
+              "Infer which grain batch was heavier from the bronze colour"
+            ],
+            [
+              "把两组数相加当作原始单位值",
+              "Add both numbers to obtain the original unit"
+            ],
+            [
+              "用器耳数量判断当地采用的历法",
+              "Infer the calendar from the number of handles"
+            ]
+          ],
+          "hint": [
+            "给器物作新标记与重新铸造整件器物是两件事。",
+            "Distinguish a new marking from recasting the whole vessel."
+          ],
+          "explanation": [
+            "新标准推行后，原来的地方量器可以重新测量、加刻数据。这样的记录能反映地方如何对照新标准。",
+            "Older local vessels could be measured again and marked under a new standard. The added marks record a local comparison."
+          ]
+        },
+        {
+          "prompt": [
+            "粮仓保留旧容器，又需要按新标准交接。哪种做法能留下执行记录？",
+            "A granary keeps its old vessels while adopting a new standard. What would leave a record of implementation?"
+          ],
+          "options": [
+            [
+              "用标准器复核旧器并记录新读数",
+              "Check the old vessels against a standard and record the results"
+            ],
+            [
+              "用颜色表示一批粮的产地",
+              "Mark the origin of grain by colour"
+            ],
+            [
+              "只留下仓主的姓名",
+              "Record only the owner’s name"
+            ],
+            [
+              "把旧器的铭文全部抹去",
+              "Remove all previous inscriptions"
+            ]
+          ],
+          "hint": [
+            "两地主顾都说交一升，手里的旧容器却可能大小不同。",
+            "People in two markets might use the same unit name for vessels of different capacities."
+          ],
+          "explanation": [
+            "新标准推行后，原来的地方量器可以重新测量、加刻数据。这样的记录能反映地方如何对照新标准。",
+            "Older local vessels could be measured again and marked under a new standard. The added marks record a local comparison."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "把政令和出土物对读",
+        "Testing a decree against finds"
+      ],
+      "intuition": [
+        "皇帝发布命令和各地照办，中间还有一段距离。",
+        "An imperial order and its implementation in different places are separate historical questions."
+      ],
+      "core": [
+        "诏书说明规定了怎样的标准。要研究地方怎样执行，可以比较有地点和年代记录的量器。",
+        "A decree sets out the prescribed standard. To study local practice, compare dated measures with documented findspots."
+      ],
+      "example": [
+        "把各地量器按地点与年代分类，再查看哪些器物留下了校量痕迹。",
+        "Group excavated vessels by place and date, then look for signs of checking and recalibration."
+      ],
+      "pitfall": [
+        "写报告时，把颁令与执行的依据标在各自主张旁。",
+        "Attach evidence for the order and evidence for implementation to their respective claims."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "两名同学想知道新标准是否在不同地区得到执行。哪组材料最有用？",
+            "Which evidence best tests whether the standard was implemented in several regions?"
+          ],
+          "options": [
+            [
+              "多个地点出土、出处清楚的量器和校验铭文",
+              "Measures and checking inscriptions from several documented sites"
+            ],
+            [
+              "同一篇诏令的多份现代影印件",
+              "Several modern copies of the same decree"
+            ],
+            [
+              "一幅想象中集市的插图",
+              "An imagined illustration of a marketplace"
+            ],
+            [
+              "介绍器物外观的一段广告",
+              "An advertisement describing an object's appearance"
+            ]
+          ],
+          "hint": [
+            "写报告时，把颁令与执行的依据标在各自主张旁。",
+            "Attach evidence for the order and evidence for implementation to their respective claims."
+          ],
+          "explanation": [
+            "诏书说明规定了怎样的标准。要研究地方怎样执行，可以比较有地点和年代记录的量器。",
+            "A decree sets out the prescribed standard. To study local practice, compare dated measures with documented findspots."
+          ]
+        },
+        {
+          "prompt": [
+            "一份诏文能直接回答下面哪个问题？",
+            "Which question can the text of a decree answer directly?"
+          ],
+          "options": [
+            [
+              "朝廷要求采用什么标准",
+              "What standard the court prescribed"
+            ],
+            [
+              "每一个县当天实际收了多少粮",
+              "How much grain each county actually collected that day"
+            ],
+            [
+              "所有市场何时都完成了换器",
+              "When every market finished replacing vessels"
+            ],
+            [
+              "当地每个商贩如何计量",
+              "How every merchant measured goods in practice"
+            ]
+          ],
+          "hint": [
+            "皇帝发布命令和各地照办，中间还有一段距离。",
+            "An imperial order and its implementation in different places are separate historical questions."
+          ],
+          "explanation": [
+            "诏书说明规定了怎样的标准。要研究地方怎样执行，可以比较有地点和年代记录的量器。",
+            "A decree sets out the prescribed standard. To study local practice, compare dated measures with documented findspots."
+          ]
+        }
+      ],
+      "source_index": 1
+    }
+  ]
+}

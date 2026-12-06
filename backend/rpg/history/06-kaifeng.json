@@ -1,0 +1,562 @@
+{
+  "title": [
+    "跟张择端进汴京",
+    "A walk through Song Kaifeng"
+  ],
+  "subtitle": [
+    "展开画卷，沿汴河从田间走到虹桥和城门。",
+    "Unroll a handscroll and follow the Bian River into the Song capital."
+  ],
+  "sources": [
+    {
+      "label": [
+        "故宫博物院《张择端清明上河图卷》",
+        "The Palace Museum, Zhang Zeduan’s Qingming handscroll"
+      ],
+      "url": "https://www.dpm.org.cn/collection/paint/228226.html"
+    },
+    {
+      "label": [
+        "故宫博物院《张择端〈清明上河图〉卷新探》",
+        "The Palace Museum, A new study of Zhang Zeduan’s Qingming handscroll"
+      ],
+      "url": "https://www.dpm.org.cn/journal/247214.html"
+    }
+  ],
+  "nodes": [
+    {
+      "topic": [
+        "北宋的汴京",
+        "Kaifeng under the Northern Song"
+      ],
+      "intuition": [
+        "先核对历史地名，再把画面联系到今天的地图。",
+        "Identify the historical place name before consulting a modern map."
+      ],
+      "core": [
+        "张择端的《清明上河图》描绘北宋都城汴京，也就是今天河南开封一带。",
+        "Zhang Zeduan’s Qingming handscroll depicts Bianjing, the Northern Song capital at present-day Kaifeng in Henan."
+      ],
+      "example": [
+        "把汴京、开封两个名称写在同一城市条目中，再注明古今年代。",
+        "Record Bianjing and Kaifeng in the same gazetteer entry and distinguish their historical uses."
+      ],
+      "pitfall": [
+        "同一个古都在不同朝代可能有不同称呼。",
+        "A capital can carry different names in different periods."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "为画卷展览配一张今天的地图，中心应放在哪座城市？",
+            "Which modern city belongs at the centre of a map accompanying this scroll?"
+          ],
+          "options": [
+            [
+              "河南开封",
+              "Kaifeng, Henan"
+            ],
+            [
+              "河南洛阳",
+              "Luoyang, Henan"
+            ],
+            [
+              "江苏南京",
+              "Nanjing, Jiangsu"
+            ],
+            [
+              "浙江杭州",
+              "Hangzhou, Zhejiang"
+            ]
+          ],
+          "hint": [
+            "先核对历史地名，再把画面联系到今天的地图。",
+            "Identify the historical place name before consulting a modern map."
+          ],
+          "explanation": [
+            "张择端的《清明上河图》描绘北宋都城汴京，也就是今天河南开封一带。",
+            "Zhang Zeduan’s Qingming handscroll depicts Bianjing, the Northern Song capital at present-day Kaifeng in Henan."
+          ]
+        },
+        {
+          "prompt": [
+            "画中城市与北宋的关系是什么？",
+            "What was this city’s role under the Northern Song?"
+          ],
+          "options": [
+            [
+              "当时的都城汴京",
+              "It was the capital, Bianjing"
+            ],
+            [
+              "当时的西北边关",
+              "A frontier fortress in the northwest"
+            ],
+            [
+              "北宋的海运口岸广州",
+              "The Northern Song maritime port of Guangzhou"
+            ],
+            [
+              "位于西南的成都府",
+              "Chengdu Prefecture in the southwest"
+            ]
+          ],
+          "hint": [
+            "把汴京、开封两个名称写在同一城市条目中，再注明古今年代。",
+            "Record Bianjing and Kaifeng in the same gazetteer entry and distinguish their historical uses."
+          ],
+          "explanation": [
+            "张择端的《清明上河图》描绘北宋都城汴京，也就是今天河南开封一带。",
+            "Zhang Zeduan’s Qingming handscroll depicts Bianjing, the Northern Song capital at present-day Kaifeng in Henan."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "逐段展开的手卷",
+        "Unrolling the handscroll"
+      ],
+      "intuition": [
+        "给手卷标尺寸时，把高度和全卷长度分开。",
+        "Record the height and overall length as separate dimensions."
+      ],
+      "core": [
+        "故宫所藏原作为绢本手卷，高约24.8厘米、长约528厘米。它适合沿横向逐段展开观看。",
+        "The Palace Museum’s silk handscroll is about 24.8 cm high and 528 cm long. Its format suits viewing one horizontal section at a time."
+      ],
+      "example": [
+        "给手机设计阅览方式时，可以让人横向移动画面，近看桥和街铺的细节。",
+        "A digital viewer can pan horizontally and zoom in on the bridge or shopfronts."
+      ],
+      "pitfall": [
+        "把五米多长的画缩成一张邮票大小，很容易漏掉街角的人。",
+        "Shrink a scroll over five metres long to a thumbnail and a figure on a street corner almost disappears."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "哪种数字展示方式最能保留手卷观看的节奏？",
+            "Which digital display best preserves the experience of viewing a handscroll?"
+          ],
+          "options": [
+            [
+              "沿横向逐段展开并放大局部",
+              "Pan through the scroll horizontally and magnify details"
+            ],
+            [
+              "把全卷压缩成方形缩略图",
+              "Compress the whole scroll into a square thumbnail"
+            ],
+            [
+              "随机打乱各段播放",
+              "Play segments in random order"
+            ],
+            [
+              "竖向翻转图像逐页阅读",
+              "Invert the image and turn vertical pages"
+            ]
+          ],
+          "hint": [
+            "给手卷标尺寸时，把高度和全卷长度分开。",
+            "Record the height and overall length as separate dimensions."
+          ],
+          "explanation": [
+            "故宫所藏原作为绢本手卷，高约24.8厘米、长约528厘米。它适合沿横向逐段展开观看。",
+            "The Palace Museum’s silk handscroll is about 24.8 cm high and 528 cm long. Its format suits viewing one horizontal section at a time."
+          ]
+        },
+        {
+          "prompt": [
+            "24.8厘米和528厘米这两个数值描述了什么？",
+            "What do the measurements 24.8 cm and 528 cm describe?"
+          ],
+          "options": [
+            [
+              "原卷的高度与横向长度",
+              "The height and full horizontal length of the scroll"
+            ],
+            [
+              "城门的高和宽",
+              "The height and width of the city gate"
+            ],
+            [
+              "虹桥的跨度和桥面宽度",
+              "The bridge’s span and deck width"
+            ],
+            [
+              "汴河的深度和宽度",
+              "The river’s depth and width"
+            ]
+          ],
+          "hint": [
+            "给手机设计阅览方式时，可以让人横向移动画面，近看桥和街铺的细节。",
+            "A digital viewer can pan horizontally and zoom in on the bridge or shopfronts."
+          ],
+          "explanation": [
+            "故宫所藏原作为绢本手卷，高约24.8厘米、长约528厘米。它适合沿横向逐段展开观看。",
+            "The Palace Museum’s silk handscroll is about 24.8 cm high and 528 cm long. Its format suits viewing one horizontal section at a time."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "从城郊入城",
+        "From outskirts to city"
+      ],
+      "intuition": [
+        "把“在画面中先出现”与“在历史上先发生”分开。",
+        "Distinguish the order in which a viewer encounters scenes from their historical chronology."
+      ],
+      "core": [
+        "手卷从市郊景色展开。田野、低屋、行旅和后段更稠密的街道构成空间上的推进。",
+        "The scroll opens in the outskirts. Fields, low houses and travellers lead towards denser urban streets."
+      ],
+      "example": [
+        "对照起段与后段，数一数道路边能看到哪几种活动。",
+        "Compare the opening and later sections by noting the activities beside the road."
+      ],
+      "pitfall": [
+        "画面随展开变换地点，要分辨空间推进和时间流逝。",
+        "A change of setting as the roll opens need not mark an interval of time."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "开头的田野和后来热闹的城门连在一起，最适合观察什么？",
+            "What can we study by comparing the fields at the start with the busy city gate later?"
+          ],
+          "options": [
+            [
+              "从城郊到城市街区的空间变化",
+              "The shift in setting from outskirts to urban streets"
+            ],
+            [
+              "宋代各省粮税的总额",
+              "Total grain taxes for all Song provinces"
+            ],
+            [
+              "一年四季的先后次序",
+              "The full succession of seasons"
+            ],
+            [
+              "全城居民的职业比例",
+              "The occupational shares of the whole population"
+            ]
+          ],
+          "hint": [
+            "把“在画面中先出现”与“在历史上先发生”分开。",
+            "Distinguish the order in which a viewer encounters scenes from their historical chronology."
+          ],
+          "explanation": [
+            "手卷从市郊景色展开。田野、低屋、行旅和后段更稠密的街道构成空间上的推进。",
+            "The scroll opens in the outskirts. Fields, low houses and travellers lead towards denser urban streets."
+          ]
+        },
+        {
+          "prompt": [
+            "若想给手卷的起段配图，哪类细节最相称？",
+            "Which detail suits an illustration of the scroll’s opening?"
+          ],
+          "options": [
+            [
+              "田野、低屋与往来行人",
+              "Fields, low houses and travellers"
+            ],
+            [
+              "城门内密集的商铺",
+              "The dense shops inside the city gate"
+            ],
+            [
+              "虹桥上拥挤的车马",
+              "Crowded traffic atop the Rainbow Bridge"
+            ],
+            [
+              "闹市街口的摊贩",
+              "Vendors on a busy central corner"
+            ]
+          ],
+          "hint": [
+            "对照起段与后段，数一数道路边能看到哪几种活动。",
+            "Compare the opening and later sections by noting the activities beside the road."
+          ],
+          "explanation": [
+            "手卷从市郊景色展开。田野、低屋、行旅和后段更稠密的街道构成空间上的推进。",
+            "The scroll opens in the outskirts. Fields, low houses and travellers lead towards denser urban streets."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "汴河上的虹桥",
+        "The Rainbow Bridge"
+      ],
+      "intuition": [
+        "分开记录桥面、桥下和两岸各自的活动。",
+        "Record what happens on the deck, under the bridge and along each bank."
+      ],
+      "core": [
+        "画卷中段以汴河和木结构拱桥为中心，桥上过人车，桥下走船。故宫称此桥为上土桥，通称虹桥。",
+        "The central section depicts the Bian River and a timber arch bridge. Road traffic passes above and boats below. It is often called the Rainbow Bridge."
+      ],
+      "example": [
+        "追踪桥边一艘船与桥上行人的位置，可看出水上和陆上交通如何相遇。",
+        "Trace a boat by the bridge and people on the deck to see where river and road traffic meet."
+      ],
+      "pitfall": [
+        "要认出交通交点，观察桥面和桥下各有什么人在活动。",
+        "Check what people are doing both on the bridge deck and beneath it."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "要找水陆交通交会的场面，应看画中的哪一段？",
+            "Where would you look for the meeting of road and river traffic?"
+          ],
+          "options": [
+            [
+              "横跨汴河的虹桥一带",
+              "The Rainbow Bridge across the Bian River"
+            ],
+            [
+              "城郊树丛内侧",
+              "Inside a suburban grove"
+            ],
+            [
+              "民居的后院",
+              "A residential courtyard"
+            ],
+            [
+              "酒楼的后厨",
+              "A tavern kitchen"
+            ]
+          ],
+          "hint": [
+            "分开记录桥面、桥下和两岸各自的活动。",
+            "Record what happens on the deck, under the bridge and along each bank."
+          ],
+          "explanation": [
+            "画卷中段以汴河和木结构拱桥为中心，桥上过人车，桥下走船。故宫称此桥为上土桥，通称虹桥。",
+            "The central section depicts the Bian River and a timber arch bridge. Road traffic passes above and boats below. It is often called the Rainbow Bridge."
+          ]
+        },
+        {
+          "prompt": [
+            "什么画面细节支持桥是水陆交通交点的判断？",
+            "What visual detail supports the interpretation of a transport crossing?"
+          ],
+          "options": [
+            [
+              "桥上有人车，桥下有船",
+              "People and vehicles above, boats below"
+            ],
+            [
+              "两家商店招牌颜色相同",
+              "Two shop signs share a colour"
+            ],
+            [
+              "城外树木高低不同",
+              "Trees outside the city vary in height"
+            ],
+            [
+              "不同街巷的屋瓦相似",
+              "Roof tiles in two streets resemble each other"
+            ]
+          ],
+          "hint": [
+            "追踪桥边一艘船与桥上行人的位置，可看出水上和陆上交通如何相遇。",
+            "Trace a boat by the bridge and people on the deck to see where river and road traffic meet."
+          ],
+          "explanation": [
+            "画卷中段以汴河和木结构拱桥为中心，桥上过人车，桥下走船。故宫称此桥为上土桥，通称虹桥。",
+            "The central section depicts the Bian River and a timber arch bridge. Road traffic passes above and boats below. It is often called the Rainbow Bridge."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "市招与铺面",
+        "Signs and shopfronts"
+      ],
+      "intuition": [
+        "看不清的招牌留空，能辨认的字另行抄录。",
+        "Leave illegible signs untranscribed and record the letters you can identify."
+      ],
+      "core": [
+        "画中可看见摊贩、铺面和市招。它们提供了观察北宋城市商业生活的具体线索。",
+        "Stalls, shopfronts and commercial signs appear in the picture. They give concrete clues to urban commerce under the Northern Song."
+      ],
+      "example": [
+        "整理画中买卖活动，可以记录摊位位置、货品和看得清的招牌文字。",
+        "To study trading activity, record each stall’s location, visible goods and any legible signage."
+      ],
+      "pitfall": [
+        "看不清的招牌可以留待核查，抄录时标出疑字。",
+        "Flag uncertain characters when transcribing a partly legible shop sign."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "研究街道里的行业，哪一种笔记最有用？",
+            "Which notes would help investigate trades shown in the street?"
+          ],
+          "options": [
+            [
+              "店铺位置、可辨市招和陈列物品",
+              "Shop locations, legible signs and displayed goods"
+            ],
+            [
+              "只记画框材质",
+              "Record the frame material alone"
+            ],
+            [
+              "只数画纸接缝",
+              "Count the joins in the support alone"
+            ],
+            [
+              "只抄现代展览年表",
+              "Copy the modern exhibition dates alone"
+            ]
+          ],
+          "hint": [
+            "看不清的招牌留空，能辨认的字另行抄录。",
+            "Leave illegible signs untranscribed and record the letters you can identify."
+          ],
+          "explanation": [
+            "画中可看见摊贩、铺面和市招。它们提供了观察北宋城市商业生活的具体线索。",
+            "Stalls, shopfronts and commercial signs appear in the picture. They give concrete clues to urban commerce under the Northern Song."
+          ]
+        },
+        {
+          "prompt": [
+            "画中的一处招牌模糊，编目时怎样处理最妥当？",
+            "How should a cataloguer handle a blurred sign?"
+          ],
+          "options": [
+            [
+              "记录位置，并说明文字尚难辨认",
+              "Record its position and mark the text as illegible"
+            ],
+            [
+              "照最近商铺的字号补写",
+              "Supply the nearest shop’s name"
+            ],
+            [
+              "按今天的店名改写",
+              "Use the modern business name"
+            ],
+            [
+              "任取最常见的招牌文字",
+              "Choose the most common sign wording"
+            ]
+          ],
+          "hint": [
+            "整理画中买卖活动，可以记录摊位位置、货品和看得清的招牌文字。",
+            "To study trading activity, record each stall’s location, visible goods and any legible signage."
+          ],
+          "explanation": [
+            "画中可看见摊贩、铺面和市招。它们提供了观察北宋城市商业生活的具体线索。",
+            "Stalls, shopfronts and commercial signs appear in the picture. They give concrete clues to urban commerce under the Northern Song."
+          ]
+        }
+      ],
+      "source_index": 0
+    },
+    {
+      "topic": [
+        "画卷与历史证据",
+        "A painting as evidence"
+      ],
+      "intuition": [
+        "区分画家呈现的场面与覆盖全城的统计资料。",
+        "Distinguish selected scenes from city-wide statistical records."
+      ],
+      "core": [
+        "画家选择和组织了桥、城市与人物。画面提供生活细节，研究整座都城的人口和精确布局还需其他史料。",
+        "The painter selected and arranged bridges, buildings and figures. The work preserves details of life. Studying the capital’s population or exact layout calls for additional sources."
+      ],
+      "example": [
+        "比较城门画面与文字记载时，分别标明画中可见之物和文献中的名称。",
+        "When comparing the painted gate with a written account, record visible features separately from names supplied by the text."
+      ],
+      "pitfall": [
+        "画家取舍了街景和人物，要研究居民总数还需别的来源。",
+        "The painter selected scenes and figures. Population estimates need other sources."
+      ],
+      "questions": [
+        {
+          "prompt": [
+            "数清画中的人物后，还缺什么才能估算整座城市的人口？",
+            "What would be needed to estimate the city’s population after counting figures in the painting?"
+          ],
+          "options": [
+            [
+              "与城市人口有关的独立户籍或统计资料",
+              "Independent registers or population records for the city"
+            ],
+            [
+              "画纸的尺寸",
+              "The dimensions of the scroll"
+            ],
+            [
+              "画家笔触的宽度",
+              "The width of the artist’s strokes"
+            ],
+            [
+              "虹桥所画车轮的总数",
+              "The number of wheels depicted on the bridge"
+            ]
+          ],
+          "hint": [
+            "区分画家呈现的场面与覆盖全城的统计资料。",
+            "Distinguish selected scenes from city-wide statistical records."
+          ],
+          "explanation": [
+            "画家选择和组织了桥、城市与人物。画面提供生活细节，研究整座都城的人口和精确布局还需其他史料。",
+            "The painter selected and arranged bridges, buildings and figures. The work preserves details of life. Studying the capital’s population or exact layout calls for additional sources."
+          ]
+        },
+        {
+          "prompt": [
+            "若要将画里的河道与真实城市位置对照，怎样做最合适？",
+            "What would help locate the painted river against the historical city?"
+          ],
+          "options": [
+            [
+              "用舆图、文献及考古资料交叉核对",
+              "Compare historical maps, written accounts and archaeological evidence"
+            ],
+            [
+              "按画面长度直接换算街道里程",
+              "Convert painted centimetres directly into street distances"
+            ],
+            [
+              "把所有相似建筑当作同一地点",
+              "Treat all similar buildings as the same site"
+            ],
+            [
+              "只依据装裱顺序确定坐标",
+              "Assign coordinates from mounting order alone"
+            ]
+          ],
+          "hint": [
+            "比较城门画面与文字记载时，分别标明画中可见之物和文献中的名称。",
+            "When comparing the painted gate with a written account, record visible features separately from names supplied by the text."
+          ],
+          "explanation": [
+            "画家选择和组织了桥、城市与人物。画面提供生活细节，研究整座都城的人口和精确布局还需其他史料。",
+            "The painter selected and arranged bridges, buildings and figures. The work preserves details of life. Studying the capital’s population or exact layout calls for additional sources."
+          ]
+        }
+      ],
+      "source_index": 1
+    }
+  ]
+}
