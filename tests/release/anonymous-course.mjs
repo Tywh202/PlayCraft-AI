@@ -16,7 +16,7 @@ try {
       page.setDefaultTimeout(240000);
       await page.goto(site);
       await page.locator('#language').click();
-      await page.locator('a[href="course/?game='+game+'"]').click();
+      await page.locator('.game-card a[href="course/?game='+game+'"]').click();
       await page.waitForFunction(expected => document.querySelector('#game')?.value === expected
         && !document.querySelector('#generate').disabled, game);
       const filename='Market history workshop.txt';
@@ -83,7 +83,21 @@ try {
       },game);
       if (game==='noesis') assert.ok(result.source==='uploaded' && result.prompt && result.turn);
       if (game==='lantern') assert.ok(result.chapters===8 && result.note && result.source.includes(filename));
-      if (game==='court') assert.ok(result.graded && result.title==='Market history workshop');
+      if (game==='court') {
+        assert.ok(result.graded && result.title==='Market history workshop');
+        await page.locator('#court-targets').click();
+        await page.locator('[data-hoop-id]').first().click();
+        await page.locator('#finish-button').click();
+        await page.locator('#confirm-dialog-action').click();
+        await page.locator('#page-report').waitFor({state:'visible'});
+        assert.equal(await page.locator('.report-course-pill').innerText(),result.title);
+        assert.ok(await page.locator('.report-knowledge').count() > 0);
+        await page.locator('#report-content [data-filter="review"]').click();
+        await page.reload();
+        await page.locator('#page-report').waitFor({state:'visible'});
+        assert.equal(await page.locator('.report-course-pill').innerText(),result.title);
+        console.log('court: verified the redesigned report after finishing a round and reopening the save');
+      }
       console.log(game+': verified anonymous upload, official model, evidence and in-game action');
     } finally { await page.close(); }
   }

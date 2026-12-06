@@ -46,6 +46,7 @@ if (reveals.length) {
       },
       { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
     );
+    document.documentElement.classList.add('with-reveals');
     for (const el of reveals) io.observe(el);
   } else {
     for (const el of reveals) el.classList.add('is-visible');
