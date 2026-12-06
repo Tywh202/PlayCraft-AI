@@ -1,0 +1,20 @@
+name: Test uploads in the public games
+on:
+  workflow_dispatch:
+  push:
+    branches: [course-service]
+    paths: ['deploy/course-service/verify-browser.mjs', '.github/workflows/verify-playable-upload.yml']
+permissions:
+  contents: read
+jobs:
+  public-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare the browser test library
+        run: npm install --prefix "$RUNNER_TEMP/playcraft-browser" --no-package-lock --no-save playwright-core@1.55.0
+      - name: Use anonymous browser sessions for all three games
+        env:
+          PLAYWRIGHT_CORE: ${{ runner.temp }}/playcraft-browser/node_modules/playwright-core
+        run: node deploy/course-service/verify-browser.mjs
