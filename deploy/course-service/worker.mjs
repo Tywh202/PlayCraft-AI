@@ -1,6 +1,7 @@
 const MODEL='deepseek-flash';
 const PLAY='https://tywh202.github.io';
 const RATE_WINDOW=600_000;
+const GENERATION_TIMEOUT_MS=90_000;
 const activity=new Map();
 let active=0;
 const headers=(origin)=>({'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Access-Control-Allow-Origin':origin,'Vary':'Origin','X-Content-Type-Options':'nosniff'});
@@ -36,13 +37,11 @@ const instruction=[
  'For each lesson provide a plain-language definition including important conditions, one practical example and exactly TWO DIFFERENT self-contained application or reasoning questions. For each question give four distinct plausible options, exactly one correct answer as integer index 0..3, a hint that helps the learner reason, and an explanation why the answer works. Make problems solvable using the lesson and supplied context. Use KaTeX inline delimiters $...$ when necessary. Use affirmative constructions. Native publication rejects middle dots, contrastive negation and phrases like 而不是、不是、并不、并非、不能、不一定、而非、而是、不仅、不等于、rather than and not only. Rephrase every note, option, hint, and explanation to state the mechanism directly. Example: 负反馈的作用是减小偏差。 Keep options under 180 characters and hints under 260. No images, external links, HTML or invented citations.',
  'For each lesson source_index is the numeric index shown in supplied passages. Choose a short verbatim contiguous quote from EXACTLY that passage in its original language. The server will verify it. Output shape {"lessons":[{"term":"...","definition":"...","example":"...","source_index":0,"quote":"exact text","questions":[{"prompt":"...","options":["...","...","...","..."],"answer":0,"hint":"...","explanation":"..."},{"prompt":"...","options":["...","...","...","..."],"answer":2,"hint":"...","explanation":"..."}]}]}. Provide as many requested distinct concepts as the source supports, with two complete applications each. When the text has no usable concepts return {"lessons":[]}.'
 ].join('\n');
-async function draft(env, sections, lang, target, retry){
- const controller=new AbortController();
- const timer=setTimeout(()=>controller.abort(),115000);
+async function draft(env, sections, lang, target, retry, signal){
  let upstream;
- try{upstream=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'manual',headers:{'Authorization':'Bearer '+env.DEEPSEEK_API_KEY,'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({model:MODEL,thinking:{type:'disabled'},response_format:{type:'json_object'},temperature:0.25,max_tokens:6900,messages:[{role:'system',content:instruction},{role:'user',content:JSON.stringify({language:lang==='zh'?'Simplified Chinese':'English',target_lessons:target,review:retry?'Rewrite using short affirmative sentences. Your previous response failed display, source quotation or distinct-option checks. Never use contrastive negation even in distractors.':'',passages:sections.map((s,index)=>({index,text:s.text}))})}]})});
- }catch(e){console.warn('course_model_fetch_error',e?.name==='AbortError'?'timeout':/redirect/i.test(e?.message)?'redirect':/permission|allow|denied|policy/i.test(e?.message)?'restricted':e instanceof TypeError?'transport_type':'transport');fail('UPSTREAM')}finally{clearTimeout(timer)}
- if(!upstream.ok){console.warn('course_model_status',upstream.status);if(upstream.status===429)fail('BUSY');if([401,402,403].includes(upstream.status))fail('SERVICE');fail('UPSTREAM')}
+ try{upstream=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'manual',headers:{'Authorization':'Bearer '+env.DEEPSEEK_API_KEY,'Content-Type':'application/json'},signal,body:JSON.stringify({model:MODEL,thinking:{type:'disabled'},response_format:{type:'json_object'},temperature:0.25,max_tokens:6900,messages:[{role:'system',content:instruction},{role:'user',content:JSON.stringify({language:lang==='zh'?'Simplified Chinese':'English',target_lessons:target,review:retry?'Rewrite using short affirmative sentences. Your previous response failed display, source quotation or distinct-option checks. Never use contrastive negation even in distractors.':'',passages:sections.map((s,index)=>({index,text:s.text}))})}]})});
+ }catch(e){console.warn('course_model_fetch_error',e?.name==='AbortError'?'timeout':/redirect/i.test(e?.message)?'redirect':/permission|allow|denied|policy/i.test(e?.message)?'restricted':e instanceof TypeError?'transport_type':'transport');fail('UPSTREAM')}
+ if(!upstream.ok){upstream.body?.cancel().catch(()=>{});console.warn('course_model_status',upstream.status);if(upstream.status===429)fail('BUSY');if([401,402,403].includes(upstream.status))fail('SERVICE');fail('UPSTREAM')}
  const data=await upstream.json(); const raw=data.choices?.[0]?.message?.content;if(!raw)fail('FORMAT');
  let obj;try{obj=JSON.parse(raw)}catch{fail('FORMAT')}
  const unique=new Map();for(const value of Array.isArray(obj.lessons)?obj.lessons:[]){const lesson=validateLesson(value,sections,lang);if(lesson)unique.set(compact(lesson.term),lesson)}
@@ -67,12 +66,31 @@ export default { async fetch(req,env){
  const rate=activity.get(key)||{until:now+RATE_WINDOW,calls:0,active:0};
  if(rate.calls>=40||rate.active>=4||active>=36)return json({code:'BUSY'},429,origin);
  rate.calls++;rate.active++;active++;activity.set(key,rate);
+ const controller=new AbortController();
+ const cancel=()=>controller.abort();
+ // One budget includes model headers, response bodies and any second formatting attempt.
+ const timeout=setTimeout(cancel,GENERATION_TIMEOUT_MS);
+ req.signal.addEventListener('abort',cancel,{once:true});
+ if(req.signal.aborted)cancel();
  try{
    let lessons=[];
    for(let attempt=0;attempt<2 && !lessons.length;attempt++){
-     try{lessons=await draft(env,sections,body.language,target,Boolean(attempt))}catch(e){if(e.message!=='FORMAT'||attempt)throw e}
+     if(controller.signal.aborted)fail('UPSTREAM');
+     try{lessons=await draft(env,sections,body.language,target,Boolean(attempt),controller.signal)}
+     catch(e){if(controller.signal.aborted||e.message!=='FORMAT'||attempt)throw e}
    }
    return lessons.length?json({model:MODEL,provider:'DeepSeek',lessons},200,origin):json({code:'SOURCE'},422,origin);
- }catch(e){console.warn('course_generation_error',['BUSY','SERVICE','UPSTREAM','FORMAT'].includes(e.message)?e.message:(e instanceof TypeError?'runtime_type_error':'runtime_error'));const code=['BUSY','SERVICE','UPSTREAM','FORMAT'].includes(e.message)?e.message:'UPSTREAM';return json({code},code==='BUSY'?429:502,origin)}
- finally{active--;rate.active--}
+ }catch(e){
+   if(controller.signal.aborted){
+     console.warn('course_generation_cancel',req.signal.aborted?'client':'deadline');
+     return json({code:'UPSTREAM'},req.signal.aborted?499:504,origin);
+   }
+   console.warn('course_generation_error',['BUSY','SERVICE','UPSTREAM','FORMAT'].includes(e.message)?e.message:(e instanceof TypeError?'runtime_type_error':'runtime_error'));
+   const code=['BUSY','SERVICE','UPSTREAM','FORMAT'].includes(e.message)?e.message:'UPSTREAM';
+   return json({code},code==='BUSY'?429:502,origin);
+ }finally{
+   clearTimeout(timeout);
+   req.signal.removeEventListener('abort',cancel);
+   active--;rate.active--;
+ }
 }};
