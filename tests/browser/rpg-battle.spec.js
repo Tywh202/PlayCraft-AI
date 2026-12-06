@@ -15,8 +15,10 @@ const isAction = (response, action, sessionId) =>
 
 // Solve the exercise as a player with the included lecture. Options are shuffled by the server.
 const compact = (text) => text.replace(/[\s。.!！]/gu, '');
-const notes = readFileSync(new URL('../../public/examples/cell-notes.txt', import.meta.url), 'utf8')
-  .trim().split(/\r?\n/).map((line) => line.split('：').map(compact));
+// The built-in boss uses Chinese history. The Copper Yard upload also includes biology.
+const notes = ['history-notes.txt', 'cell-notes.txt'].flatMap(file =>
+  readFileSync(new URL('../../public/examples/' + file, import.meta.url), 'utf8')
+    .trim().split(/\r?\n/).map(line => line.split('：').map(compact)));
 
 function chooseOption(view, correct) {
   const { text, options } = view.battle.prompt;
@@ -527,7 +529,8 @@ test('an unbriefed Copper Yard guard guides the player to Flint, then allows the
     return post('/rpg/expeditions', {game_ids:ids, eight_chapters:true, hero_class:'vanguard', kit:'ward'});
   }, source);
   const endpoint = '/rpg/expeditions/' + view.session_id;
-  const orders = await page.evaluate(async () => (await import('/rpg/world/saga/chapters.js')).acts.map(a => a.choices[0].id));
+  const orders = await page.evaluate(async () => (await import('/rpg/world/saga/chapters.js')).acts
+    .map(({choices: [first]}) => ({id: first.id, label: first.label[0]})));
   async function issue(action, fields = {}) {
     const response = await request.post(endpoint + '/actions', {data:{
       action, ...fields, event_id:crypto.randomUUID(), expected_revision:view.revision,
@@ -537,7 +540,7 @@ test('an unbriefed Copper Yard guard guides the player to Flint, then allows the
   }
   while (view.region_index < 2) {
     const region = view.map[view.region_index].region_id;
-    if (!view.story_marks[region]) await issue('story_choice', {choice:orders[view.region_index]});
+    if (!view.story_marks[region]) await issue('story_choice', {choice:orders[view.region_index].id});
     await issue('choose_route', {route_id:view.routes[0].id});
     while (view.phase === 'combat') {
       const prompt = view.battle.prompt;
@@ -582,9 +585,9 @@ test('an unbriefed Copper Yard guard guides the player to Flint, then allows the
   expect((await (await request.get(endpoint)).json()).revision).toBe(view.revision);
   await story.getByRole('button', {name:/继续/}).click();
   await story.getByRole('button', {name:/继续/}).click();
-  await story.getByRole('button', {name:/接回装着炉工的尾车/}).click();
+  await story.getByRole('button', {name:orders[2].label}).click();
   await story.getByRole('button', {name:'回到战场'}).click();
-  expect((await (await request.get(endpoint)).json()).story_marks.copper_yard).toBe(orders[2]);
+  expect((await (await request.get(endpoint)).json()).story_marks.copper_yard).toBe(orders[2].id);
   await walk('normal');
   const receipt = page.waitForResponse(r => isAction(r, 'choose_route', view.session_id));
   await panel.getByRole('button', {name:/迎战守卫/}).click({timeout:30000});

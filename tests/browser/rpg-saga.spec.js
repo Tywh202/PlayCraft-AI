@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { prepareExpedition } from './mechanics-fixture.js';
+import { endings } from '../../public/rpg/world/saga/chapters.js';
 
 async function walkTo(page, key) {
   await page.locator('.lr-travel-list summary').click();
@@ -151,11 +152,12 @@ test('rescue the ferry crew, master both dragon phases and reload the final orde
     await expect(page.locator('.bf-hud .bf-enemyhp progress')).toHaveJSProperty('value', 0);
   }
   await page.getByTestId('battle-exit').click();
-  await story.getByRole('button', { name: '砸掉铁冠' }).click();
+  const crownTitle = endings.find(ending => ending.id === 'shatter_crown').title[0];
+  await story.getByRole('button', { name: crownTitle, exact: true }).click();
   await story.getByRole('button', { name: '查看战绩' }).click();
   await page.reload();
   await page.locator('[data-saga="ending"]').click();
-  await expect(story.getByRole('heading')).toHaveText('砸掉铁冠');
+  await expect(story.getByRole('heading')).toHaveText(crownTitle);
   expect(await state()).toMatchObject({
     story_marks: { willow_ferry: 'ferry_child' },
     story_ending: 'shatter_crown',
@@ -256,7 +258,7 @@ test('take a short save into eight chapters, follow the moving guide and leave t
   const buoy = page.locator('.lr-buoys');
   await expect(buoy).toBeVisible({timeout:30000});
   await buoy.getByRole('button', {name:/外礁/}).click();
-  await expect(buoy.getByRole('status')).toContainText('礁石');
+  await expect(buoy.getByRole('status')).toContainText('船贴上去就得撞漏');
   expect((await state()).field_signals).not.toContain('salt_harbor');
   await buoy.getByRole('button', {name:/中槽/}).click();
   await expect(buoy).toBeHidden();
@@ -358,7 +360,7 @@ test('work the rail brake, feel the ice line, signal the bridge and sight the su
     view = await response.json();
   };
   const districts = [
-    {region:2, kind:'rail', id:'copper_yard', wrong:['hopper'], reading:'炉门', right:['cooling','brake'], confirmation:'炉火已记入手记。'},
+    {region:2, kind:'rail', id:'copper_yard', wrong:['hopper'], reading:'装料轨直捅进炉口', right:['cooling','brake'], confirmation:'炉火已记入手记。'},
     {region:5, kind:'lines', id:'mirror_pass', wrong:['ice'], reading:'脆响', right:['post'], confirmation:'雪铃已记入手记。'},
     {region:6, kind:'bell', id:'bell_bridges', wrong:['ring','ring'], reading:'west bank', right:['ring'], confirmation:'Bridge bell recorded in your journal.'},
     {region:7, kind:'orrery', id:'orrery', wrong:['lower','lower'], reading:'north', right:['rotate'], confirmation:'Solar dial recorded in your journal.'},
