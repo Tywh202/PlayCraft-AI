@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-const base=process.env.COURSE_URL||'https://playcraft-ai-course-service.truedough16.chatgpt.site';
+import {serviceBases} from '../pages/course-import.js';
+const base=(process.env.COURSE_URL || serviceBases[0]).replace(/\/+$/, '');
 const origin='https://tywh202.github.io';
 const language=process.env.LANG_REQUEST==='zh'?'zh':'en';
 const headers={Origin:origin};
-const health=await fetch(base+'/health',{headers,signal:AbortSignal.timeout(20000)});
+const health=await fetch(base+'/health',{headers,signal:AbortSignal.timeout(75000)});
 console.log('Health HTTP',health.status);assert.equal(health.status,200);
 const h=await health.json();assert.equal(h.ready,true);assert.equal(h.model,'deepseek-flash');
 const preflight=await fetch(base+'/v1/lessons',{method:'OPTIONS',headers:{...headers,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'Content-Type'},signal:AbortSignal.timeout(20000)});

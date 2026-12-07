@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+export HOST=0.0.0.0 PORT=9000
+exec /var/lang/node18/bin/node /var/user/serve.mjs

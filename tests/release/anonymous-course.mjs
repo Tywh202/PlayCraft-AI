@@ -2,6 +2,9 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const site = process.env.PLAYCRAFT_SITE || 'https://tywh202.github.io/PlayCraft-AI/';
+// Set the full /v1/lessons endpoint to verify one host with the others offline.
+const requiredEndpoint = process.env.PLAYCRAFT_COURSE_ENDPOINT
+  ? new URL(process.env.PLAYCRAFT_COURSE_ENDPOINT) : null;
 const source = [
   'A standard grain measure lets tax collectors compare quantities from markets with different local buckets. Check a working vessel against the standard to detect mismatches.',
   'A dated inscription on a vessel can establish when a decree was engraved. The engraving date alone does not identify the workshop or its workers.',
@@ -14,6 +17,14 @@ try {
     const page = await browser.newPage({viewport:{width:1200,height:800}});
     try {
       page.setDefaultTimeout(240000);
+      if (requiredEndpoint) {
+        const allowed = new Set([requiredEndpoint.href, new URL('../health', requiredEndpoint).href]);
+        await page.route(/\/(?:health|v1\/lessons)(?:\?|$)/, route => {
+          const url = new URL(route.request().url());
+          if (url.origin === new URL(site).origin || allowed.has(url.origin + url.pathname)) return route.continue();
+          return route.abort('connectionrefused');
+        });
+      }
       await page.goto(site);
       await page.locator('#language').click();
       await page.locator('.game-card a[href="course/?game='+game+'"]').click();
@@ -22,7 +33,10 @@ try {
       const filename='Market history workshop.txt';
       await page.locator('#files').setInputFiles({name:filename,mimeType:'text/plain',buffer:Buffer.from(source)});
       await page.locator('#output').selectOption(game === 'lantern' ? 'zh' : 'en');
-      const authored = page.waitForResponse(r=>r.url().endsWith('/v1/lessons') && r.request().method()==='POST' && r.ok()).then(response=>response.json());
+      const authored = page.waitForResponse(r=>r.url().endsWith('/v1/lessons') && r.request().method()==='POST' && r.ok()).then(response=>{
+        if (requiredEndpoint) assert.equal(response.url(), requiredEndpoint.href);
+        return response.json();
+      });
       // Handle a rejected wait immediately if the page reports an upstream error first.
       authored.catch(()=>{});
       await page.evaluate(() => {
@@ -35,7 +49,7 @@ try {
       });
       page.on('response', response => {
         const route = new URL(response.url());
-        if (['/health','/v1/lessons'].includes(route.pathname)) {
+        if (route.pathname.endsWith('/health') || route.pathname.endsWith('/v1/lessons')) {
           console.log(game, route.host, route.pathname, response.status());
         }
       });
@@ -47,6 +61,7 @@ try {
         page.locator('#status.error').waitFor({state:'visible',timeout:390000}),
       ]);
       if (new URL(page.url()).pathname.endsWith('/course/')) throw Error(game+' generation: '+await page.locator('#status').innerText());
+      await page.waitForLoadState('domcontentloaded');
       const packet = await authored;
       assert.equal(packet.model,'deepseek-flash');
       assert.ok(packet.lessons.length && packet.lessons.every(l=>source.includes(l.quote)));

@@ -18,31 +18,38 @@ python deploy/pages/build.py --out artifacts/pages/PlayCraft-AI
 
 Publish the contents of that output folder, including the hidden `.nojekyll` file, to the root of the `gh-pages` branch. In GitHub Pages settings choose the root of that branch. The path prefix in `deploy/pages/build.py` and `bridge.js` is `/PlayCraft-AI`. Keep the prefix aligned with the repository name. For public deployment the source service's allowed origin is `https://tywh202.github.io`. Production files and source belong on separate branches.
 
-## Course generation and regional hosting
+## Deploy the course service on Tencent SCF
 
-`course-service/worker.mjs` is the model gateway. The primary installation is a managed Worker on OpenAI Sites. Bind the provider secret as `DEEPSEEK_API_KEY`, build the Worker as an ES module with a default fetch export, and publish it. The gateway calls the official DeepSeek Chat Completions endpoint with the fixed `deepseek-flash` model. Browser code uses `GET /health` and `POST /v1/lessons`. Documents and model responses are excluded from application logs. The service limits request size, concurrency and per-client requests; quotas apply per running isolate. An origin check supports browser integration. Anyone who can invoke this education endpoint can incur project model charges.
+The portal calls `GET /health` and `POST /v1/lessons`. The service uses the official DeepSeek Chat Completions endpoint with `deepseek-flash`. A Shanghai SCF Web Function can start on the first HTTP request after an idle period. The same function serves all three games. The first request may include a cold start.
 
-The portal checks the managed service and the regional backup, then sends the writing request to one service at a time. It favors the primary when both respond. Booting the games and playing built-in courses do not depend on either course-writing host.
-
-- [Managed service health](https://playcraft-ai-course-service.truedough16.chatgpt.site/health) runs independently of the maintainers' computers.
-- [Regional demonstration service health](https://playcraft-course-6jwj4g5xxv5f54pr-8764.app.github.dev/health) uses an isolated two-core GitHub Codespace. Its idle timeout is 240 minutes and stopped retention is 10 days. GitHub also enforces a maximum running interval. After a restart, public ports revert to private. The project owner can restore it before a demonstration. Running instances consume GitHub Codespaces compute, and storage usage continues while a stopped instance is retained. Model usage is billed separately. [GitHub lifecycle](https://docs.github.com/en/codespaces/about-codespaces/understanding-the-codespace-lifecycle) and [port security](https://docs.github.com/en/codespaces/reference/security-in-github-codespaces).
-
-To restore the competition backup, use GitHub CLI as the owning account. A shell session starts a stopped Codespace. The command starts the narrow course process and leaves the editor untouched.
+1. From the repository root, build the ZIP with the command below. It contains the Node HTTP server, the shared model worker and an executable Linux startup script. The script listens on port 9000. Generated packages go under `artifacts/`.
+2. In the Tencent Cloud **SCF** console, select Shanghai (`ap-shanghai`), create a **Web Function**, choose Node.js 18.15 and upload the ZIP. Select 256 MiB, a 120-second execution timeout and outbound internet access. The model request and any formatting retry share one 90-second budget.
+3. In the function configuration, add `DEEPSEEK_API_KEY` as a server-side environment variable. Use the project provider key. To rotate it on `$LATEST`, change that variable in the console, save and wait for the update to become active. A URL bound to an immutable version needs a new version and an updated alias. Run the checks below after a rotation.
+4. Enable a public **Function URL** with open access on the intended version or alias. The Node service handles CORS, including OPTIONS, and allows the project Pages origin. Keep the URL's separate CORS override disabled so responses have one set of CORS headers. Use the assigned HTTPS URL for review testing. For a production release, follow Tencent's custom-domain guidance. [Function URL settings](https://cloud.tencent.com/document/product/583/100227), [domain configuration](https://cloud.tencent.com/document/product/583/110861).
+5. After the anonymous service check succeeds, put the verified HTTPS service base in `serviceBases` in `deploy/pages/course-import.js`, rebuild Pages and run the browser check. Future code updates can upload a fresh ZIP to the same function while preserving its URL. Anyone able to invoke the public writing endpoint can consume model credits. The worker applies per-instance request and concurrency limits.
 
 ```sh
-gh codespace ssh -c playcraft-course-6jwj4g5xxv5f54pr -- "bash -ilc 'bash /workspaces/PlayCraft-AI/.devcontainer/course-service/start.sh'"
-gh codespace ports visibility 8764:public -c playcraft-course-6jwj4g5xxv5f54pr
+python deploy/course-service/scf/package.py --out artifacts/playcraft-course.zip
 ```
 
-Check the regional health endpoint anonymously, then open the portal, generate a game from a short handout and answer a question. If GitHub has removed the stopped Codespace, create a replacement using the `course-service` branch and the devcontainer in `.devcontainer/course-service/`. Grant it access to the named Codespaces secret through GitHub settings, make port 8764 public, update the regional URL in `deploy/pages/course-import.js`, and rebuild the site. A standard Node 22+ server can host the same backup using `node deploy/course-service/serve.mjs`; configure its secret and HTTPS endpoint in the hosting platform. The server's default listen address is loopback and the default port is 8764.
+SCF uses the executable bit on `scf_bootstrap`. The packager writes that bit and LF line endings even from a Windows checkout. [Web Function startup contract](https://cloud.tencent.com/document/product/583/56126), [SCF runtime and execution limits](https://cloud.tencent.com/document/api/583/18586).
 
 ## Acceptance checks
 
-The public test in `tests/release/anonymous-course.mjs` drives the published site in Chromium with a synthetic handout. It tests AI authoring, entry into each game, actual gameplay and the native save. The synthetic check in `deploy/course-service/verify.mjs` verifies the origin policy, anonymous response, two questions per accepted concept and the exact source quotation. Both tests use the public project service.
+The local test extracts the actual ZIP, starts the packaged server and uses an in-process model stub. It verifies health, anonymous generation from a synthetic handout, the exact quoted source, two questions, the Pages preflight and rejection of an unrelated origin. The deadline tests exercise a stalled provider and client disconnection.
 
 ```sh
+python -m pytest -q tests/test_scf_course.py
+node --test deploy/course-service/timeout.test.mjs
+```
+
+For live checks, set `COURSE_URL` to the assigned HTTPS service base with no trailing slash. The API check generates a short course using the configured provider. After publishing the frontend, set `PLAYCRAFT_COURSE_ENDPOINT` to the full lessons URL. The browser test opens the public portal as a signed-out visitor, uploads a handout for each game and checks real gameplay and the saved course. It requires successful generation from that specific endpoint.
+
+```powershell
+$env:COURSE_URL = 'https://<assigned-host>'
 node deploy/course-service/verify.mjs
 npm ci
 npx playwright install chromium
+$env:PLAYCRAFT_COURSE_ENDPOINT = "$env:COURSE_URL/v1/lessons"
 node tests/release/anonymous-course.mjs
 ```
