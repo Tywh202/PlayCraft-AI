@@ -1,7 +1,7 @@
 // Ordered service roots. A function mounted under a path keeps that prefix on both routes.
 export const serviceBases = [
+  'https://1552943095-2h85ln3llr.ap-guangzhou.tencentscf.com',
   'https://playcraft-ai-course-service.truedough16.chatgpt.site',
-  'https://playcraft-course-6jwj4g5xxv5f54pr-8764.app.github.dev',
 ];
 const HEALTH_TIMEOUT = 75_000;
 const BACKUP_DELAY = 1_200;
