@@ -20,10 +20,10 @@ Publish the contents of that output folder, including the hidden `.nojekyll` fil
 
 ## Deploy the course service on Tencent SCF
 
-The portal calls `GET /health` and `POST /v1/lessons`. The service uses the official DeepSeek Chat Completions endpoint with `deepseek-flash`. A Shanghai SCF Web Function can start on the first HTTP request after an idle period. The same function serves all three games. The first request may include a cold start.
+The three games share the `playcraft-course` Web Function in Guangzhou (`ap-guangzhou`, `default` namespace). The browser checks [service readiness](https://1552943095-2h85ln3llr.ap-guangzhou.tencentscf.com/health) and sends course excerpts to `POST /v1/lessons`. The function starts on demand and calls the official DeepSeek Chat Completions endpoint with `deepseek-flash`. Its first request after an idle period can take longer.
 
 1. From the repository root, build the ZIP with the command below. It contains the Node HTTP server, the shared model worker and an executable Linux startup script. The script listens on port 9000. Generated packages go under `artifacts/`.
-2. In the Tencent Cloud **SCF** console, select Shanghai (`ap-shanghai`), create a **Web Function**, choose Node.js 18.15 and upload the ZIP. Select 256 MiB, a 120-second execution timeout and outbound internet access. The model request and any formatting retry share one 90-second budget.
+2. In the Tencent Cloud **SCF** console, select Guangzhou (`ap-guangzhou`), create a **Web Function**, choose Node.js 18.15 and upload the ZIP. Select 256 MiB, a 120-second timeout and shared outbound internet access. The model request and any formatting retry share one 90-second budget. For API deployments, use the default HTTP protocol, set `EipConfig.EipStatus` to `DISABLE` under `PublicNetConfig`, and set `AutoCreateClsTopic` and `AutoDeployClsTopicIndex` to `FALSE` to deploy without a dedicated logs topic.
 3. In the function configuration, add `DEEPSEEK_API_KEY` as a server-side environment variable. Use the project provider key. To rotate it on `$LATEST`, change that variable in the console, save and wait for the update to become active. A URL bound to an immutable version needs a new version and an updated alias. Run the checks below after a rotation.
 4. Enable a public **Function URL** with open access on the intended version or alias. The Node service handles CORS, including OPTIONS, and allows the project Pages origin. Keep the URL's separate CORS override disabled so responses have one set of CORS headers. Use the assigned HTTPS URL for review testing. For a production release, follow Tencent's custom-domain guidance. [Function URL settings](https://cloud.tencent.com/document/product/583/100227), [domain configuration](https://cloud.tencent.com/document/product/583/110861).
 5. After the anonymous service check succeeds, put the verified HTTPS service base in `serviceBases` in `deploy/pages/course-import.js`, rebuild Pages and run the browser check. Future code updates can upload a fresh ZIP to the same function while preserving its URL. Anyone able to invoke the public writing endpoint can consume model credits. The worker applies per-instance request and concurrency limits.
@@ -46,7 +46,7 @@ node --test deploy/course-service/timeout.test.mjs
 For live checks, set `COURSE_URL` to the assigned HTTPS service base with no trailing slash. The API check generates a short course using the configured provider. After publishing the frontend, set `PLAYCRAFT_COURSE_ENDPOINT` to the full lessons URL. The browser test opens the public portal as a signed-out visitor, uploads a handout for each game and checks real gameplay and the saved course. It requires successful generation from that specific endpoint.
 
 ```powershell
-$env:COURSE_URL = 'https://<assigned-host>'
+$env:COURSE_URL = 'https://1552943095-2h85ln3llr.ap-guangzhou.tencentscf.com'
 node deploy/course-service/verify.mjs
 npm ci
 npx playwright install chromium
